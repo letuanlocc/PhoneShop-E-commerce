@@ -3,11 +3,11 @@ import { Router } from 'express';
 import { checkUser, requireAuth, requireAdmin } from '../middleware/authMiddleware.js';
 import { loadCategories } from '../middleware/categoryMiddleware.js';
 
-import * as shop from '../controllers/web/shopController.js';
-import * as cart from '../controllers/web/cartController.js';
-import * as account from '../controllers/web/accountController.js';
-import * as admin from '../controllers/web/adminController.js';
-import * as auth from '../controllers/web/authController.js';
+import * as shop from '../controllers/web/shopPageController.js';
+import * as cart from '../controllers/web/cartPageController.js';
+import * as account from '../controllers/web/accountPageController.js';
+import * as admin from '../controllers/web/adminPageController.js';
+import * as auth from '../controllers/web/authPageController.js';
 
 const router = Router();
 
@@ -15,7 +15,7 @@ const router = Router();
 router.use(loadCategories);
 
 // Cửa hàng
-router.get('/', checkUser, shop.getHomeOrSearch);
+router.get('/', checkUser, shop.getHomePage);
 router.get('/categories/:id', checkUser, shop.getCategoryPage);
 router.get('/products/:slug', checkUser, shop.getProductPage);
 

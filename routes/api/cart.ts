@@ -1,7 +1,7 @@
 // /api/cart: giỏ hàng của người đang đăng nhập
 import { Router } from 'express';
 import { requireAuth } from '../../middleware/authMiddleware.js';
-import * as cart from '../../controllers/api/cartController.js';
+import * as cart from '../../controllers/api/cartApiController.js';
 
 const router = Router();
 

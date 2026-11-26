@@ -1,7 +1,7 @@
 // Đánh giá sản phẩm
 import { Router } from 'express';
 import { requireAuth } from '../../middleware/authMiddleware.js';
-import * as review from '../../controllers/api/reviewController.js';
+import * as review from '../../controllers/api/reviewApiController.js';
 
 const router = Router();
 
