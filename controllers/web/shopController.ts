@@ -24,21 +24,18 @@ const getHome = async (req: Request, res: Response) => {
         // /?page=3 -> page = 3. Thiếu, sai (abc) hoặc < 1 thì quay về trang 1.
         const page = queryPage(req.query.page);
 
-        const [Categories, { count, rows: products }] = await Promise.all([
-            Category.findAll(),
-            Product.findAndCountAll({
-                include: [{
-                    model: ProductDescription,
-                    as: 'descriptions',
-                    attributes: ['key', 'value'],
-                    required: false
-                }],
-                distinct: true,                  // đếm số sản phẩm, không đếm số dòng sau JOIN
-                order: [['id', 'ASC']],          // bắt buộc có thứ tự cố định thì chia trang mới ổn định
-                limit: PAGE_SIZE,                // lấy tối đa ngần này sản phẩm
-                offset: pageOffset(page, PAGE_SIZE)   // bỏ qua các sản phẩm của những trang trước
-            })
-        ]);
+        const { count, rows: products } = await Product.findAndCountAll({
+            include: [{
+                model: ProductDescription,
+                as: 'descriptions',
+                attributes: ['key', 'value'],
+                required: false
+            }],
+            distinct: true,                  // đếm số sản phẩm, không đếm số dòng sau JOIN
+            order: [['id', 'ASC']],          // bắt buộc có thứ tự cố định thì chia trang mới ổn định
+            limit: PAGE_SIZE,                // lấy tối đa ngần này sản phẩm
+            offset: pageOffset(page, PAGE_SIZE)   // bỏ qua các sản phẩm của những trang trước
+        });
 
         const totalPages = countPages(count, PAGE_SIZE);
 
@@ -48,7 +45,6 @@ const getHome = async (req: Request, res: Response) => {
         }
 
         res.render("user", {
-            Categories,
             products: products,
             user: req.data,
             search: '',
@@ -67,7 +63,6 @@ const searchProduct = async (req: Request, res: Response) => {
     }
 
     try {
-        const Categories = await Category.findAll();
         const tokens = parseSearchQuery(search);
 
         let products: Product[] = [];
@@ -91,7 +86,6 @@ const searchProduct = async (req: Request, res: Response) => {
         }
 
         res.render("user", {
-            Categories,
             products: products,
             user: req.data,
             search
@@ -131,10 +125,7 @@ const getCategoryPage = async (req: Request, res: Response) => {
             return res.redirect(`/categories/${categoryId}?page=${totalPages}`);
         }
 
-        const Categories = await Category.findAll();   // danh sách cho menu header
-
         res.render("category", {
-            Categories,
             result: category,       // view dùng result.name
             products,
             user: req.data,
@@ -152,7 +143,6 @@ const getCategoryPage = async (req: Request, res: Response) => {
 const getProductPage = async (req: Request, res: Response) => {
     try {
         const productSlug = String(req.params.slug);
-        const Categories = await Category.findAll();
         const product = await Product.findOne({ where: { slug: productSlug } });
         if (!product) {
             return res.status(404).json({
@@ -164,7 +154,7 @@ const getProductPage = async (req: Request, res: Response) => {
             attributes: ['key', 'value']
         });
 
-        res.render('product-detail', { product, Categories, user: req.data, productDescriptions });
+        res.render('product-detail', { product, user: req.data, productDescriptions });
     } catch (error) {
         return res.status(500).json({
             error: "Lỗi hệ thống khi tìm kiếm danh mục"

@@ -1,13 +1,11 @@
 import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
-import { Category, Product, OrderItem, Order, Address } from '../../models/index.js';
+import { Product, OrderItem, Order, Address } from '../../models/index.js';
 
 // GET /profile
 const getProfilePage = async (req: Request, res: Response) => {
     const userId = req.data!.userId;
     try {
-        const Categories = await Category.findAll();
-
         const orders = await Order.findAll({
             where: { user_id: userId, status: { [Op.ne]: 'pending' } },   // bỏ giỏ hàng
             include: [{ model: OrderItem, include: [Product] }],
@@ -20,7 +18,6 @@ const getProfilePage = async (req: Request, res: Response) => {
         });
 
         return res.render('profile', {
-            Categories,
             user: req.data,
             // TODO: lấy dữ liệu thật của khách hàng
             addresses,       // [{ id, name, phone, address, is_default }]
@@ -54,10 +51,7 @@ const getCheckoutPage = async (req: Request, res: Response) => {
             order: [['is_default', 'DESC']]
         });
 
-        const Categories = await Category.findAll();
-
         res.render('checkout', {
-            Categories,
             user: req.data,
             cartItems: order ? order.OrderItems : [],
             addresses
