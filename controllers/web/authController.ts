@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import jwt, { type SignOptions } from 'jsonwebtoken';
-import User from '../../models/User.js';
+import { User } from '../../models/index.js';
 import type { AuthUser } from '../../types/auth.js';
 
 // Đăng nhập/đăng ký dùng form HTML thường (gửi form rồi chuyển trang),
