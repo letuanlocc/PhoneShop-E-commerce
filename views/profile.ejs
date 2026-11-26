@@ -5,14 +5,6 @@
     const favoriteList = Array.isArray(locals.favorites) ? locals.favorites : [];
     const reviewList = Array.isArray(locals.reviews) ? locals.reviews : [];
     const pendingList = Array.isArray(locals.pending) ? locals.pending : [];
-    const formatPrice = value => `${Number(value || 0).toLocaleString('vi-VN')}đ`;
-    const formatDate = value => value ? new Date(value).toLocaleDateString('vi-VN') : '';
-    const statusMap = {
-        processing: 'Chờ xác nhận',
-        shipping: 'Đang giao',
-        delivered: 'Đã giao',
-        cancelled: 'Đã hủy'
-    };
     const orderCount = status => orderList.filter(order => order.status === status).length;
     const starIcon = filled => `<svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : 'none'}" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 14.7 9 21 9.6 16.2 13.8 17.7 20 12 16.8 6.3 20 7.8 13.8 3 9.6 9.3 9"/></svg>`;
 %>
@@ -235,7 +227,7 @@
                                     </span>
                                     <div class="order-item-text">
                                         <strong><%= item.Product ? item.Product.name : '' %></strong>
-                                        <span class="muted">Đơn DH<%= String(item.order_id).padStart(4, '0') %> · đã giao</span>
+                                        <span class="muted">Đơn <%= orderCode(item.order_id) %> · đã giao</span>
                                     </div>
                                     <button type="button" class="btn btn-outline btn-sm js-write-review">Viết đánh giá</button>
                                 </div>

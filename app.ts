@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser';
 import connectDB from './config/db.js';
 import apiRoutes from './routes/api/index.js';
 import webRoutes from './routes/web.js';
+import { viewHelpers } from './utils/viewHelpers.js';
 
 // ESM không có sẵn __dirname
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -22,6 +23,7 @@ const startServer = async () => {
 
     app.set('view engine', 'ejs');
     app.set('views', path.join(__dirname, 'views'));
+    Object.assign(app.locals, viewHelpers);   // formatPrice, formatDate... dùng được trong mọi view
 
     app.use('/api', apiRoutes);   // REST API (JSON)
     app.use('/', webRoutes);      // các trang HTML

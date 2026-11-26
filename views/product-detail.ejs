@@ -57,7 +57,7 @@
 
                 <div class="price-box">
                     <div class="current-price">
-                        <%= Number.isFinite(Number(product.price)) ? `${Number(product.price).toLocaleString('vi-VN')}đ` : 'Giá liên hệ' %>
+                        <%= formatProductPrice(product.price) %>
                     </div>
                     <div class="installment-note">Hoặc <strong>trả góp</strong></div>
                 </div>
@@ -165,7 +165,7 @@
                             <div class="review-meta">
                                 <strong><%= review.User ? review.User.userName : 'Khách hàng' %></strong>
                                 <span class="badge badge-ok">Đã mua hàng</span>
-                                <span class="muted"><%= review.createdAt ? new Date(review.createdAt).toLocaleDateString('vi-VN') : '' %></span>
+                                <span class="muted"><%= formatDate(review.createdAt) %></span>
                             </div>
                             <div class="stars" role="img" aria-label="<%= review.rating %> trên 5 sao">
                                 <% for (let i = 1; i <= 5; i++) { %><%- starSvg(i <= review.rating, 16) %><% } %>
