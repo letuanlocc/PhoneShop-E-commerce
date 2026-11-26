@@ -7,7 +7,6 @@
         const quantity = Number(item.quantity);
         return total + (Number.isFinite(price) && Number.isFinite(quantity) ? price * quantity : 0);
     }, 0);
-    const formatPrice = value => `${Number(value).toLocaleString('vi-VN')}đ`;
 %>
 <!DOCTYPE html>
 <html lang="vi">
