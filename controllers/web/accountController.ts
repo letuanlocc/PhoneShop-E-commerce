@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
-import { Product, OrderItem, Order, Address } from '../../models/index.js';
+import { Address } from '../../models/index.js';
 import * as orderService from '../../services/orderService.js';
+import * as cartService from '../../services/cartService.js';
 
 // GET /profile
 const getProfilePage = async (req: Request, res: Response) => {
@@ -33,16 +34,7 @@ const getProfilePage = async (req: Request, res: Response) => {
 const getCheckoutPage = async (req: Request, res: Response) => {
     const userId = req.data!.userId;
     try {
-        const order = await Order.findOne({
-            where: {
-                user_id: userId,
-                status: "pending"
-            },
-            include: [{
-                model: OrderItem,
-                include: [Product]
-            }]
-        });
+        const cartItems = await cartService.getCartItems(userId);
         const addresses = await Address.findAll({
             where: { user_id: userId },
             order: [['is_default', 'DESC']]
@@ -50,7 +42,7 @@ const getCheckoutPage = async (req: Request, res: Response) => {
 
         res.render('checkout', {
             user: req.data,
-            cartItems: order ? order.OrderItems : [],
+            cartItems,
             addresses
         });
     } catch (error) {
