@@ -1,10 +1,11 @@
+// API danh mục phía admin (/api/admin/categories). Nghiệp vụ nằm ở services/categoryService.ts.
 import type { Request, Response } from 'express';
-import { Category } from '../../../models/index.js';
+import * as categoryService from '../../../services/categoryService.js';
 
 // GET /api/admin/categories
 const listCategories = async (req: Request, res: Response) => {
     try {
-        const categories = await Category.findAll({ order: [['id', 'ASC']] });
+        const categories = await categoryService.listCategories();
         return res.status(200).json({ categories });
     } catch (error) {
         console.error("Lỗi lấy danh sách danh mục:", error);
@@ -15,7 +16,7 @@ const listCategories = async (req: Request, res: Response) => {
 // GET /api/admin/categories/:id
 const getCategory = async (req: Request, res: Response) => {
     try {
-        const category = await Category.findByPk(String(req.params.id));
+        const category = await categoryService.findCategory(String(req.params.id));
         if (!category) {
             return res.status(404).json({ error: "Danh mục không tồn tại" });
         }
@@ -35,14 +36,14 @@ const createCategory = async (req: Request, res: Response) => {
         });
     }
 
-    const find = await Category.findOne({ where: { name } });
-    if (find) {
+    // Lưu ý: kiểm tra trùng tên nằm ngoài try như code cũ (lỗi DB ở đây do Express trả 500 mặc định)
+    if (await categoryService.findCategoryByName(name)) {
         return res.status(400).json({
             error: "Tên danh mục đã tồn tại"
         });
     }
     try {
-        const category = await Category.create({ name });
+        const category = await categoryService.createCategory(name);
         return res.status(201).json({
             message: "Thêm danh mục thành công",
             data: category
@@ -57,13 +58,12 @@ const createCategory = async (req: Request, res: Response) => {
 // DELETE /api/admin/categories/:id
 const deleteCategory = async (req: Request, res: Response) => {
     try {
-        const category = await Category.findByPk(String(req.params.id));
-        if (!category) {
+        const deleted = await categoryService.deleteCategory(String(req.params.id));
+        if (!deleted) {
             return res.status(404).json({
                 error: "Danh mục không tồn tại"
             });
         }
-        await category.destroy();
         return res.status(200).json({
             message: "Xóa thành công"
         });
