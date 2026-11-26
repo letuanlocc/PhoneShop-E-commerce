@@ -26,6 +26,10 @@ export const listAddressesForCheckout = (userId: number) =>
         order: [['is_default', 'DESC']]
     });
 
+// Địa chỉ được chọn sẵn ở trang thanh toán: địa chỉ mặc định, không có thì địa chỉ đầu tiên.
+export const pickDefaultAddressId = (addresses: Address[]): number | null =>
+    (addresses.find(address => address.is_default) || addresses[0])?.id ?? null;
+
 // Thêm địa chỉ. Đặt làm mặc định thì bỏ cờ mặc định của các địa chỉ khác.
 export const addAddress = (userId: number, input: AddressInput) =>
     sequelize.transaction(async (transaction) => {

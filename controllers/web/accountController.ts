@@ -31,13 +31,15 @@ const getProfilePage = async (req: Request, res: Response) => {
 const getCheckoutPage = async (req: Request, res: Response) => {
     const userId = req.data!.userId;
     try {
-        const cartItems = await cartService.getCartItems(userId);
+        const { cartLines, cartTotal } = await cartService.getCartView(userId);
         const addresses = await addressService.listAddressesForCheckout(userId);
 
         res.render('checkout', {
             user: req.data,
-            cartItems,
-            addresses
+            cartLines,
+            cartTotal,
+            addresses,
+            defaultAddressId: addressService.pickDefaultAddressId(addresses)
         });
     } catch (error) {
         console.error("Lỗi khi lấy giỏ hàng:", error);
