@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import * as orderService from '../../services/orderService.js';
 
 // GET /admin
-// View admin.ejs cần: Categories (từ middleware loadCategories), user, error, success, orderCounts
+// View admin.ejs cần: categories (từ middleware loadCategories), user, error, success, orderCounts
 const getAdminPage = async (req: Request, res: Response) => {
     try {
         // Chỉ cần số lượng theo trạng thái; danh sách đơn được tải (phân trang) qua GET /api/admin/orders
