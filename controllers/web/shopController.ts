@@ -29,7 +29,7 @@ const renderHome = async (req: Request, res: Response) => {
             return res.redirect(`/?page=${totalPages}`);
         }
 
-        res.render("user", {
+        res.render("home", {
             productCards,
             user: req.user,
             search: '',
@@ -45,7 +45,7 @@ const renderSearchResults = async (req: Request, res: Response, search: string) 
     try {
         const productCards = await catalogService.searchProducts(search);
 
-        res.render("user", {
+        res.render("home", {
             productCards,
             user: req.user,
             search
@@ -75,7 +75,7 @@ const getCategoryPage = async (req: Request, res: Response) => {
         }
 
         res.render("category", {
-            result: data.category,       // view dùng result.name
+            category: data.category,
             productCards: data.productCards,
             user: req.user,
             pagination: { page, totalPages: data.totalPages },

@@ -1,5 +1,5 @@
 // Trang admin, tab Đơn hàng: lọc theo trạng thái + phân trang.
-// GET /api/admin/orders trả HTML (bảng + nút trang) render từ partials/admin-order-rows.ejs.
+// GET /api/admin/orders trả HTML (bảng + nút trang) render từ partials/admin-order-table.ejs.
 import { byId, closestTarget } from '../dom.js';
 import type { OrderListResponse } from '../types.js';
 
