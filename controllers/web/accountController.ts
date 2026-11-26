@@ -5,7 +5,7 @@ import * as cartService from '../../services/cartService.js';
 
 // GET /profile
 const getProfilePage = async (req: Request, res: Response) => {
-    const userId = req.data!.userId;
+    const userId = req.user!.userId;
     try {
         // Chỉ cần số đơn cho các nút lọc; danh sách đơn do client/profile.ts tải qua GET /api/orders
         const orderCounts = await orderService.countOrdersByStatus(userId);
@@ -13,7 +13,7 @@ const getProfilePage = async (req: Request, res: Response) => {
         const addresses = await addressService.listAddresses(userId);
 
         return res.render('profile', {
-            user: req.data,
+            user: req.user,
             // TODO: lấy dữ liệu thật của khách hàng
             addresses,       // [{ id, name, phone, address, is_default }]
             orderCounts,     // { all, processing, shipping, delivered, cancelled }
@@ -29,13 +29,13 @@ const getProfilePage = async (req: Request, res: Response) => {
 
 // GET /checkout
 const getCheckoutPage = async (req: Request, res: Response) => {
-    const userId = req.data!.userId;
+    const userId = req.user!.userId;
     try {
         const { cartLines, cartTotal } = await cartService.getCartView(userId);
         const addresses = await addressService.listAddressesForCheckout(userId);
 
         res.render('checkout', {
-            user: req.data,
+            user: req.user,
             cartLines,
             cartTotal,
             addresses,
