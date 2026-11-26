@@ -2,7 +2,9 @@ import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { ORDER_FILTERS, ORDER_STATUS_FLOW } from '../../../constants/orderStatus.js';
 import { sequelize, Order, OrderItem, Product, User } from '../../../models/index.js';
-import { queryPage, queryString, type ApiResult } from '../../../utils/http.js';
+import { queryPage, queryString } from '../../../utils/query.js';
+import { countPages, pageOffset } from '../../../utils/pagination.js';
+import { sendResult, type ServiceResult } from '../../../utils/serviceResult.js';
 
 
 // PATCH /api/admin/orders/:id      body: { status }
@@ -26,7 +28,7 @@ const updateOrderStatus = async (req: Request, res: Response) => {
     }
 
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ApiResult> => {
+        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
 
             const order = await Order.findOne({
                 where: { id: orderId },
@@ -62,8 +64,7 @@ const updateOrderStatus = async (req: Request, res: Response) => {
                 message: status === 'cancelled' ? "Đã hủy đơn hàng" : "Đã xác nhận, đơn đang giao"
             };
         });
-        if (result.error) return res.status(result.status).json({ error: result.error });
-        return res.status(result.status).json(result);
+        return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi hệ thống khi xử lý:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi xử lý" });
@@ -96,11 +97,11 @@ const getOrders = async (req: Request, res: Response) => {
 
             ...(paginated && {
                 limit: PAGE_SIZE,
-                offset: (page - 1) * PAGE_SIZE
+                offset: pageOffset(page, PAGE_SIZE)
             })
         });
 
-        const totalPages = paginated ? Math.max(Math.ceil(count / PAGE_SIZE), 1) : 1;
+        const totalPages = paginated ? countPages(count, PAGE_SIZE) : 1;
 
         res.render('partials/admin-order-rows', {
             orders,

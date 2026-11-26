@@ -3,7 +3,9 @@ import { Op } from 'sequelize';
 import { sequelize, Product, ProductDescription } from '../../../models/index.js';
 import cloudinary from '../../../config/cloudinary.js';
 import { parseSpecifications } from '../../../utils/specifications.js';
-import { errorMessage, queryPage, queryString } from '../../../utils/http.js';
+import { errorMessage } from '../../../utils/errors.js';
+import { queryPage, queryString } from '../../../utils/query.js';
+import { countPages, pageOffset } from '../../../utils/pagination.js';
 
 type Specification = { key: string; value: string | null };
 
@@ -36,10 +38,10 @@ const listProducts = async (req: Request, res: Response) => {
             order: [['id', 'ASC']],
             distinct: true,
             limit: PAGE_SIZE,
-            offset: (page - 1) * PAGE_SIZE
+            offset: pageOffset(page, PAGE_SIZE)
         });
 
-        const totalPages = Math.max(Math.ceil(count / PAGE_SIZE), 1) || 1;
+        const totalPages = countPages(count, PAGE_SIZE);
 
         const products = records.map(record => {
             const { descriptions, ...product } = record.get({ plain: true }) as Record<string, unknown> & {
