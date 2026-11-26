@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { Address } from '../../models/index.js';
+import * as addressService from '../../services/addressService.js';
 import * as orderService from '../../services/orderService.js';
 import * as cartService from '../../services/cartService.js';
 
@@ -10,10 +10,7 @@ const getProfilePage = async (req: Request, res: Response) => {
         // Chỉ cần số đơn cho các nút lọc; danh sách đơn do client/profile.ts tải qua GET /api/orders
         const orderCounts = await orderService.countOrdersByStatus(userId);
 
-        const addresses = await Address.findAll({
-            where: { user_id: userId },
-            order: [['is_default', 'DESC'], ['createdAt', 'DESC']]
-        });
+        const addresses = await addressService.listAddresses(userId);
 
         return res.render('profile', {
             user: req.data,
@@ -35,10 +32,7 @@ const getCheckoutPage = async (req: Request, res: Response) => {
     const userId = req.data!.userId;
     try {
         const cartItems = await cartService.getCartItems(userId);
-        const addresses = await Address.findAll({
-            where: { user_id: userId },
-            order: [['is_default', 'DESC']]
-        });
+        const addresses = await addressService.listAddressesForCheckout(userId);
 
         res.render('checkout', {
             user: req.data,
