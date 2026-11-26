@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
-import { ORDER_STATUS_FLOW } from '../../../constants/orderStatus.js';
+import { ORDER_FILTERS, ORDER_STATUS_FLOW } from '../../../constants/orderStatus.js';
 import { sequelize, Order, OrderItem, Product, User } from '../../../models/index.js';
 import { queryPage, queryString, type ApiResult } from '../../../utils/http.js';
 
@@ -75,11 +75,10 @@ const getOrders = async (req: Request, res: Response) => {
     const page = queryPage(req.query.page);
     const PAGE_SIZE = 6;
     const PAGINATED_STATUSES = ['all', 'cancelled', 'delivered'];
-    const VALID = ['all', 'processing', 'shipping', 'delivered', 'cancelled'];
 
     try {
 
-        if (!VALID.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
+        if (!ORDER_FILTERS.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
 
         const paginated = PAGINATED_STATUSES.includes(status);
 
@@ -117,4 +116,4 @@ const getOrders = async (req: Request, res: Response) => {
 
 };
 
-export { ORDER_STATUS_FLOW, updateOrderStatus, getOrders };
+export { updateOrderStatus, getOrders };
