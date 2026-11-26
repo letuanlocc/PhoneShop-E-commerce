@@ -1,19 +1,12 @@
 import type { Request, Response } from 'express';
-import { Product, OrderItem, Order } from '../../models/index.js';
+import * as cartService from '../../services/cartService.js';
 
 // GET /cart
 const getCartPage = async (req: Request, res: Response) => {
     try {
-        const userId = req.data!.userId;
-        const order = await Order.findOne({
-            where: { user_id: userId, status: 'pending' },
-            include: [{
-                model: OrderItem,
-                include: [Product]
-            }]
-        });
+        const cartItems = await cartService.getCartItems(req.data!.userId);
         return res.render('cart', {
-            cartItems: order ? order.OrderItems : [],
+            cartItems,
             user: req.data
         });
     } catch (error) {
