@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import Product from '../models/Product.js';
-import { errorMessage } from '../utils/http.js';
+import { errorMessage } from '../utils/errors.js';
 
 const requireForm = async (req: Request, res: Response, next: NextFunction) => {
     try {

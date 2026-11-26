@@ -5,7 +5,7 @@ import Product from '../models/Product.js';
 import Category from '../models/Category.js';
 import ProductDescription from '../models/ProductDescription.js';
 import cloudinary from '../config/cloudinary.js';
-import { errorMessage } from '../utils/http.js';
+import { errorMessage } from '../utils/errors.js';
 
 const dataDir = path.join(import.meta.dirname, '../data');
 

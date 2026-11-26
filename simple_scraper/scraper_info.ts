@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import { errorMessage } from '../utils/http.js';
+import { errorMessage } from '../utils/errors.js';
 
 async function scraper() {
     try {
