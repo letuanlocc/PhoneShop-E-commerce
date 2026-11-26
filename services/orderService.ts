@@ -3,6 +3,7 @@
 
 import { Op, type Includeable, type Transaction, type WhereOptions } from 'sequelize';
 import { sequelize, Address, Order, OrderItem, Product, User } from '../models/index.js';
+import { lockUser } from './userLock.js';
 import { ORDER_STATUS_FLOW } from '../constants/orderStatus.js';
 import { countPages, pageOffset } from '../utils/pagination.js';
 import type { ServiceResult } from '../utils/serviceResult.js';
@@ -95,10 +96,6 @@ const restoreStock = async (orderId: number, transaction: Transaction) => {
         await product.update({ stock: product.stock + item.quantity }, { transaction });
     }
 };
-
-// Khóa dòng user để các thao tác giỏ/đơn của cùng một người chạy lần lượt, không chồng nhau.
-const lockUser = (userId: number, transaction: Transaction) =>
-    User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
 
 // ---------- Ghi (phía khách) ----------
 
