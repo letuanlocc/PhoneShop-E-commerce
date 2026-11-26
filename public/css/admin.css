@@ -99,6 +99,6 @@ td:last-child, th:last-child { text-align: right; white-space: nowrap; }
 
 /* Phân trang trong trang admin: tách khỏi bảng, nút căn giữa */
 #productPagination.pagination,
-#adminOrderPagination .pagination { margin-top: 20px; }
-#adminOrderPagination .pagination { margin-bottom: 4px; }
+#adminOrderList .pagination { margin-top: 20px; }
+#adminOrderList .pagination { margin-bottom: 4px; }
 .card .page-link { cursor: pointer; font-family: inherit; }

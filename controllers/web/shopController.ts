@@ -106,18 +106,39 @@ const searchProduct = async (req: Request, res: Response) => {
 // GET /categories/:id
 const getCategoryPage = async (req: Request, res: Response) => {
     try {
-        const categoryId = String(req.params.id);
-        const result = await Category.findByPk(categoryId, {
-            include: Product
-        });
-        const Categories = await Category.findAll();
-        if (!result) {
+        const page = queryPage(req.query.page);
+        const categoryId = Number(req.params.id);
+
+        // Chỉ lấy thông tin danh mục (tên...), không kèm sản phẩm
+        const category = await Category.findByPk(categoryId);
+        if (!category) {
             return res.status(404).send("Không tìm thấy category");
         }
+
+        // Sản phẩm của danh mục, mỗi lần chỉ lấy 1 trang
+        const { count, rows: products } = await Product.findAndCountAll({
+            where: { category_id: categoryId },
+            order: [['id', 'ASC']],
+            limit: PAGE_SIZE,
+            offset: (page - 1) * PAGE_SIZE
+        });
+
+        const totalPages = Math.max(Math.ceil(count / PAGE_SIZE), 1);
+
+        // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối của danh mục này
+        if (page > totalPages) {
+            return res.redirect(`/categories/${categoryId}?page=${totalPages}`);
+        }
+
+        const Categories = await Category.findAll();   // danh sách cho menu header
+
         res.render("category", {
             Categories,
-            result,
-            user: req.data
+            result: category,       // view dùng result.name
+            products,
+            user: req.data,
+            pagination: { page, totalPages },
+            pageBase: `/categories/${categoryId}?`
         });
 
     } catch (error) {
