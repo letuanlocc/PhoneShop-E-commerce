@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= result.name %> - PhoneShop</title>
+    <title><%= category.name %> - PhoneShop</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/user.css">
@@ -17,10 +17,10 @@
         <nav class="breadcrumb" aria-label="Đường dẫn">
             <a href="/">Trang chủ</a>
             <span aria-hidden="true">/</span>
-            <span class="current"><%= result.name %></span>
+            <span class="current"><%= category.name %></span>
         </nav>
 
-        <h1 class="page-title"><%= result.name %></h1>
+        <h1 class="page-title"><%= category.name %></h1>
 
         <h2 class="section-title">Chọn theo tiêu chí</h2>
         <div class="filter-list">
