@@ -4,11 +4,11 @@ import * as cartService from '../../services/cartService.js';
 // GET /cart
 const getCartPage = async (req: Request, res: Response) => {
     try {
-        const { cartLines, cartTotal } = await cartService.getCartView(req.data!.userId);
+        const { cartLines, cartTotal } = await cartService.getCartView(req.user!.userId);
         return res.render('cart', {
             cartLines,
             cartTotal,
-            user: req.data
+            user: req.user
         });
     } catch (error) {
         console.error("Lỗi tải giỏ hàng:", error);

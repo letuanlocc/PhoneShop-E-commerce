@@ -28,7 +28,7 @@ export const authenticate = async (email: string, password: string): Promise<Use
     return passwordMatches ? user : null;
 };
 
-// JWT lưu trong cookie "token"; middleware/authMiddleware.ts giải mã lại thành req.data.
+// JWT lưu trong cookie "token"; middleware/authMiddleware.ts giải mã lại thành req.user.
 export const createLoginToken = (user: User): string => {
     const payload: AuthUser = { userName: user.username, userId: user.id, email: user.email, role: user.role };
     return jwt.sign(

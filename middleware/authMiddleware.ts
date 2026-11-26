@@ -14,7 +14,7 @@ const requireAuth = (req: Request, res: Response, next: NextFunction) => {
     }
 
     try {
-        req.data = verifyToken(token);
+        req.user = verifyToken(token);
         next();
     } catch (err) {
         return res.redirect('/login');
@@ -25,14 +25,14 @@ const requireAuth = (req: Request, res: Response, next: NextFunction) => {
 const checkUser = (req: Request, res: Response, next: NextFunction) => {
     const token: string | undefined = req.cookies.token;
     if (!token) {
-        req.data = null;
+        req.user = null;
         next();
     } else {
         try {
-            req.data = verifyToken(token);
+            req.user = verifyToken(token);
             next();
         } catch (err) {
-            req.data = null;
+            req.user = null;
             next();
         }
     }
@@ -52,7 +52,7 @@ const requireAdmin = (req: Request, res: Response, next: NextFunction) => {
             return res.status(403).send("Access denied");
         }
 
-        req.data = decoded;
+        req.user = decoded;
         next();
 
     } catch (err) {

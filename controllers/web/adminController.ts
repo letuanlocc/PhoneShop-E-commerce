@@ -9,7 +9,7 @@ const getAdminPage = async (req: Request, res: Response) => {
         const orderCounts = await orderService.countOrdersByStatus();
 
         return res.render('admin', {
-            user: req.data,
+            user: req.user,
             error: req.query.error,
             success: req.query.success,
             orderCounts

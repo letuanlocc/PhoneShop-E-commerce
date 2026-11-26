@@ -9,7 +9,7 @@ import { sendResult } from '../../utils/serviceResult.js';
 // Đặt hàng: chốt giỏ hàng thành đơn 'processing'.
 const placeOrder = async (req: Request, res: Response) => {
     try {
-        const result = await orderService.placeOrder(Number(req.data?.userId), req.body);
+        const result = await orderService.placeOrder(Number(req.user?.userId), req.body);
         return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi đặt hàng:", error);
@@ -24,7 +24,7 @@ const updateOrder = async (req: Request, res: Response) => {
 
     if (status === 'cancelled') {
         try {
-            const result = await orderService.cancelOrderByCustomer(req.data!.userId, Number(req.params.id));
+            const result = await orderService.cancelOrderByCustomer(req.user!.userId, Number(req.params.id));
             return sendResult(res, result);
         } catch (error) {
             console.error("Lỗi hủy đơn:", error);
@@ -34,7 +34,7 @@ const updateOrder = async (req: Request, res: Response) => {
 
     if (status === 'delivered') {
         try {
-            const result = await orderService.confirmDelivered(req.data!.userId, Number(req.params.id));
+            const result = await orderService.confirmDelivered(req.user!.userId, Number(req.params.id));
             return sendResult(res, result);
         } catch (error) {
             console.error("Lỗi giao hàng:", error);
@@ -53,7 +53,7 @@ const getMyOrders = async (req: Request, res: Response) => {
     try {
         if (!ORDER_FILTERS.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
 
-        const { orders, totalPages } = await orderService.listCustomerOrders(req.data!.userId, status, page);
+        const { orders, totalPages } = await orderService.listCustomerOrders(req.user!.userId, status, page);
 
         // render có callback: lấy chuỗi HTML về thay vì gửi thẳng, rồi bọc vào JSON
         res.render('partials/order-list', {
