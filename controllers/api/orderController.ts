@@ -1,74 +1,15 @@
+// API đơn hàng của khách đang đăng nhập (/api/orders). Nghiệp vụ nằm ở services/orderService.ts.
 import type { Request, Response } from 'express';
-import { Op } from 'sequelize';
-import { sequelize, Product, OrderItem, Order, User, Address } from '../../models/index.js';
-import { queryPage, queryString } from '../../utils/query.js';
-import { countPages, pageOffset } from '../../utils/pagination.js';
-import { sendResult, type ServiceResult } from '../../utils/serviceResult.js';
+import * as orderService from '../../services/orderService.js';
 import { ORDER_FILTERS } from '../../constants/orderStatus.js';
+import { queryPage, queryString } from '../../utils/query.js';
+import { sendResult } from '../../utils/serviceResult.js';
 
-// POST /api/orders        body: { name, phone, address }
-// Đặt hàng: chốt đơn 'pending' (giỏ hàng) thành 'processing'.
+// POST /api/orders        body: { name, phone, address } hoặc { address_id }
+// Đặt hàng: chốt giỏ hàng thành đơn 'processing'.
 const placeOrder = async (req: Request, res: Response) => {
-    const userId = Number(req.data?.userId);
-    let { name, phone, address, address_id } = req.body;
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
-            await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
-
-            const order = await Order.findOne({
-                where: {
-                    user_id: userId,
-                    status: 'pending'
-                },
-                transaction,
-                lock: transaction.LOCK.UPDATE
-            });
-
-            if (!order) return { status: 404, error: "Không tìm thấy giỏ hàng" };
-
-            if (address_id) {
-                const saved = await Address.findOne({
-                    where: { id: address_id, user_id: userId },
-                    transaction
-                });
-                if (!saved) return { status: 400, error: "Địa chỉ không hợp lệ" };
-                name = saved.name;
-                phone = saved.phone;
-                address = saved.address;
-            }
-            if (!name || !phone || !address) {
-                return { status: 400, error: "Thiếu thông tin người nhận" };
-            }
-
-            const orderItems = await OrderItem.findAll({
-                where: { order_id: order.id },
-                order: [['product_id', 'ASC']],
-                transaction
-            });
-            //
-            let totalAmount = 0;
-            for (const i of orderItems) {
-                const product = i.product_id == null ? null
-                    : await Product.findByPk(i.product_id, { transaction, lock: transaction.LOCK.UPDATE });
-                if (!product) return { status: 400, error: "Có sản phẩm không còn bán" };
-                if (i.quantity > product.stock) {
-                    return { status: 400, error: `${product.name} không đủ tồn kho` };
-                }
-                await product.update({ stock: product.stock - i.quantity }, { transaction });
-                await i.update({ price_at_that_time: product.price }, { transaction });
-                totalAmount += i.quantity * Number(product.price);
-            }
-
-            await order.update({
-                total_amount: totalAmount,
-                status: 'processing',
-                shipping_address: address,
-                phone: phone,
-                receiver_name: name
-            }, { transaction });
-
-            return { status: 201, message: "Đặt hàng thành công", orderId: order.id };
-        });
+        const result = await orderService.placeOrder(Number(req.data?.userId), req.body);
         return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi đặt hàng:", error);
@@ -76,129 +17,45 @@ const placeOrder = async (req: Request, res: Response) => {
     }
 };
 
-// Khách hủy đơn: chỉ cho đơn 'processing' của chính khách, cộng lại tồn kho.
-const cancelOrder = async (req: Request, res: Response) => {
-    const userId = req.data!.userId;
-    const orderId = Number(req.params.id);
-
-    try {
-        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
-            await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
-
-            const order = await Order.findOne({
-                where: { user_id: userId, id: orderId, status: "processing" },
-                transaction,
-                lock: transaction.LOCK.UPDATE
-            });
-
-            if (!order) return { status: 404, error: "Không tìm thấy đơn có thể hủy" };
-
-            const items = await OrderItem.findAll({
-                where: { order_id: order.id },
-                order: [['product_id', 'ASC']],
-                transaction
-            });
-
-            for (const i of items) {
-                if (i.product_id == null) continue;
-                const product = await Product.findByPk(i.product_id, { transaction, lock: transaction.LOCK.UPDATE });
-
-                if (!product) continue;
-
-                await product.update({
-                    stock: product.stock + i.quantity
-                }, { transaction });
-            }
-
-            await order.update({
-                status: "cancelled"
-            }, { transaction });
-            return { status: 200, message: "Đã hủy đơn hàng" };
-        });
-        return sendResult(res, result);
-    } catch (error) {
-        console.error("Lỗi hủy đơn:", error);
-        return res.status(500).json({ error: "Lỗi hệ thống khi hủy đơn" });
-    }
-};
-
-// Khách xác nhận đã nhận hàng.
-// Các bước gợi ý: tìm đơn theo id VÀ user_id = req.data.userId (không cho xác nhận đơn người khác),
-// chỉ cho đơn đang 'shipping', rồi đổi sang 'delivered'. Trả { message }.
-const receiveOrder = async (req: Request, res: Response) => {
-    const userId = req.data!.userId;
-    const orderId = Number(req.params.id);
-    try {
-        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
-            await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
-
-            const order = await Order.findOne({
-                where: { user_id: userId, id: orderId, status: "shipping" },
-                transaction,
-                lock: transaction.LOCK.UPDATE
-            });
-
-            if (!order) return { status: 404, error: "Không tìm thấy đơn đang giao" };
-
-            await order.update({
-                status: 'delivered'
-            }, { transaction });
-
-            return { status: 200, message: "Đã xác nhận nhận hàng" };
-        });
-        return sendResult(res, result);
-    } catch (error) {
-        console.error("Lỗi giao hàng:", error);
-        return res.status(500).json({ error: "Lỗi hệ thống khi giao hàng" });
-    }
-};
-
 // PATCH /api/orders/:id      body: { status: 'cancelled' | 'delivered' }
-// Khách chỉ được đổi đơn của mình sang 2 trạng thái này.
-const updateOrder = (req: Request, res: Response) => {
+// Khách chỉ được hủy đơn chờ xác nhận, hoặc xác nhận đã nhận đơn đang giao.
+const updateOrder = async (req: Request, res: Response) => {
     const status = req.body.status;
 
-    if (status === 'cancelled') return cancelOrder(req, res);
-    if (status === 'delivered') return receiveOrder(req, res);
+    if (status === 'cancelled') {
+        try {
+            const result = await orderService.cancelOrderByCustomer(req.data!.userId, Number(req.params.id));
+            return sendResult(res, result);
+        } catch (error) {
+            console.error("Lỗi hủy đơn:", error);
+            return res.status(500).json({ error: "Lỗi hệ thống khi hủy đơn" });
+        }
+    }
+
+    if (status === 'delivered') {
+        try {
+            const result = await orderService.confirmDelivered(req.data!.userId, Number(req.params.id));
+            return sendResult(res, result);
+        } catch (error) {
+            console.error("Lỗi giao hàng:", error);
+            return res.status(500).json({ error: "Lỗi hệ thống khi giao hàng" });
+        }
+    }
 
     return res.status(400).json({ error: "Trạng thái không hợp lệ" });
 };
 
+// GET /api/orders?status=all&page=1
+// Trả HTML danh sách đơn (partials/order-list.ejs) để client/profile.ts đặt vào #orderList.
 const getMyOrders = async (req: Request, res: Response) => {
-    const userId = req.data!.userId;
     const status = queryString(req.query.status) ?? '';
     const page = queryPage(req.query.page);
-    const PAGE_SIZE = 3;
-    const PAGINATED_STATUSES = ['all', 'cancelled'];
     try {
         if (!ORDER_FILTERS.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
 
-        const where = {
-            user_id: userId,
-            status: status === 'all' ? { [Op.ne]: 'pending' } : status
-        };
+        const { orders, totalPages } = await orderService.listCustomerOrders(req.data!.userId, status, page);
 
-        const paginated = PAGINATED_STATUSES.includes(status);
-
-        const { count, rows: orders } = await Order.findAndCountAll({
-            where,
-            include: [
-                {
-                    model: OrderItem,
-                    include: [Product]
-                }
-            ],
-            distinct: true,
-            order: [['createdAt', 'DESC'], ['id', 'DESC']],
-
-            ...(paginated && {
-                limit: PAGE_SIZE,
-                offset: pageOffset(page, PAGE_SIZE)
-            })
-        });
-
-        const totalPages = paginated ? countPages(count, PAGE_SIZE) : 1;
-
+        // render có callback: lấy chuỗi HTML về thay vì gửi thẳng, rồi bọc vào JSON
         res.render('partials/order-list', {
             orders,
             pagination: { page, totalPages }
@@ -212,4 +69,4 @@ const getMyOrders = async (req: Request, res: Response) => {
     }
 };
 
-export { placeOrder, updateOrder, cancelOrder, receiveOrder, getMyOrders };
+export { placeOrder, updateOrder, getMyOrders };
