@@ -47,7 +47,7 @@ const updateOrder = async (req: Request, res: Response) => {
 
 // GET /api/orders?status=all&page=1
 // Trả HTML danh sách đơn (partials/order-list.ejs) để client/profile.ts đặt vào #orderList.
-const getMyOrders = async (req: Request, res: Response) => {
+const listMyOrders = async (req: Request, res: Response) => {
     const status = queryString(req.query.status) ?? '';
     const page = queryPage(req.query.page);
     try {
@@ -69,4 +69,4 @@ const getMyOrders = async (req: Request, res: Response) => {
     }
 };
 
-export { placeOrder, updateOrder, getMyOrders };
+export { placeOrder, updateOrder, listMyOrders };

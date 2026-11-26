@@ -6,7 +6,7 @@ import { queryPage, queryString } from '../../utils/query.js';
 
 // GET /            -> trang chủ có phân trang
 // GET /?search=... -> kết quả tìm kiếm (cùng view)
-const getHomeOrSearch = async (req: Request, res: Response) => {
+const getHomePage = async (req: Request, res: Response) => {
     // Admin không xem trang khách
     if (req.user?.role === "admin") {
         return res.redirect("/admin");
@@ -115,4 +115,4 @@ const getProductPage = async (req: Request, res: Response) => {
     }
 };
 
-export { getHomeOrSearch, getCategoryPage, getProductPage };
+export { getHomePage, getCategoryPage, getProductPage };

@@ -1,9 +1,9 @@
 // /api/me: tài khoản của người đang đăng nhập
 import { Router } from 'express';
 import { requireAuth } from '../../middleware/authMiddleware.js';
-import * as profile from '../../controllers/api/profileController.js';
-import * as address from '../../controllers/api/addressController.js';
-import * as favorite from '../../controllers/api/favoriteController.js';
+import * as profile from '../../controllers/api/profileApiController.js';
+import * as address from '../../controllers/api/addressApiController.js';
+import * as favorite from '../../controllers/api/favoriteApiController.js';
 
 const router = Router();
 

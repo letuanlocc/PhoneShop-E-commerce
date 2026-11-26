@@ -30,7 +30,7 @@ const updateOrderStatus = async (req: Request, res: Response) => {
 
 // GET /api/admin/orders?status=all&page=1
 // Trả HTML bảng đơn + phân trang (partials/admin-order-table.ejs) để client/admin.ts đặt vào #adminOrderList.
-const getOrders = async (req: Request, res: Response) => {
+const listOrders = async (req: Request, res: Response) => {
     const status = queryString(req.query.status) ?? '';
     const page = queryPage(req.query.page);
 
@@ -52,4 +52,4 @@ const getOrders = async (req: Request, res: Response) => {
     }
 };
 
-export { updateOrderStatus, getOrders };
+export { updateOrderStatus, listOrders };
