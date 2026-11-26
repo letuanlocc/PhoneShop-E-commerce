@@ -43,9 +43,9 @@
         </div>
 
         <div class="product-grid">
-            <% if (result.Products && result.Products.length > 0) { %>
+            <% if (products.length > 0) { %>
 
-                <% result.Products.forEach(product => { %>
+                <% products.forEach(product => { %>
                     <article class="product-card">
                         <a href="/products/<%= product.slug %>" class="product-image" aria-label="<%= product.name %>">
                             <img src="<%= product.image_url %>" alt="<%= product.name %>">
@@ -77,6 +77,8 @@
                 <div class="no-products">Không có sản phẩm nào trong danh mục này.</div>
             <% } %>
         </div>
+
+        <%- include('partials/pagination') %>
     </main>
 
     <%- include('partials/floating') %>
