@@ -1,13 +1,4 @@
-<%
-    const cartItemsList = typeof cartItems !== 'undefined' && Array.isArray(cartItems)
-        ? cartItems
-        : [];
-    const cartTotal = cartItemsList.reduce((total, item) => {
-        const price = Number(item.price_at_that_time);
-        const quantity = Number(item.quantity);
-        return total + (Number.isFinite(price) && Number.isFinite(quantity) ? price * quantity : 0);
-    }, 0);
-%>
+<%# Dữ liệu từ controller: cartLines (mỗi dòng đã tính sẵn tiền), cartTotal. Xem cartService.toCartLines %>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -31,19 +22,16 @@
 
         <h1 class="page-title">Giỏ hàng của bạn</h1>
 
-        <% if (cartItemsList.length > 0) { %>
+        <% if (cartLines.length > 0) { %>
             <div class="cart-layout">
                 <section class="cart-items" aria-label="Sản phẩm trong giỏ hàng">
                     <div class="cart-items-heading">
                         <h2>Sản phẩm</h2>
-                        <span><%= cartItemsList.length %> sản phẩm</span>
+                        <span><%= cartLines.length %> sản phẩm</span>
                     </div>
 
-                    <% cartItemsList.forEach(item => { %>
-                        <% const product = item.Product; %>
-                        <% const quantity = Number(item.quantity); %>
-                        <% const price = Number(item.price_at_that_time); %>
-                        <% const lineTotal = Number.isFinite(quantity) && Number.isFinite(price) ? quantity * price : 0; %>
+                    <% cartLines.forEach(line => { %>
+                        <% const product = line.product; %>
                         <article class="cart-item">
                             <a class="cart-item-image" href="<%= product && product.slug ? `/products/${product.slug}` : '/' %>">
                                 <% if (product && product.image_url) { %>
@@ -62,26 +50,26 @@
                                     <% } %>
                                 </h3>
                                 <p class="cart-item-unit-price">
-                                    Đơn giá: <%= Number.isFinite(price) ? formatPrice(price) : 'Chưa có giá' %>
+                                    Đơn giá: <%= line.unitPrice === null ? 'Chưa có giá' : formatPrice(line.unitPrice) %>
                                 </p>
                             </div>
 
                             <% if (product) { %>
                                 <div class="qty-stepper" role="group" aria-label="Số lượng <%= product.name %>"
-                                    data-product-id="<%= item.product_id %>" data-quantity="<%= Number.isFinite(quantity) ? quantity : 0 %>">
-                                    <button type="button" class="remove-cart-item" data-product-id="<%= item.product_id %>" aria-label="Giảm một sản phẩm">
+                                    data-product-id="<%= line.productId %>" data-quantity="<%= line.quantity %>">
+                                    <button type="button" class="remove-cart-item" data-product-id="<%= line.productId %>" aria-label="Giảm một sản phẩm">
                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
                                     </button>
-                                    <span class="qty-value"><%= Number.isFinite(quantity) ? quantity : 0 %></span>
-                                    <button type="button" class="add-cart-item" data-product-id="<%= item.product_id %>" aria-label="Tăng thêm một sản phẩm">
+                                    <span class="qty-value"><%= line.quantity %></span>
+                                    <button type="button" class="add-cart-item" data-product-id="<%= line.productId %>" aria-label="Tăng thêm một sản phẩm">
                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                                     </button>
                                 </div>
                                 <button type="button" class="link-btn"
-                                    data-action-url="/api/cart/items/<%= item.product_id %>" data-method="DELETE">Xóa</button>
+                                    data-action-url="/api/cart/items/<%= line.productId %>" data-method="DELETE">Xóa</button>
                             <% } %>
 
-                            <strong class="cart-item-total"><%= formatPrice(lineTotal) %></strong>
+                            <strong class="cart-item-total"><%= formatPrice(line.lineTotal) %></strong>
                         </article>
                     <% }) %>
 
