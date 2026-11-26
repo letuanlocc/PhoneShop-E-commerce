@@ -1,10 +1,6 @@
-<%
-    // Thẻ sản phẩm dùng chung cho trang chủ (user.ejs) và trang danh mục (category.ejs).
-    // Cần: product. Tuỳ chọn: showInstallment = true để hiện nhãn "Trả góp 0%".
-    const productSpecifications = product.descriptions || [];
-    const screenSizeSpec = productSpecifications.find(spec => spec.key.includes("Kích thước màn hình"));
-    const storageSpec = productSpecifications.find(spec => spec.key.includes("Bộ nhớ trong"));
-%>
+<%# Thẻ sản phẩm dùng chung cho trang chủ (user.ejs) và trang danh mục (category.ejs).
+    Cần: product, highlights (thông số nổi bật, xem catalogService.toProductCard).
+    Tuỳ chọn: showInstallment = true để hiện nhãn "Trả góp 0%". %>
 <article class="product-card">
     <a href="/products/<%= product.slug %>" class="product-image" aria-label="<%= product.name %>">
         <% if (locals.showInstallment) { %>
@@ -20,10 +16,11 @@
             <%= formatProductPrice(product.price) %>
         </div>
 
-        <% if (screenSizeSpec || storageSpec) { %>
+        <% if (highlights.length > 0) { %>
             <div class="specs">
-                <% if (screenSizeSpec) { %><span><%= screenSizeSpec.value %></span><% } %>
-                <% if (storageSpec) { %><span><%= storageSpec.value %></span><% } %>
+                <% highlights.forEach(value => { %>
+                    <span><%= value %></span>
+                <% }) %>
             </div>
         <% } %>
 

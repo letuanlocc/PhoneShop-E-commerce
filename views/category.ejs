@@ -43,10 +43,10 @@
         </div>
 
         <div class="product-grid">
-            <% if (products.length > 0) { %>
+            <% if (productCards.length > 0) { %>
 
-                <% products.forEach(product => { %>
-                    <%- include('partials/product-card', { product }) %>
+                <% productCards.forEach(card => { %>
+                    <%- include('partials/product-card', { product: card.product, highlights: card.highlights }) %>
                 <% }) %>
 
             <% } else { %>

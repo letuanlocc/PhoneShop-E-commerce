@@ -1,10 +1,5 @@
 <%
-    // reviews: [{ rating, content, createdAt, User: { userName } }] (chưa có dữ liệu, truyền từ controller sau)
-    const reviews = Array.isArray(locals.reviews) ? locals.reviews : [];
-    const reviewCount = reviews.length;
-    const averageRating = reviewCount ? reviews.reduce((sum, review) => sum + Number(review.rating), 0) / reviewCount : 0;
-    const averageText = reviewCount ? averageRating.toFixed(1).replace('.', ',') : '–';
-    const inStock = product.stock === undefined || product.stock === null || product.stock > 0;
+    // Dữ liệu đã tính sẵn ở controller/service: inStock, specificationRows, reviewSummary, reviews
     const starSvg = (filled, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : 'none'}" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 14.7 9 21 9.6 16.2 13.8 17.7 20 12 16.8 6.3 20 7.8 13.8 3 9.6 9.3 9"/></svg>`;
 %>
 <!DOCTYPE html>
@@ -44,9 +39,9 @@
                     </span>
                     <span class="rating">
                         <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 14.7 9 21 9.6 16.2 13.8 17.7 20 12 16.8 6.3 20 7.8 13.8 3 9.6 9.3 9"/></svg>
-                        <%= averageText %>
+                        <%= reviewSummary.averageText %>
                     </span>
-                    <a class="muted" href="#reviews">(<%= reviewCount %> đánh giá)</a>
+                    <a class="muted" href="#reviews">(<%= reviewSummary.count %> đánh giá)</a>
                 </div>
 
                 <div class="detail-actions">
@@ -113,13 +108,13 @@
         <section class="specs-card" id="specs">
             <h2>Thông số kỹ thuật</h2>
 
-            <% if (productDescriptions && productDescriptions.length > 0) { %>
+            <% if (specificationRows.length > 0) { %>
                 <div class="specs-table">
-                    <% productDescriptions.forEach(specification => { %>
+                    <% specificationRows.forEach(specification => { %>
                         <div class="spec-row">
                             <div class="spec-name"><%= specification.key %></div>
                             <div class="spec-value">
-                                <% String(specification.value ?? '').split(/\r?\n|;|\|/).map(part => part.trim()).filter(Boolean).forEach(part => { %>
+                                <% specification.lines.forEach(part => { %>
                                     <div class="spec-line"><%= part %></div>
                                 <% }) %>
                             </div>
@@ -136,22 +131,20 @@
 
             <div class="review-summary">
                 <div class="review-score">
-                    <div class="review-score-number"><strong><%= averageText %></strong> <span>/ 5</span></div>
-                    <div class="stars" role="img" aria-label="Điểm trung bình <%= averageText %> trên 5 sao">
-                        <% for (let i = 1; i <= 5; i++) { %><%- starSvg(i <= Math.round(averageRating), 20) %><% } %>
+                    <div class="review-score-number"><strong><%= reviewSummary.averageText %></strong> <span>/ 5</span></div>
+                    <div class="stars" role="img" aria-label="Điểm trung bình <%= reviewSummary.averageText %> trên 5 sao">
+                        <% for (let i = 1; i <= 5; i++) { %><%- starSvg(i <= reviewSummary.roundedAverage, 20) %><% } %>
                     </div>
-                    <span class="muted"><%= reviewCount %> đánh giá</span>
+                    <span class="muted"><%= reviewSummary.count %> đánh giá</span>
                 </div>
 
                 <div class="review-bars">
-                    <% [5, 4, 3, 2, 1].forEach(star => { %>
-                        <% const starCount = reviews.filter(review => Number(review.rating) === star).length; %>
-                        <% const starPercent = reviewCount ? Math.round(starCount / reviewCount * 100) : 0; %>
+                    <% reviewSummary.bars.forEach(bar => { %>
                         <div class="review-bar-row">
-                            <span><%= star %> sao</span>
+                            <span><%= bar.star %> sao</span>
                             <%# In cả thuộc tính style bằng EJS để trình kiểm tra CSS của editor không báo lỗi %>
-                            <div class="review-bar"><div <%- `style="width: ${starPercent}%"` %>></div></div>
-                            <span class="muted"><%= starCount %></span>
+                            <div class="review-bar"><div <%- `style="width: ${bar.percent}%"` %>></div></div>
+                            <span class="muted"><%= bar.count %></span>
                         </div>
                     <% }) %>
                 </div>
@@ -174,7 +167,7 @@
                         </div>
                     </article>
                 <% }) %>
-                <% if (reviewCount === 0) { %>
+                <% if (reviewSummary.count === 0) { %>
                     <p class="muted">Sản phẩm này chưa có đánh giá nào.</p>
                 <% } %>
             </div>

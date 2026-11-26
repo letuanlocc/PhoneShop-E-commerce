@@ -4,9 +4,10 @@ import * as cartService from '../../services/cartService.js';
 // GET /cart
 const getCartPage = async (req: Request, res: Response) => {
     try {
-        const cartItems = await cartService.getCartItems(req.data!.userId);
+        const { cartLines, cartTotal } = await cartService.getCartView(req.data!.userId);
         return res.render('cart', {
-            cartItems,
+            cartLines,
+            cartTotal,
             user: req.data
         });
     } catch (error) {

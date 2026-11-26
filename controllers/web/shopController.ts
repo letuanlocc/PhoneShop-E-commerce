@@ -1,6 +1,7 @@
 // Các trang cửa hàng phía khách. Controller chỉ đọc request, gọi catalogService và chọn view.
 import type { Request, Response } from 'express';
 import * as catalogService from '../../services/catalogService.js';
+import * as reviewService from '../../services/reviewService.js';
 import { queryPage, queryString } from '../../utils/query.js';
 
 // GET /            -> trang chủ có phân trang
@@ -21,7 +22,7 @@ const getHomeOrSearch = async (req: Request, res: Response) => {
 const renderHome = async (req: Request, res: Response) => {
     try {
         const page = queryPage(req.query.page);
-        const { products, total, totalPages } = await catalogService.listProductsPage(page);
+        const { productCards, total, totalPages } = await catalogService.listProductsPage(page);
 
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối
         if (page > totalPages) {
@@ -29,7 +30,7 @@ const renderHome = async (req: Request, res: Response) => {
         }
 
         res.render("user", {
-            products,
+            productCards,
             user: req.data,
             search: '',
             pagination: { page, totalPages, total }
@@ -42,10 +43,10 @@ const renderHome = async (req: Request, res: Response) => {
 
 const renderSearchResults = async (req: Request, res: Response, search: string) => {
     try {
-        const products = await catalogService.searchProducts(search);
+        const productCards = await catalogService.searchProducts(search);
 
         res.render("user", {
-            products,
+            productCards,
             user: req.data,
             search
         });
@@ -75,7 +76,7 @@ const getCategoryPage = async (req: Request, res: Response) => {
 
         res.render("category", {
             result: data.category,       // view dùng result.name
-            products: data.products,
+            productCards: data.productCards,
             user: req.data,
             pagination: { page, totalPages: data.totalPages },
             pageBase: `/categories/${categoryId}?`
@@ -96,10 +97,16 @@ const getProductPage = async (req: Request, res: Response) => {
             });
         }
 
+        // Chức năng đánh giá chưa làm: luôn là danh sách rỗng
+        const reviews: reviewService.ReviewLike[] = [];
+
         res.render('product-detail', {
             product: detail.product,
             user: req.data,
-            productDescriptions: detail.productDescriptions
+            inStock: detail.inStock,
+            specificationRows: detail.specificationRows,
+            reviews,
+            reviewSummary: reviewService.summarizeReviews(reviews)
         });
     } catch (error) {
         return res.status(500).json({
