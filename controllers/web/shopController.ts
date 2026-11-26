@@ -8,7 +8,7 @@ import { queryPage, queryString } from '../../utils/query.js';
 // GET /?search=... -> kết quả tìm kiếm (cùng view)
 const getHomeOrSearch = async (req: Request, res: Response) => {
     // Admin không xem trang khách
-    if (req.data?.role === "admin") {
+    if (req.user?.role === "admin") {
         return res.redirect("/admin");
     }
 
@@ -31,7 +31,7 @@ const renderHome = async (req: Request, res: Response) => {
 
         res.render("user", {
             productCards,
-            user: req.data,
+            user: req.user,
             search: '',
             pagination: { page, totalPages, total }
         });
@@ -47,7 +47,7 @@ const renderSearchResults = async (req: Request, res: Response, search: string) 
 
         res.render("user", {
             productCards,
-            user: req.data,
+            user: req.user,
             search
         });
     } catch (error) {
@@ -77,7 +77,7 @@ const getCategoryPage = async (req: Request, res: Response) => {
         res.render("category", {
             result: data.category,       // view dùng result.name
             productCards: data.productCards,
-            user: req.data,
+            user: req.user,
             pagination: { page, totalPages: data.totalPages },
             pageBase: `/categories/${categoryId}?`
         });
@@ -102,7 +102,7 @@ const getProductPage = async (req: Request, res: Response) => {
 
         res.render('product-detail', {
             product: detail.product,
-            user: req.data,
+            user: req.user,
             inStock: detail.inStock,
             specificationRows: detail.specificationRows,
             reviews,

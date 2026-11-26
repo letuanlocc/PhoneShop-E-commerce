@@ -10,7 +10,7 @@ const isPositiveInteger = (value: number) => Number.isInteger(value) && value > 
 const addCartItem = async (req: Request, res: Response) => {
     const productId = Number(req.body.productId);
     const quantity = Number(req.body.quantity);
-    const userId = Number(req.data?.userId);
+    const userId = Number(req.user?.userId);
 
     if (!isPositiveInteger(productId)) {
         return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
@@ -47,7 +47,7 @@ const setQuantity = async (res: Response, userId: number, productId: number, qua
 const updateCartItem = async (req: Request, res: Response) => {
     const productId = Number(req.params.productId);
     const quantity = Number(req.body.quantity);
-    const userId = Number(req.data?.userId);
+    const userId = Number(req.user?.userId);
 
     if (!isPositiveInteger(productId)) {
         return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
@@ -66,7 +66,7 @@ const updateCartItem = async (req: Request, res: Response) => {
 // Xóa hẳn một món khỏi giỏ.
 const removeCartItem = async (req: Request, res: Response) => {
     const productId = Number(req.params.productId);
-    const userId = Number(req.data?.userId);
+    const userId = Number(req.user?.userId);
 
     if (!isPositiveInteger(productId)) {
         return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
