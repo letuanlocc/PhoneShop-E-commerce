@@ -43,9 +43,7 @@
                             <a href="/products/<%= product.slug %>" class="product-name"><%= product.name %></a>
 
                             <div class="product-price">
-                                <%= product.price == null || String(product.price).trim() === '' || !Number.isFinite(Number(product.price))
-                                    ? 'Giá liên hệ'
-                                    : `${Number(product.price).toLocaleString('vi-VN')}đ` %>
+                                <%= formatProductPrice(product.price) %>
                             </div>
 
                             <% if (screenSizeSpec || storageSpec) { %>
