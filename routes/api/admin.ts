@@ -5,11 +5,11 @@ import { requireForm } from '../../middleware/productMiddleware.js';
 import upload from '../../middleware/uploadMiddleware.js';
 import uploadToCloudinary from '../../middleware/cloudinaryMiddleware.js';
 
-import * as product from '../../controllers/api/admin/productController.js';
-import * as category from '../../controllers/api/admin/categoryController.js';
-import * as order from '../../controllers/api/admin/orderController.js';
-import * as price from '../../controllers/api/admin/priceController.js';
-import * as competitor from '../../controllers/api/admin/competitorController.js';
+import * as product from '../../controllers/api/admin/productAdminController.js';
+import * as category from '../../controllers/api/admin/categoryAdminController.js';
+import * as order from '../../controllers/api/admin/orderAdminController.js';
+import * as price from '../../controllers/api/admin/priceAdminController.js';
+import * as competitor from '../../controllers/api/admin/competitorAdminController.js';
 
 const router = Router();
 
@@ -33,7 +33,7 @@ router.route('/categories/:id')
     .delete(category.deleteCategory);
 
 // Đơn hàng
-router.get('/orders', order.getOrders);
+router.get('/orders', order.listOrders);
 router.patch('/orders/:id', order.updateOrderStatus);      // { status }
 
 // Giá
