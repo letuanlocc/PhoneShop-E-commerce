@@ -4,12 +4,6 @@
     // orders: [{ id, createdAt, status, total_amount, shipping_address, phone, receiver_name, User: { username } }]
     // pagination: { page, totalPages }
     const orders = Array.isArray(locals.orders) ? locals.orders : [];
-    const statusMap = {
-        processing: 'Chờ xác nhận',
-        shipping: 'Đang giao',
-        delivered: 'Đã giao',
-        cancelled: 'Đã hủy'
-    };
 %>
 <div class="table-wrap">
     <table>
@@ -27,16 +21,16 @@
             <% orders.forEach(order => { %>
                 <tr data-status="<%= order.status %>">
                     <td>
-                        <strong>DH<%= String(order.id).padStart(4, '0') %></strong>
-                        <div class="cell-sub"><%= order.createdAt ? new Date(order.createdAt).toLocaleDateString('vi-VN') : '' %></div>
+                        <strong><%= orderCode(order.id) %></strong>
+                        <div class="cell-sub"><%= formatDate(order.createdAt) %></div>
                     </td>
                     <td>
                         <%= order.receiver_name || (order.User ? order.User.username : '') %>
                         <div class="cell-sub"><%= order.phone || '' %></div>
                     </td>
                     <td class="cell-wide"><%= order.shipping_address || '' %></td>
-                    <td><strong><%= Number(order.total_amount || 0).toLocaleString('vi-VN') %>đ</strong></td>
-                    <td><span class="status-badge status-<%= order.status %>"><%= statusMap[order.status] || order.status %></span></td>
+                    <td><strong><%= formatPrice(order.total_amount) %></strong></td>
+                    <td><span class="status-badge status-<%= order.status %>"><%= statusLabel(order.status) %></span></td>
                     <td>
                         <% if (order.status === 'processing') { %>
                             <button type="button" class="btn btn-primary btn-sm" data-action-url="/api/admin/orders/<%= order.id %>" data-method="PATCH" data-body='{"status":"shipping"}'>Xác nhận &amp; giao</button>

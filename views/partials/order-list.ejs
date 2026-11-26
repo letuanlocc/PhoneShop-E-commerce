@@ -1,18 +1,9 @@
-<%
-    const formatPrice = value => `${Number(value || 0).toLocaleString('vi-VN')}đ`;
-    const formatDate = value => value ? new Date(value).toLocaleDateString('vi-VN') : '';
-    const statusMap = {
-        processing: 'Chờ xác nhận',
-        shipping: 'Đang giao',
-        delivered: 'Đã giao',
-        cancelled: 'Đã hủy'
-    };
-%>
+<%# formatPrice, formatDate, statusLabel, orderCode: xem utils/viewHelpers.ts %>
 <% orders.forEach(order => { %>
 <article class="order-card" data-status="<%= order.status %>">
                                 <header class="order-head">
-                                    <span class="muted">Mã đơn <strong>DH<%= String(order.id).padStart(4, '0') %></strong> · <%= formatDate(order.createdAt) %></span>
-                                    <span class="status-badge status-<%= order.status %>"><%= statusMap[order.status] || order.status %></span>
+                                    <span class="muted">Mã đơn <strong><%= orderCode(order.id) %></strong> · <%= formatDate(order.createdAt) %></span>
+                                    <span class="status-badge status-<%= order.status %>"><%= statusLabel(order.status) %></span>
                                 </header>
 
                                 <div class="order-items">
