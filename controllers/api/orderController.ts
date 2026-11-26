@@ -1,7 +1,9 @@
 import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { sequelize, Product, OrderItem, Order, User, Address } from '../../models/index.js';
-import { queryPage, queryString, type ApiResult } from '../../utils/http.js';
+import { queryPage, queryString } from '../../utils/query.js';
+import { countPages, pageOffset } from '../../utils/pagination.js';
+import { sendResult, type ServiceResult } from '../../utils/serviceResult.js';
 import { ORDER_FILTERS } from '../../constants/orderStatus.js';
 
 // POST /api/orders        body: { name, phone, address }
@@ -10,7 +12,7 @@ const placeOrder = async (req: Request, res: Response) => {
     const userId = Number(req.data?.userId);
     let { name, phone, address, address_id } = req.body;
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ApiResult> => {
+        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
             await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
 
             const order = await Order.findOne({
@@ -67,8 +69,7 @@ const placeOrder = async (req: Request, res: Response) => {
 
             return { status: 201, message: "Đặt hàng thành công", orderId: order.id };
         });
-        if (result.error) return res.status(result.status).json({ error: result.error });
-        return res.status(result.status).json(result);
+        return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi đặt hàng:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi đặt hàng" });
@@ -81,7 +82,7 @@ const cancelOrder = async (req: Request, res: Response) => {
     const orderId = Number(req.params.id);
 
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ApiResult> => {
+        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
             await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
 
             const order = await Order.findOne({
@@ -114,8 +115,7 @@ const cancelOrder = async (req: Request, res: Response) => {
             }, { transaction });
             return { status: 200, message: "Đã hủy đơn hàng" };
         });
-        if (result.error) return res.status(result.status).json({ error: result.error });
-        return res.status(result.status).json(result);
+        return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi hủy đơn:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi hủy đơn" });
@@ -129,7 +129,7 @@ const receiveOrder = async (req: Request, res: Response) => {
     const userId = req.data!.userId;
     const orderId = Number(req.params.id);
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ApiResult> => {
+        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
             await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
 
             const order = await Order.findOne({
@@ -146,8 +146,7 @@ const receiveOrder = async (req: Request, res: Response) => {
 
             return { status: 200, message: "Đã xác nhận nhận hàng" };
         });
-        if (result.error) return res.status(result.status).json({ error: result.error });
-        return res.status(result.status).json(result);
+        return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi giao hàng:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi giao hàng" });
@@ -194,11 +193,11 @@ const getMyOrders = async (req: Request, res: Response) => {
 
             ...(paginated && {
                 limit: PAGE_SIZE,
-                offset: (page - 1) * PAGE_SIZE
+                offset: pageOffset(page, PAGE_SIZE)
             })
         });
 
-        const totalPages = paginated ? Math.max(Math.ceil(count / PAGE_SIZE), 1) : 1;
+        const totalPages = paginated ? countPages(count, PAGE_SIZE) : 1;
 
         res.render('partials/order-list', {
             orders,

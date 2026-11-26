@@ -2,7 +2,8 @@ import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { Category, Product, ProductDescription } from '../../models/index.js';
 import { parseSearchQuery, buildTokenCondition } from '../../services/productSearch.js';
-import { queryPage, queryString } from '../../utils/http.js';
+import { queryPage, queryString } from '../../utils/query.js';
+import { countPages, pageOffset } from '../../utils/pagination.js';
 
 // GET /          (có ?search= thì chuyển sang tìm kiếm)
 const getHomeOrSearch = (req: Request, res: Response) => {
@@ -35,11 +36,11 @@ const getHome = async (req: Request, res: Response) => {
                 distinct: true,                  // đếm số sản phẩm, không đếm số dòng sau JOIN
                 order: [['id', 'ASC']],          // bắt buộc có thứ tự cố định thì chia trang mới ổn định
                 limit: PAGE_SIZE,                // lấy tối đa ngần này sản phẩm
-                offset: (page - 1) * PAGE_SIZE   // bỏ qua các sản phẩm của những trang trước
+                offset: pageOffset(page, PAGE_SIZE)   // bỏ qua các sản phẩm của những trang trước
             })
         ]);
 
-        const totalPages = Math.max(Math.ceil(count / PAGE_SIZE), 1);
+        const totalPages = countPages(count, PAGE_SIZE);
 
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối
         if (page > totalPages) {
@@ -120,10 +121,10 @@ const getCategoryPage = async (req: Request, res: Response) => {
             where: { category_id: categoryId },
             order: [['id', 'ASC']],
             limit: PAGE_SIZE,
-            offset: (page - 1) * PAGE_SIZE
+            offset: pageOffset(page, PAGE_SIZE)
         });
 
-        const totalPages = Math.max(Math.ceil(count / PAGE_SIZE), 1);
+        const totalPages = countPages(count, PAGE_SIZE);
 
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối của danh mục này
         if (page > totalPages) {

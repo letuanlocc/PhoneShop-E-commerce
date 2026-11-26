@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { sequelize, Product, OrderItem, Order, User } from '../../models/index.js';
-import type { ApiResult } from '../../utils/http.js';
+import { sendResult, type ServiceResult } from '../../utils/serviceResult.js';
 
 // Giỏ hàng = đơn 'pending' của người đang đăng nhập.
 
@@ -22,7 +22,7 @@ const addCartItem = async (req: Request, res: Response) => {
     }
 
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ApiResult> => {
+        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
             await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
 
             const order = await Order.findOne({
@@ -94,10 +94,7 @@ const addCartItem = async (req: Request, res: Response) => {
                 quantity: newQuantity
             };
         });
-        if (result.error) {
-            return res.status(result.status).json({ error: result.error });
-        }
-        return res.status(result.status).json(result);
+        return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi thêm sản phẩm vào giỏ hàng:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi thêm vào giỏ hàng" });
@@ -108,7 +105,7 @@ const addCartItem = async (req: Request, res: Response) => {
 // Giỏ không còn món nào thì xóa luôn đơn pending.
 const setCartItemQuantity = async (res: Response, userId: number, productId: number, quantity: number) => {
     try {
-        const result = await sequelize.transaction(async (transaction): Promise<ApiResult> => {
+        const result = await sequelize.transaction(async (transaction): Promise<ServiceResult> => {
             await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
 
             const order = await Order.findOne({
@@ -161,10 +158,7 @@ const setCartItemQuantity = async (res: Response, userId: number, productId: num
 
             return { status: 200, message: "Đã cập nhật giỏ hàng", quantity, totalAmount };
         });
-        if (result.error) {
-            return res.status(result.status).json({ error: result.error });
-        }
-        return res.status(result.status).json(result);
+        return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi cập nhật giỏ hàng:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi cập nhật giỏ hàng" });
