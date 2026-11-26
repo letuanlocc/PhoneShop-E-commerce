@@ -16,3 +16,14 @@ export const ORDER_STATUS_FLOW: Partial<Record<string, readonly OrderStatus[]>> 
     delivered: [],
     cancelled: []
 };
+
+// Nhãn tiếng Việt hiển thị trên giao diện (không có 'pending' vì giỏ hàng không hiện như một đơn).
+export const ORDER_STATUS_LABELS: Partial<Record<string, string>> = {
+    processing: 'Chờ xác nhận',
+    shipping: 'Đang giao',
+    delivered: 'Đã giao',
+    cancelled: 'Đã hủy'
+};
+
+// Giá trị hợp lệ của ?status= khi xem danh sách đơn ('all' = mọi đơn trừ giỏ hàng).
+export const ORDER_FILTERS = ['all', 'processing', 'shipping', 'delivered', 'cancelled'];
