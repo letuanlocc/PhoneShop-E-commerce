@@ -60,8 +60,8 @@
                 <label for="categoryToDelete">Xóa danh mục</label>
                 <select class="input" id="categoryToDelete">
                     <option value="">-- Chọn danh mục --</option>
-                    <% Categories.forEach(Category => { %>
-                        <option value="<%= Category.id %>"><%= Category.name %></option>
+                    <% categories.forEach(category => { %>
+                        <option value="<%= category.id %>"><%= category.name %></option>
                     <% }) %>
                 </select>
                 <button class="btn btn-danger" type="button" id="deleteCategoryBtn">Xóa danh mục</button>
@@ -92,8 +92,8 @@
                     <label for="category">Danh mục</label>
                     <select class="input" name="category_id" id="category" required>
                         <option value="">-- Chọn danh mục --</option>
-                        <% Categories.forEach(Category => { %>
-                            <option value="<%= Category.id %>"><%= Category.name %></option>
+                        <% categories.forEach(category => { %>
+                            <option value="<%= category.id %>"><%= category.name %></option>
                         <% }) %>
                     </select>
                 </div>
