@@ -1,11 +1,7 @@
-import type { Request, Response } from 'express';
-import bcrypt from 'bcrypt';
-import jwt, { type SignOptions } from 'jsonwebtoken';
-import { User } from '../../models/index.js';
-import type { AuthUser } from '../../types/auth.js';
-
 // Đăng nhập/đăng ký dùng form HTML thường (gửi form rồi chuyển trang),
-// nên nằm ở phần trang chứ không ở /api.
+// nên nằm ở phần trang chứ không ở /api. Nghiệp vụ nằm ở services/authService.ts.
+import type { Request, Response } from 'express';
+import * as authService from '../../services/authService.js';
 
 // GET /register
 const showRegister = (req: Request, res: Response) => {
@@ -20,23 +16,12 @@ const showLogin = (req: Request, res: Response) => {
 // POST /register
 const register = async (req: Request, res: Response) => {
     try {
-        // Trong bảng Users của chúng ta dùng cột username thay vì name, hoặc bạn có thể giữ nguyên tùy schema
         const { username, email, password } = req.body;
 
-        // Sequelize dùng cú pháp where: { email }
-        const existingUser = await User.findOne({ where: { email } });
-        if (existingUser) {
+        const created = await authService.registerUser({ username, email, password });
+        if (!created) {
             return res.status(409).render("register", { error: "Email này đã được đăng ký", username, email });
         }
-
-        // Hash password
-        const hashPassword = await bcrypt.hash(password, 10);
-
-        await User.create({
-            username,
-            email,
-            password: hashPassword,
-        });
 
         res.redirect("/login");
     } catch (err) {
@@ -54,39 +39,20 @@ const login = async (req: Request, res: Response) => {
     try {
         const { email, password } = req.body;
 
-        // Sequelize tìm kiếm bằng cú pháp where
-        const user = await User.findOne({ where: { email } });
-        // Dùng chung một thông báo cho cả hai trường hợp để không lộ email nào đã đăng ký
-        const loginError = "Email hoặc mật khẩu không đúng";
+        const user = await authService.authenticate(email, password);
         if (!user) {
-            return res.status(401).render("login", { error: loginError, email });
+            // Dùng chung một thông báo để không lộ email nào đã đăng ký
+            return res.status(401).render("login", { error: "Email hoặc mật khẩu không đúng", email });
         }
 
-        const comparePassword = await bcrypt.compare(password, user.password);
-        if (!comparePassword) {
-            return res.status(401).render("login", { error: loginError, email });
-        }
-
-        // PostgreSQL dùng khóa chính là id (số nguyên) thay vì _id của MongoDB
-        const payload: AuthUser = { userName: user.username, userId: user.id, email: user.email, role: user.role };
-        const token = jwt.sign(
-            payload,
-            process.env.JWT_SECRET as string,
-            { expiresIn: (process.env.JWT_EXPIRES_IN || '1h') as SignOptions['expiresIn'] }
-        );
-
-        res.cookie("token", token, {
+        res.cookie("token", authService.createLoginToken(user), {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "strict",
             maxAge: 60 * 60 * 1000
         });
 
-        if (user.role === "admin") {
-            res.redirect('/admin');
-        } else {
-            res.redirect('/');
-        }
+        res.redirect(user.role === "admin" ? '/admin' : '/');
     } catch (err) {
         console.error("Lỗi đăng nhập:", err);
         res.status(500).render("login", {

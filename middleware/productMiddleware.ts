@@ -1,7 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
-import { Product } from '../models/index.js';
+import * as productAdminService from '../services/productAdminService.js';
 import { errorMessage } from '../utils/errors.js';
 
+// Kiểm tra form thêm sản phẩm. Chạy TRƯỚC uploadToCloudinary để không upload ảnh khi dữ liệu sai.
 const requireForm = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { name, price, stock } = req.body;
@@ -10,9 +11,7 @@ const requireForm = async (req: Request, res: Response, next: NextFunction) => {
                 error: "Tên danh mục không được để trống"
             });
         }
-        const find = await Product.findOne({ where: { name: name } });
-
-        if (find) {
+        if (await productAdminService.isProductNameTaken(name)) {
             return res.status(400).json({
                 error: "Sản phẩm đã tồn tại"
             });

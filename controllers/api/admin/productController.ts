@@ -1,56 +1,26 @@
+// API sản phẩm phía admin (/api/admin/products). Nghiệp vụ nằm ở services/productAdminService.ts.
 import type { Request, Response } from 'express';
-import { Op } from 'sequelize';
-import { sequelize, Product, ProductDescription } from '../../../models/index.js';
-import cloudinary from '../../../config/cloudinary.js';
+import * as productAdminService from '../../../services/productAdminService.js';
 import { parseSpecifications } from '../../../utils/specifications.js';
 import { errorMessage } from '../../../utils/errors.js';
 import { queryPage, queryString } from '../../../utils/query.js';
-import { countPages, pageOffset } from '../../../utils/pagination.js';
 
-type Specification = { key: string; value: string | null };
+// Lấy các trường sản phẩm từ body (form thêm hoặc JSON sửa)
+const productInputFrom = (body: Request['body']): productAdminService.ProductInput => ({
+    name: body.name,
+    price: body.price,
+    category_id: body.category_id,
+    stock: body.stock
+});
 
-// [{ key, value }] -> { key: value }
-const toSpecificationObject = (specifications: Specification[]) =>
-    Object.fromEntries(specifications.map(specification => [specification.key, specification.value]));
-
-// GET /api/admin/products        ?name=  (trùng tên chính xác) | ?search=  (tìm gần đúng)
+// GET /api/admin/products        ?name=  (trùng tên chính xác) | ?search=  (tìm gần đúng) | ?page=
 const listProducts = async (req: Request, res: Response) => {
     try {
-        const name = queryString(req.query.name)?.trim();
-        const search = queryString(req.query.search)?.trim();
-        const PAGE_SIZE = 10;
         const page = queryPage(req.query.page);
-
-        const where = name
-            ? { name }
-            : search
-                ? { name: { [Op.iLike]: `%${search}%` } }
-                : {};
-
-        const { count, rows: records } = await Product.findAndCountAll({
-            where,
-            include: [{
-                model: ProductDescription,
-                as: 'descriptions',
-                attributes: ['key', 'value'],
-                required: false
-            }],
-            order: [['id', 'ASC']],
-            distinct: true,
-            limit: PAGE_SIZE,
-            offset: pageOffset(page, PAGE_SIZE)
-        });
-
-        const totalPages = countPages(count, PAGE_SIZE);
-
-        const products = records.map(record => {
-            const { descriptions, ...product } = record.get({ plain: true }) as Record<string, unknown> & {
-                descriptions?: Specification[];
-            };
-            return {
-                ...product,
-                specifications: toSpecificationObject(descriptions || [])
-            };
+        const { products, totalPages } = await productAdminService.listProducts({
+            name: queryString(req.query.name)?.trim(),
+            search: queryString(req.query.search)?.trim(),
+            page
         });
         return res.status(200).json({
             products,
@@ -64,23 +34,14 @@ const listProducts = async (req: Request, res: Response) => {
 
 // GET /api/admin/products/:id
 const getProduct = async (req: Request, res: Response) => {
-    const productId = String(req.params.id);
     try {
-        const data = await Product.findByPk(productId);
-        if (!data) {
+        const product = await productAdminService.getProductWithSpecifications(String(req.params.id));
+        if (!product) {
             return res.status(404).json({
                 error: "Không có dữ liệu nào được tìm thấy"
             });
         }
-
-        const specifications = await ProductDescription.findAll({
-            where: { product_id: data.id },
-            attributes: ['key', 'value']
-        });
-        res.json({
-            ...data.toJSON(),
-            specifications: toSpecificationObject(specifications)
-        });
+        res.json(product);
     } catch (error) {
         return res.status(500).json({
             error: "Lỗi hệ thống khi tìm kiếm danh mục"
@@ -89,9 +50,9 @@ const getProduct = async (req: Request, res: Response) => {
 };
 
 // POST /api/admin/products        multipart/form-data (có thể kèm ảnh "image")
+// Trước đó: upload (multer) -> requireForm (kiểm tra) -> uploadToCloudinary (gán req.imageUrl, req.publicId)
 const createProduct = async (req: Request, res: Response) => {
     try {
-        const { name, price, category_id, stock } = req.body;
         let specifications;
         try {
             specifications = parseSpecifications(req.body.specifications);
@@ -99,20 +60,11 @@ const createProduct = async (req: Request, res: Response) => {
             return res.status(400).json({ error: errorMessage(error) });
         }
 
-        const product = await Product.create({
-            name,
-            price,
-            category_id,
-            stock,
-            image_url: req.imageUrl,
-            public_id: req.publicId
-        });
-        if (specifications.length > 0) {
-            await ProductDescription.bulkCreate(specifications.map(specification => ({
-                ...specification,
-                product_id: product.id
-            })));
-        }
+        const product = await productAdminService.createProduct(
+            productInputFrom(req.body),
+            { url: req.imageUrl, publicId: req.publicId },
+            specifications
+        );
         return res.status(201).json({
             message: "Thêm sản phẩm thành công!",
             data: product
@@ -127,51 +79,28 @@ const createProduct = async (req: Request, res: Response) => {
 // PATCH /api/admin/products/:id      body: { name, price, category_id, stock, specifications }
 const updateProduct = async (req: Request, res: Response) => {
     try {
-        const data = await Product.findByPk(String(req.params.id));
-        if (!data) {
+        const product = await productAdminService.findProduct(String(req.params.id));
+        if (!product) {
             return res.status(404).json({
                 error: "Không tìm thấy sản phẩm"
             });
         }
-        const productData = req.body;
+
         let specifications;
         try {
-            specifications = parseSpecifications(productData.specifications);
+            specifications = parseSpecifications(req.body.specifications);
         } catch (error) {
             return res.status(400).json({ error: errorMessage(error) });
         }
 
-        const transaction = await sequelize.transaction();
-        try {
-            await data.update({
-                name: productData.name,
-                price: productData.price,
-                category_id: productData.category_id,
-                stock: productData.stock
-            }, { transaction });
-            await ProductDescription.destroy({
-                where: { product_id: data.id },
-                transaction
-            });
-            if (specifications.length > 0) {
-                await ProductDescription.bulkCreate(specifications.map(specification => ({
-                    ...specification,
-                    product_id: data.id
-                })), { transaction });
-            }
-            await transaction.commit();
-        } catch (error) {
-            await transaction.rollback();
-            throw error;
-        }
+        await productAdminService.updateProduct(product, productInputFrom(req.body), specifications);
 
         return res.status(200).json({
             message: "Cập nhật sản phẩm thành công",
-            product: data
+            product
         });
     } catch (err) {
         console.error("Lỗi cập nhật sản phẩm:", err);
-
         return res.status(500).json({
             error: "Lỗi cập nhật sản phẩm"
         });
@@ -180,19 +109,11 @@ const updateProduct = async (req: Request, res: Response) => {
 
 // DELETE /api/admin/products/:id
 const deleteProduct = async (req: Request, res: Response) => {
-    const productId = String(req.params.id);
     try {
-        const product = await Product.findByPk(productId);
-        if (!product) {
+        const deleted = await productAdminService.deleteProduct(String(req.params.id));
+        if (!deleted) {
             return res.status(404).json({ error: "Sản phẩm không tồn tại" });
         }
-        if (product.public_id) {
-            const cloudinaryResult = await cloudinary.uploader.destroy(product.public_id);
-            if (!['ok', 'not found'].includes(cloudinaryResult.result)) {
-                throw new Error(`Không thể xóa ảnh Cloudinary: ${cloudinaryResult.result}`);
-            }
-        }
-        await product.destroy();
         return res.status(200).json({
             message: "Xóa thành công"
         });
