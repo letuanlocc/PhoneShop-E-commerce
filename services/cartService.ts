@@ -13,10 +13,45 @@ export const getCartWithItems = (userId: number) =>
         include: [{ model: OrderItem, include: [Product] }]
     });
 
-// Các món trong giỏ (rỗng nếu chưa có giỏ) — dạng mà view cart/checkout đang dùng.
+// Các món trong giỏ (rỗng nếu chưa có giỏ).
 export const getCartItems = async (userId: number) => {
     const cart = await getCartWithItems(userId);
-    return cart ? cart.OrderItems : [];
+    return cart ? cart.OrderItems ?? [] : [];
+};
+
+// ---------- Dữ liệu cho view giỏ hàng / thanh toán ----------
+
+export type CartLine = {
+    productId: number | null;
+    product: Product | null;       // null nếu sản phẩm đã bị xóa
+    quantity: number;
+    unitPrice: number | null;      // null nếu không đọc được giá
+    lineTotal: number;             // số lượng × đơn giá (0 nếu thiếu dữ liệu)
+};
+
+// Mỗi món trong giỏ thành một dòng đã tính sẵn tiền.
+export const toCartLines = (items: OrderItem[]): CartLine[] =>
+    items.map(item => {
+        const quantity = Number(item.quantity);
+        const price = Number(item.price_at_that_time);
+        const valid = Number.isFinite(quantity) && Number.isFinite(price);
+        return {
+            productId: item.product_id,
+            product: item.Product ?? null,
+            quantity: Number.isFinite(quantity) ? quantity : 0,
+            unitPrice: Number.isFinite(price) ? price : null,
+            lineTotal: valid ? quantity * price : 0
+        };
+    });
+
+// Tổng tiền tạm tính của các dòng.
+export const totalOf = (lines: CartLine[]) =>
+    lines.reduce((total, line) => total + line.lineTotal, 0);
+
+// Giỏ hàng đã tính sẵn để render trang /cart và /checkout.
+export const getCartView = async (userId: number) => {
+    const cartLines = toCartLines(await getCartItems(userId));
+    return { cartLines, cartTotal: totalOf(cartLines) };
 };
 
 // ---------- Dùng chung khi ghi ----------
