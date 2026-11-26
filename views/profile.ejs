@@ -1,11 +1,10 @@
 <%
     const profileUser = locals.user || {};
     const addressList = Array.isArray(locals.addresses) ? locals.addresses : [];
-    const orderList = Array.isArray(locals.orders) ? locals.orders : [];
+    const orderCounts = locals.orderCounts || { all: 0, processing: 0, shipping: 0, delivered: 0, cancelled: 0 };
     const favoriteList = Array.isArray(locals.favorites) ? locals.favorites : [];
     const reviewList = Array.isArray(locals.reviews) ? locals.reviews : [];
     const pendingList = Array.isArray(locals.pending) ? locals.pending : [];
-    const orderCount = status => orderList.filter(order => order.status === status).length;
     const starIcon = filled => `<svg width="16" height="16" viewBox="0 0 24 24" fill="${filled ? '#f59e0b' : 'none'}" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 14.7 9 21 9.6 16.2 13.8 17.7 20 12 16.8 6.3 20 7.8 13.8 3 9.6 9.3 9"/></svg>`;
 %>
 <!DOCTYPE html>
@@ -47,7 +46,7 @@
                         Địa chỉ giao hàng <span class="count"><%= addressList.length %></span>
                     </button>
                     <button type="button" class="account-nav-item" data-tab="orders">
-                        Đơn hàng của tôi <span class="count"><%= orderList.length %></span>
+                        Đơn hàng của tôi <span class="count"><%= orderCounts.all %></span>
                     </button>
                     <button type="button" class="account-nav-item" data-tab="favorites">
                         Sản phẩm yêu thích <span class="count"><%= favoriteList.length %></span>
@@ -167,17 +166,16 @@
                 <div class="panel" data-panel="orders" hidden>
                     <h1 class="panel-title">Lịch sử mua hàng</h1>
                     <div class="chip-row" id="orderFilters">
-                        <button type="button" class="sort-btn active" data-filter="all">Tất cả (<%= orderList.length %>)</button>
-                        <button type="button" class="sort-btn" data-filter="processing">Chờ xác nhận (<%= orderCount('processing') %>)</button>
-                        <button type="button" class="sort-btn" data-filter="shipping">Đang giao (<%= orderCount('shipping') %>)</button>
-                        <button type="button" class="sort-btn" data-filter="delivered">Đã giao (<%= orderCount('delivered') %>)</button>
-                        <button type="button" class="sort-btn" data-filter="cancelled">Đã hủy (<%= orderCount('cancelled') %>)</button>
+                        <button type="button" class="sort-btn active" data-filter="all">Tất cả (<%= orderCounts.all %>)</button>
+                        <button type="button" class="sort-btn" data-filter="processing">Chờ xác nhận (<%= orderCounts.processing %>)</button>
+                        <button type="button" class="sort-btn" data-filter="shipping">Đang giao (<%= orderCounts.shipping %>)</button>
+                        <button type="button" class="sort-btn" data-filter="delivered">Đã giao (<%= orderCounts.delivered %>)</button>
+                        <button type="button" class="sort-btn" data-filter="cancelled">Đã hủy (<%= orderCounts.cancelled %>)</button>
                     </div>
 
-                    <div class="order-list" id="orderList">
-                            <!-- <%- include('partials/order-list', { orders: orderList }) %> -->
-                    </div> 
-                        <div class="empty-box" id="orderEmpty" <%= orderList.length ? 'hidden' : '' %>>Chưa có đơn hàng nào ở mục này.</div>
+                    <%# Danh sách đơn + phân trang do client/profile.ts tải qua GET /api/orders %>
+                    <div class="order-list" id="orderList"></div>
+                        <div class="empty-box" id="orderEmpty" <%= orderCounts.all ? 'hidden' : '' %>>Chưa có đơn hàng nào ở mục này.</div>
                 </div>
 
                 <!-- ===== YÊU THÍCH ===== -->
