@@ -331,9 +331,9 @@ adminTabs.forEach((tab) => {
 openAdminTab(window.location.hash.replace('#', ''));
 
 const adminOrderFilters = document.querySelectorAll<HTMLElement>('#adminOrderFilters [data-filter]');
-const adminOrderEmpty = byId('adminOrderEmpty');
-const adminOrderBody = byId('adminOrderBody');
-const adminOrderPagination = byId('adminOrderPagination');
+// Khung chứa: bảng đơn hàng + thanh phân trang (HTML render sẵn từ partials/admin-order-rows.ejs)
+const adminOrderList = byId('adminOrderList');
+
 let currentStatus = 'all';
 
 async function loadOrders(status: string, page: number): Promise<void> {
@@ -346,18 +346,10 @@ async function loadOrders(status: string, page: number): Promise<void> {
 
         const data: OrderListResponse = await response.json();
 
-        adminOrderBody.innerHTML = data.html;
-        adminOrderEmpty.hidden = !data.empty;
-        renderAdminPager(data.page, data.totalPages);
+        adminOrderList.innerHTML = data.html;
     } catch (err) {
         console.error(err);
     }
-}
-
-function renderAdminPager(page: number, totalPages: number): void {
-    if (totalPages <= 1) { adminOrderPagination.innerHTML = ''; return; }
-    adminOrderPagination.innerHTML =
-        `<nav class="pagination" aria-label="Phân trang đơn hàng">${buildPageButtons(page, totalPages)}</nav>`;
 }
 
 loadOrders('all', 1);
@@ -370,7 +362,8 @@ adminOrderFilters.forEach((button) => {
     });
 });
 
-adminOrderPagination.addEventListener('click', (e) => {
+// Bấm nút trang (data-page) trong khung đơn hàng, giống #orderList bên profile
+adminOrderList.addEventListener('click', (e) => {
     const pageButton = closestTarget(e, '[data-page]');
     if (!pageButton) return;
     loadOrders(currentStatus, Number(pageButton.dataset.page));

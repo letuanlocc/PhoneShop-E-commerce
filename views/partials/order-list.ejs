@@ -67,15 +67,4 @@
                                 </footer>
                             </article>
 <% }) %>
-<% const info = locals.pagination; %>
-<% if (info && info.totalPages > 1) { %>
-    <nav class="pagination" aria-label="Phân trang đơn hàng">
-        <% for (let n = 1; n <= info.totalPages; n++) { %>
-            <% if (n === info.page) { %>
-                <span class="page-link is-current" aria-current="page"><%= n %></span>
-            <% } else { %>
-                <button type="button" class="page-link" data-page="<%= n %>"><%= n %></button>
-            <% } %>
-        <% } %>
-    </nav>
-<% } %>
+<%- include('pagination', { pageMode: 'button' }) %>
