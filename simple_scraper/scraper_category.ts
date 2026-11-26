@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import { errorMessage } from '../utils/http.js';
+import { errorMessage } from '../utils/errors.js';
 
 const URL = "https://cellphones.com.vn/mobile.html";
 
