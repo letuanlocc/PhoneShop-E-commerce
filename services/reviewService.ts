@@ -1,4 +1,4 @@
-// Đánh giá sản phẩm. Chức năng lưu đánh giá chưa làm (xem controllers/api/reviewController.ts);
+// Đánh giá sản phẩm. Chức năng lưu đánh giá chưa làm (xem controllers/api/reviewApiController.ts);
 // hiện chỉ có phần tổng hợp số liệu để trang chi tiết sản phẩm hiển thị.
 
 export type ReviewLike = { rating: number | string };
