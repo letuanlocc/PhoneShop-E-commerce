@@ -1,43 +1,27 @@
+// Các trang cửa hàng phía khách. Controller chỉ đọc request, gọi catalogService và chọn view.
 import type { Request, Response } from 'express';
-import { Op } from 'sequelize';
-import { Category, Product, ProductDescription } from '../../models/index.js';
-import { parseSearchQuery, buildTokenCondition } from '../../services/productSearch.js';
+import * as catalogService from '../../services/catalogService.js';
 import { queryPage, queryString } from '../../utils/query.js';
-import { countPages, pageOffset } from '../../utils/pagination.js';
 
-// GET /          (có ?search= thì chuyển sang tìm kiếm)
-const getHomeOrSearch = (req: Request, res: Response) => {
-    if (req.data?.role === "admin" || !queryString(req.query.search)?.trim()) {
-        return getHome(req, res);
+// GET /            -> trang chủ có phân trang
+// GET /?search=... -> kết quả tìm kiếm (cùng view)
+const getHomeOrSearch = async (req: Request, res: Response) => {
+    // Admin không xem trang khách
+    if (req.data?.role === "admin") {
+        return res.redirect("/admin");
     }
-    return searchProduct(req, res);
+
+    const search = queryString(req.query.search)?.trim();
+    if (search) {
+        return renderSearchResults(req, res, search);
+    }
+    return renderHome(req, res);
 };
 
-const PAGE_SIZE = 12;   // số sản phẩm mỗi trang
-
-const getHome = async (req: Request, res: Response) => {
+const renderHome = async (req: Request, res: Response) => {
     try {
-        if (req.data?.role === "admin") {
-            return res.redirect("/admin");
-        }
-
-        // /?page=3 -> page = 3. Thiếu, sai (abc) hoặc < 1 thì quay về trang 1.
         const page = queryPage(req.query.page);
-
-        const { count, rows: products } = await Product.findAndCountAll({
-            include: [{
-                model: ProductDescription,
-                as: 'descriptions',
-                attributes: ['key', 'value'],
-                required: false
-            }],
-            distinct: true,                  // đếm số sản phẩm, không đếm số dòng sau JOIN
-            order: [['id', 'ASC']],          // bắt buộc có thứ tự cố định thì chia trang mới ổn định
-            limit: PAGE_SIZE,                // lấy tối đa ngần này sản phẩm
-            offset: pageOffset(page, PAGE_SIZE)   // bỏ qua các sản phẩm của những trang trước
-        });
-
-        const totalPages = countPages(count, PAGE_SIZE);
+        const { products, total, totalPages } = await catalogService.listProductsPage(page);
 
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối
         if (page > totalPages) {
@@ -45,10 +29,10 @@ const getHome = async (req: Request, res: Response) => {
         }
 
         res.render("user", {
-            products: products,
+            products,
             user: req.data,
             search: '',
-            pagination: { page, totalPages, total: count }
+            pagination: { page, totalPages, total }
         });
     } catch (err) {
         console.error("Lỗi tại getHome:", err);
@@ -56,37 +40,12 @@ const getHome = async (req: Request, res: Response) => {
     }
 };
 
-const searchProduct = async (req: Request, res: Response) => {
-    const search = String(req.query.search || '').trim();
-    if (!search) {
-        return getHome(req, res);
-    }
-
+const renderSearchResults = async (req: Request, res: Response, search: string) => {
     try {
-        const tokens = parseSearchQuery(search);
-
-        let products: Product[] = [];
-        if (tokens.length > 0) {
-            const tokenConditions = tokens.map(buildTokenCondition);
-            const matchedProducts = await Product.findAll({
-                where: { [Op.and]: tokenConditions },
-                include: [
-                    { model: Category, attributes: ['id', 'name'], required: false },
-                    {
-                        model: ProductDescription,
-                        as: 'descriptions',
-                        attributes: ['key', 'value'],
-                        required: false
-                    }
-                ],
-                attributes: ['id', 'name', 'slug', 'price', 'stock', 'image_url', 'category_id'],
-                order: [['id', 'ASC']]
-            });
-            products = matchedProducts;
-        }
+        const products = await catalogService.searchProducts(search);
 
         res.render("user", {
-            products: products,
+            products,
             user: req.data,
             search
         });
@@ -98,41 +57,29 @@ const searchProduct = async (req: Request, res: Response) => {
     }
 };
 
-// GET /categories/:id
+// GET /categories/:id?page=
 const getCategoryPage = async (req: Request, res: Response) => {
     try {
         const page = queryPage(req.query.page);
         const categoryId = Number(req.params.id);
 
-        // Chỉ lấy thông tin danh mục (tên...), không kèm sản phẩm
-        const category = await Category.findByPk(categoryId);
-        if (!category) {
+        const data = await catalogService.getCategoryPage(categoryId, page);
+        if (!data) {
             return res.status(404).send("Không tìm thấy category");
         }
 
-        // Sản phẩm của danh mục, mỗi lần chỉ lấy 1 trang
-        const { count, rows: products } = await Product.findAndCountAll({
-            where: { category_id: categoryId },
-            order: [['id', 'ASC']],
-            limit: PAGE_SIZE,
-            offset: pageOffset(page, PAGE_SIZE)
-        });
-
-        const totalPages = countPages(count, PAGE_SIZE);
-
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối của danh mục này
-        if (page > totalPages) {
-            return res.redirect(`/categories/${categoryId}?page=${totalPages}`);
+        if (page > data.totalPages) {
+            return res.redirect(`/categories/${categoryId}?page=${data.totalPages}`);
         }
 
         res.render("category", {
-            result: category,       // view dùng result.name
-            products,
+            result: data.category,       // view dùng result.name
+            products: data.products,
             user: req.data,
-            pagination: { page, totalPages },
+            pagination: { page, totalPages: data.totalPages },
             pageBase: `/categories/${categoryId}?`
         });
-
     } catch (error) {
         console.log(error);
         res.status(500).send("Server error");
@@ -142,19 +89,18 @@ const getCategoryPage = async (req: Request, res: Response) => {
 // GET /products/:slug
 const getProductPage = async (req: Request, res: Response) => {
     try {
-        const productSlug = String(req.params.slug);
-        const product = await Product.findOne({ where: { slug: productSlug } });
-        if (!product) {
+        const detail = await catalogService.getProductDetail(String(req.params.slug));
+        if (!detail) {
             return res.status(404).json({
                 error: "Not found"
             });
         }
-        const productDescriptions = await ProductDescription.findAll({
-            where: { product_id: product.id },
-            attributes: ['key', 'value']
-        });
 
-        res.render('product-detail', { product, user: req.data, productDescriptions });
+        res.render('product-detail', {
+            product: detail.product,
+            user: req.data,
+            productDescriptions: detail.productDescriptions
+        });
     } catch (error) {
         return res.status(500).json({
             error: "Lỗi hệ thống khi tìm kiếm danh mục"
@@ -162,10 +108,4 @@ const getProductPage = async (req: Request, res: Response) => {
     }
 };
 
-export {
-    getHomeOrSearch,
-    getHome,
-    searchProduct,
-    getCategoryPage,
-    getProductPage
-};
+export { getHomeOrSearch, getCategoryPage, getProductPage };
