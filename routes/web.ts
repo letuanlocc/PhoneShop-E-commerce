@@ -1,6 +1,7 @@
 // Các trang HTML (render bằng EJS) và form đăng nhập/đăng ký.
 import { Router } from 'express';
 import { checkUser, requireAuth, requireAdmin } from '../middleware/authMiddleware.js';
+import { loadCategories } from '../middleware/categoryMiddleware.js';
 
 import * as shop from '../controllers/web/shopController.js';
 import * as cart from '../controllers/web/cartController.js';
@@ -9,6 +10,9 @@ import * as admin from '../controllers/web/adminController.js';
 import * as auth from '../controllers/web/authController.js';
 
 const router = Router();
+
+// Mọi trang đều cần danh sách danh mục cho header
+router.use(loadCategories);
 
 // Cửa hàng
 router.get('/', checkUser, shop.getHomeOrSearch);
