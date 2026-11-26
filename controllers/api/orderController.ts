@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { sequelize, Product, OrderItem, Order, User, Address } from '../../models/index.js';
 import { queryPage, queryString, type ApiResult } from '../../utils/http.js';
+import { ORDER_FILTERS } from '../../constants/orderStatus.js';
 
 // POST /api/orders        body: { name, phone, address }
 // Đặt hàng: chốt đơn 'pending' (giỏ hàng) thành 'processing'.
@@ -170,9 +171,8 @@ const getMyOrders = async (req: Request, res: Response) => {
     const page = queryPage(req.query.page);
     const PAGE_SIZE = 3;
     const PAGINATED_STATUSES = ['all', 'cancelled'];
-    const VALID = ['all', 'processing', 'shipping', 'delivered', 'cancelled'];
     try {
-        if (!VALID.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
+        if (!ORDER_FILTERS.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
 
         const where = {
             user_id: userId,
