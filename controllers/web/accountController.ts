@@ -1,16 +1,13 @@
 import type { Request, Response } from 'express';
-import { Op } from 'sequelize';
 import { Product, OrderItem, Order, Address } from '../../models/index.js';
+import * as orderService from '../../services/orderService.js';
 
 // GET /profile
 const getProfilePage = async (req: Request, res: Response) => {
     const userId = req.data!.userId;
     try {
-        const orders = await Order.findAll({
-            where: { user_id: userId, status: { [Op.ne]: 'pending' } },   // bỏ giỏ hàng
-            include: [{ model: OrderItem, include: [Product] }],
-            order: [['createdAt', 'DESC']]
-        });
+        // Chỉ cần số đơn cho các nút lọc; danh sách đơn do client/profile.ts tải qua GET /api/orders
+        const orderCounts = await orderService.countOrdersByStatus(userId);
 
         const addresses = await Address.findAll({
             where: { user_id: userId },
@@ -21,7 +18,7 @@ const getProfilePage = async (req: Request, res: Response) => {
             user: req.data,
             // TODO: lấy dữ liệu thật của khách hàng
             addresses,       // [{ id, name, phone, address, is_default }]
-            orders: orders,      // [{ id, createdAt, status, total_amount, OrderItems: [{ quantity, price_at_that_time, Product }] }]
+            orderCounts,     // { all, processing, shipping, delivered, cancelled }
             favorites: [],   // [Product]
             reviews: [],     // [{ id, rating, content, createdAt, Product }]
             pending: []      // sản phẩm đã giao nhưng chưa đánh giá: [{ id, Product, order_id }]
