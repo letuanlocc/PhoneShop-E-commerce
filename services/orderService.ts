@@ -48,7 +48,7 @@ export const listCustomerOrders = (userId: number, status: string, page: number)
     listOrders({
         userId, status, page,
         pageSize: 3,
-        paginatedStatuses: ['all', 'cancelled'],
+        paginatedStatuses: ['all', 'cancelled', 'delivered'],
         include: [{ model: OrderItem, include: [Product] }]
     });
 
@@ -84,7 +84,7 @@ export const countOrdersByStatus = async (userId?: number) => {
 const restoreStock = async (orderId: number, transaction: Transaction) => {
     const items = await OrderItem.findAll({
         where: { order_id: orderId },
-        order: [['product_id', 'ASC']],     // khóa theo thứ tự cố định để tránh deadlock
+        order: [['product_id', 'ASC']],         
         transaction
     });
 

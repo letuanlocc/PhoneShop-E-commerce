@@ -53,7 +53,7 @@ const listMyOrders = async (req: Request, res: Response) => {
     try {
         if (!ORDER_FILTERS.includes(status)) return res.status(400).json({ error: "Trạng thái không hợp lệ" });
 
-        const { orders, totalPages } = await orderService.listCustomerOrders(req.user!.userId, status, page);
+        const { orders, totalPages } = await orderService.listCustomerOrders(req.user!.userId, status, page); 
 
         // render có callback: lấy chuỗi HTML về thay vì gửi thẳng, rồi bọc vào JSON
         res.render('partials/order-list', {
