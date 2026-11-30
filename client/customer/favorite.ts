@@ -5,3 +5,8 @@ document.querySelectorAll<HTMLButtonElement>('.favorite').forEach((button) => {
         button.setAttribute('aria-pressed', String(!pressed));
     });
 });
+
+
+
+
+

@@ -6,6 +6,7 @@ import Order from './Order.js';
 import OrderItem from './OrderItem.js';
 import ProductDescription from './ProductDescription.js';
 import Address from './Address.js';
+import Favorite from './Favorite.js';
 
 // 1. Category 1 - N Product
 Category.hasMany(Product, { foreignKey: 'category_id', onDelete: 'SET NULL' });
@@ -31,6 +32,14 @@ OrderItem.belongsTo(Product, { foreignKey: 'product_id' });
 Product.hasMany(ProductDescription, { foreignKey: 'product_id', as: 'descriptions', onDelete: 'CASCADE' });
 ProductDescription.belongsTo(Product, { foreignKey: 'product_id', as: 'product' });
 
+// 6. User 1 - N Favorite
+User.hasMany(Favorite, {foreignKey: 'user_id', onDelete: 'CASCADE'});
+Favorite.belongsTo(User, {foreignKey: 'user_id'});
+
+//7 Product 1 - N Favourites
+Product.hasMany(Favorite, {foreignKey: 'product_id'});
+Favorite.belongsTo(Product, {foreignKey: 'product_id'});
+
 export {
     sequelize,
     Category,
@@ -39,5 +48,6 @@ export {
     Order,
     OrderItem,
     ProductDescription,
-    Address
+    Address,
+    Favorite
 };
