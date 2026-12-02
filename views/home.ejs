@@ -29,7 +29,7 @@
             <% if (productCards.length > 0) { %>
 
                 <% productCards.forEach(card => { %>
-                    <%- include('partials/product-card', { product: card.product, highlights: card.highlights, showInstallment: true }) %>
+                    <%- include('partials/product-card', { product: card.product, highlights: card.highlights, showInstallment: true, favoriteProductIds }) %>
                 <% }) %>
 
             <% } else { %>

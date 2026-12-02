@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 import * as catalogService from '../../services/catalogService.js';
 import * as reviewService from '../../services/reviewService.js';
 import { queryPage, queryString } from '../../utils/query.js';
-
+import * as favoriteService from '../../services/favoriteService.js';
 // GET /            -> trang chủ có phân trang
 // GET /?search=... -> kết quả tìm kiếm (cùng view)
 const getHomePage = async (req: Request, res: Response) => {
@@ -23,6 +23,9 @@ const renderHome = async (req: Request, res: Response) => {
     try {
         const page = queryPage(req.query.page);
         const { productCards, total, totalPages } = await catalogService.listProductsPage(page);
+        const favoriteProductIds = req.user
+            ? (await favoriteService.listFavorite(req.user.userId)).productIds
+            : [];
 
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối
         if (page > totalPages) {
@@ -30,6 +33,7 @@ const renderHome = async (req: Request, res: Response) => {
         }
 
         res.render("home", {
+            favoriteProductIds,
             productCards,
             user: req.user,
             search: '',
@@ -44,8 +48,12 @@ const renderHome = async (req: Request, res: Response) => {
 const renderSearchResults = async (req: Request, res: Response, search: string) => {
     try {
         const productCards = await catalogService.searchProducts(search);
+        const favoriteProductIds = req.user
+            ? (await favoriteService.listFavorite(req.user.userId)).productIds
+            : [];
 
         res.render("home", {
+            favoriteProductIds,
             productCards,
             user: req.user,
             search
@@ -74,9 +82,14 @@ const getCategoryPage = async (req: Request, res: Response) => {
             return res.redirect(`/categories/${categoryId}?page=${data.totalPages}`);
         }
 
+        const favoriteProductIds = req.user
+            ? (await favoriteService.listFavorite(req.user.userId)).productIds
+            : [];
+
         res.render("category", {
             category: data.category,
             productCards: data.productCards,
+            favoriteProductIds,
             user: req.user,
             pagination: { page, totalPages: data.totalPages },
             pageBase: `/categories/${categoryId}?`
@@ -115,4 +128,5 @@ const getProductPage = async (req: Request, res: Response) => {
     }
 };
 
-export { getHomePage, getCategoryPage, getProductPage };
+
+export { getHomePage, getCategoryPage, getProductPage};

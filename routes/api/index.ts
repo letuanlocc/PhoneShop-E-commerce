@@ -5,7 +5,6 @@ import orderRoutes from './orders.js';
 import meRoutes from './me.js';
 import reviewRoutes from './reviews.js';
 import adminRoutes from './admin.js';
-
 const router = Router();
 
 router.use('/cart', cartRoutes);
