@@ -4,29 +4,28 @@
 // Thành công: hiện thông báo rồi tải lại / chuyển trang. Lỗi: hiện thông báo lỗi.
 import { closestTarget } from '../dom.js';
 import { showToast } from '../shared/toast.js';
-import type { ApiMessage } from '../types.js';
-
+import { sendJson } from '../shared/serviceJson.js'
 // Gửi JSON; trả null nếu server chuyển hướng (thường là sang /login).
-async function sendJson(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: ApiMessage } | null> {
-    const response = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: body === undefined ? null : JSON.stringify(body)
-    });
+// async function sendJson(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: ApiMessage } | null> {
+//     const response = await fetch(url, {
+//         method,
+//         headers: { "Content-Type": "application/json" },
+//         body: body === undefined ? null : JSON.stringify(body)
+//     });
 
-    if (response.redirected) {
-        window.location.href = response.url;
-        return null;
-    }
+//     if (response.redirected) {
+//         window.location.href = response.url;
+//         return null;
+//     }
 
-    let data: ApiMessage = {};
-    try {
-        data = await response.json();
-    } catch (err) {
-        data = {};
-    }
-    return { ok: response.ok, data };
-}
+//     let data: ApiMessage = {};
+//     try {
+//         data = await response.json();
+//     } catch (err) {
+//         data = {};
+//     }
+//     return { ok: response.ok, data };
+// }
 
 document.addEventListener('click', async (event) => {
     const button = closestTarget(event, '[data-action-url]');
@@ -43,7 +42,9 @@ document.addEventListener('click', async (event) => {
         }
 
         showToast(result.data.message || "Thành công");
-        setTimeout(() => window.location.reload(), 600);
+        if (!button.hasAttribute('data-no-reload')) {
+            setTimeout(() => window.location.reload(), 600);
+        }
     } catch (err) {
         console.error("Lỗi thao tác:", err);
         showToast("Có lỗi xảy ra", 'error');
