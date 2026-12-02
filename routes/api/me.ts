@@ -18,7 +18,7 @@ router.patch('/addresses/:id', address.updateAddress);
 router.delete('/addresses/:id', address.deleteAddress);
 
 // Sản phẩm yêu thích
-router.post('/favorites', favorite.addFavorite);
-router.delete('/favorites/:productId', favorite.removeFavorite);
+router.post('/favorite', favorite.addFavorite);
+router.delete('/favorite/:productId', favorite.removeFavorite)
 
 export default router;

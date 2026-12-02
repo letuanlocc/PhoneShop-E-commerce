@@ -46,7 +46,7 @@
             <% if (productCards.length > 0) { %>
 
                 <% productCards.forEach(card => { %>
-                    <%- include('partials/product-card', { product: card.product, highlights: card.highlights }) %>
+                    <%- include('partials/product-card', { product: card.product, highlights: card.highlights, favoriteProductIds }) %>
                 <% }) %>
 
             <% } else { %>
