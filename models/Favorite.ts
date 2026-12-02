@@ -35,7 +35,9 @@ Favorite.init({
     sequelize,
     modelName: 'favorite',
     tableName: 'favorites',
-    timestamps: true
+    timestamps: true,
+    createdAt: 'created_at',
+    updatedAt: false 
 })
 
 export default Favorite;

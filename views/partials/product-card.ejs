@@ -29,7 +29,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 14.7 9 21 9.6 16.2 13.8 17.7 20 12 16.8 6.3 20 7.8 13.8 3 9.6 9.3 9"/></svg>
                 5
             </span>
-            <button class="favorite" type="button" aria-pressed="false" aria-label="Yêu thích">
+            <button class="favorite" type="button" aria-pressed="<%= favoriteProductIds.includes(product.id) ? 'true' : 'false' %>" aria-label="Yêu thích" 
+                data-favorite-url="/api/me/favorite"
+                data-product-id="<%= product.id %>" 
+                data-no-reload>
                 <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10z"/></svg>
             </button>
         </div>
