@@ -1,9 +1,8 @@
-// Nút trái tim trên thẻ sản phẩm: chỉ đổi trạng thái hiển thị (chức năng yêu thích chưa lưu lên server).
+// Thêm/xóa sản phẩm yêu thích bằng nút trái tim.
 import { showToast } from '../shared/toast.js';
 import type { ApiMessage } from '../types.js';
-import { closestTarget } from '../dom.js';
 
-document.querySelectorAll<HTMLButtonElement>('.favorite').forEach((button) => {
+document.querySelectorAll<HTMLButtonElement>('.favorite[data-favorite-url]').forEach((button) => {
     button.addEventListener("click", async(event) => {
         const pressed = button.getAttribute('aria-pressed') === 'true';
 
@@ -27,6 +26,8 @@ document.querySelectorAll<HTMLButtonElement>('.favorite').forEach((button) => {
                 const off = await removeFavorite(url, !pressed, method);
                 if (!off) {
                     button.setAttribute('aria-pressed', String(pressed));
+                } else if (!button.hasAttribute('data-no-reload')) {
+                    setTimeout(() => window.location.reload(), 100);
                 }
             }
         } finally {
@@ -99,3 +100,4 @@ async function removeFavorite (url: string, status: boolean, method: string): Pr
         return false
     }
 }
+
