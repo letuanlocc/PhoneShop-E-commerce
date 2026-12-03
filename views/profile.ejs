@@ -195,7 +195,7 @@
                                     <div class="product-bottom">
                                         <a class="btn btn-primary btn-sm" href="/products/<%= product.slug %>">Xem sản phẩm</a>
                                         <button type="button" class="favorite" aria-pressed="true" aria-label="Bỏ yêu thích"
-                                            data-action-url="/api/me/favorites/<%= product.id %>" data-method="DELETE">
+                                            data-favorite-url="/api/me/favorite" data-product-id="<%= product.id %>"  data-method="DELETE">
                                             <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10z"/></svg>
                                         </button>
                                     </div>
