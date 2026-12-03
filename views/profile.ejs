@@ -183,21 +183,25 @@
                     <h1 class="panel-title">Sản phẩm yêu thích</h1>
                     <p class="hint"><%= favoriteList.length %> sản phẩm</p>
 
-                    <div class="product-grid">
+                    <div class="order-list favorite-list">
                         <% favoriteList.forEach(product => { %>
-                            <article class="product-card">
-                                <a href="/products/<%= product.slug %>" class="product-image" aria-label="<%= product.name %>">
-                                    <img src="<%= product.image_url %>" alt="<%= product.name %>">
-                                </a>
-                                <div class="product-info">
-                                    <a href="/products/<%= product.slug %>" class="product-name"><%= product.name %></a>
-                                    <div class="product-price"><%= formatPrice(product.price) %></div>
-                                    <div class="product-bottom">
-                                        <a class="btn btn-primary btn-sm" href="/products/<%= product.slug %>">Xem sản phẩm</a>
-                                        <button type="button" class="favorite" aria-pressed="true" aria-label="Bỏ yêu thích"
-                                            data-favorite-url="/api/me/favorite" data-product-id="<%= product.id %>"  data-method="DELETE">
-                                            <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10z"/></svg>
-                                        </button>
+                            <article class="order-card favorite-row">
+                                <div class="order-items">
+                                    <div class="order-item">
+                                        <a href="/products/<%= product.slug %>" class="order-thumb" aria-label="<%= product.name %>">
+                                            <img src="<%= product.image_url %>" alt="<%= product.name %>">
+                                        </a>
+                                        <div class="order-item-text favorite-item-text">
+                                            <a href="/products/<%= product.slug %>" class="product-name"><%= product.name %></a>
+                                            <strong class="order-total"><%= formatPrice(product.price) %></strong>
+                                        </div>
+                                        <div class="row-actions favorite-actions">
+                                            <a class="btn btn-primary btn-sm" href="/products/<%= product.slug %>">Xem sản phẩm</a>
+                                            <button type="button" class="favorite" aria-pressed="true" aria-label="Bỏ yêu thích"
+                                                data-favorite-url="/api/me/favorite" data-product-id="<%= product.id %>" data-method="DELETE">
+                                                <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 10.5c0 5.4-7.5 10-7.5 10z"/></svg>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </article>
