@@ -24,7 +24,7 @@ const renderHome = async (req: Request, res: Response) => {
         const page = queryPage(req.query.page);
         const { productCards, total, totalPages } = await catalogService.listProductsPage(page);
         const favoriteProductIds = req.user
-            ? (await favoriteService.listFavorite(req.user.userId)).productIds
+            ? (await favoriteService.listFavoriteById(req.user.userId)).productIds
             : [];
 
         // Gõ page quá lớn (vd ?page=999) thì đưa về trang cuối
@@ -49,7 +49,7 @@ const renderSearchResults = async (req: Request, res: Response, search: string) 
     try {
         const productCards = await catalogService.searchProducts(search);
         const favoriteProductIds = req.user
-            ? (await favoriteService.listFavorite(req.user.userId)).productIds
+            ? (await favoriteService.listFavoriteById(req.user.userId)).productIds
             : [];
 
         res.render("home", {
@@ -83,7 +83,7 @@ const getCategoryPage = async (req: Request, res: Response) => {
         }
 
         const favoriteProductIds = req.user
-            ? (await favoriteService.listFavorite(req.user.userId)).productIds
+            ? (await favoriteService.listFavoriteById(req.user.userId)).productIds
             : [];
 
         res.render("category", {
