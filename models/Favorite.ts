@@ -11,6 +11,7 @@ class Favorite extends Model<InferAttributes<Favorite>, InferCreationAttributes<
     declare user_id: ForeignKey<User['id']>;
     declare product_id: ForeignKey<Product['id']>;
     declare created_at: CreationOptional<Date>
+    declare Product?: Product;
 }
 
 Favorite.init({

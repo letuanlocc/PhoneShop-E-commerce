@@ -1,5 +1,5 @@
 import Favorite  from '../models/Favorite.js';
-
+import Product from '../models/Product.js';
 export const addFavorite = async(userId: number, productId: number) => {
     await Favorite.create({
         user_id: userId,
@@ -13,7 +13,7 @@ export const addFavorite = async(userId: number, productId: number) => {
 }
 
 
-export const listFavorite = async(userId: number) => {
+export const listFavoriteById = async(userId: number) => {
     const getProductId = await Favorite.findAll({
         where: ({
             user_id: userId,
@@ -39,4 +39,21 @@ export const removeFavorite = async(userId: number, productId: number) => {
         status: 200,       
         message: "Đã xóa sản phẩm yêu thích",
     };
+}
+
+export const listFavoriteByProduct = async(userId: number) => {
+    const favorites = await Favorite.findAll({
+        where: ({
+            user_id: userId,
+        }),
+        include: [
+            {
+                model: Product,
+                as: 'Product',
+                attributes: ['id', 'name', 'slug', 'price', 'image_url'],
+            }
+        ]
+    })
+
+    return favorites.map(favorite => favorite.Product);
 }
