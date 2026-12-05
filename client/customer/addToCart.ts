@@ -2,16 +2,17 @@
 import { findById } from '../dom.js';
 import { showToast } from '../shared/toast.js';
 import type { ApiMessage } from '../types.js';
-
+let pendingKey: string | null = null; 
 const addCart = findById<HTMLButtonElement>('addCart');
-
 if (addCart) {
     addCart.addEventListener("click", async () => {
+        pendingKey ??= crypto.randomUUID();
         try {
             const response = await fetch(`/api/cart/items`, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Idempotency-Key": pendingKey,
                 },
                 body: JSON.stringify({
                     productId: addCart.dataset.productId,
@@ -30,7 +31,7 @@ if (addCart) {
                 showToast(data.error || "Có lỗi xảy ra", 'error');
                 return;
             }
-
+            pendingKey = null
             showToast(data.message || "Đã thêm sản phẩm vào giỏ hàng!");
         } catch (err) {
             console.error("Lỗi update:", err);
