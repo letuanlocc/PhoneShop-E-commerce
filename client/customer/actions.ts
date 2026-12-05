@@ -60,7 +60,11 @@ document.addEventListener('submit', async (event) => {
     try {
         const body = Object.fromEntries(new FormData(form));
         const method = (form.dataset.method || form.getAttribute('method') || 'POST').toUpperCase();
-        const result = await sendJson(form.getAttribute('action') ?? '', method, body);
+        const url = form.getAttribute('action') ?? '';
+        const key = form.hasAttribute('data-idempotent')
+            ? (form.dataset.idempotencyKey ??= crypto.randomUUID())
+            : undefined;
+        const result = await sendJson(url, method, body, key);
         if (!result) return;
 
         if (!result.ok) {

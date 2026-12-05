@@ -5,7 +5,7 @@ import type { Transaction } from 'sequelize';
 import { sequelize, Order, OrderItem, Product } from '../models/index.js';
 import { lockUser } from './userLock.js';
 import type { ServiceResult } from '../utils/serviceResult.js';
-
+import IdempotencyKey from "../models/IdempotencyKey.js"
 // Giỏ hàng kèm từng món và sản phẩm (cho trang giỏ hàng, trang thanh toán). Chưa có giỏ -> null.
 export const getCartWithItems = (userId: number) =>
     Order.findOne({
@@ -66,7 +66,7 @@ const sumItems = (items: OrderItem[]) =>
 // ---------- Ghi ----------
 
 // Thêm sản phẩm vào giỏ (đã có thì cộng dồn). Chưa có giỏ thì tạo mới.
-export const addItem = (userId: number, productId: number, quantity: number) =>
+export const addItem = (userId: number, productId: number, quantity: number, idempotencyKey: string) =>
     sequelize.transaction(async (transaction): Promise<ServiceResult> => {
         await lockUser(userId, transaction);
 
@@ -106,12 +106,17 @@ export const addItem = (userId: number, productId: number, quantity: number) =>
         const items = await OrderItem.findAll({ where: { order_id: activeCart.id }, transaction });
         await activeCart.update({ total_amount: sumItems(items) }, { transaction });
 
-        return {
+        const result ={ 
             status: cart ? 200 : 201,       // 201 khi vừa tạo giỏ mới
             message: "Đã thêm sản phẩm vào giỏ hàng",
             orderId: activeCart.id,
             quantity: newQuantity
-        };
+        }
+        await IdempotencyKey.update(
+            { status: "done", response_status: result.status, response_body: result },
+            { where: { key: idempotencyKey , user_id: userId }, transaction },
+        )
+        return result
     });
 
 // Đặt lại số lượng một món. quantity = 0 nghĩa là xóa món đó.

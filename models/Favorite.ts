@@ -38,7 +38,8 @@ Favorite.init({
     tableName: 'favorites',
     timestamps: true,
     createdAt: 'created_at',
-    updatedAt: false 
+    updatedAt: false,
+    indexes: [{ unique: true, fields: ["user_id", "product_id"] }]
 })
 
 export default Favorite;

@@ -7,7 +7,7 @@ import { lockUser } from './userLock.js';
 import { ORDER_STATUS_FLOW } from '../constants/orderStatus.js';
 import { countPages, pageOffset } from '../utils/pagination.js';
 import type { ServiceResult } from '../utils/serviceResult.js';
-
+import IdempotencyKey from "../models/IdempotencyKey.js"
 // ---------- Đọc ----------
 
 type ListOrdersOptions = {
@@ -107,7 +107,7 @@ export type PlaceOrderInput = {
 };
 
 // Đặt hàng: chốt giỏ hàng ('pending') thành đơn 'processing', trừ tồn kho, chốt giá hiện tại.
-export const placeOrder = (userId: number, input: PlaceOrderInput) =>
+export const placeOrder = (userId: number, idempotencyKey: string, input: PlaceOrderInput) =>
     sequelize.transaction(async (transaction): Promise<ServiceResult> => {
         let { name, phone, address } = input;
         await lockUser(userId, transaction);
@@ -160,7 +160,12 @@ export const placeOrder = (userId: number, input: PlaceOrderInput) =>
             receiver_name: name
         }, { transaction });
 
-        return { status: 201, message: "Đặt hàng thành công", orderId: order.id };
+        const result = { status: 201, message: "Đặt hàng thành công", orderId: order.id };
+        await IdempotencyKey.update(
+            { status: "done", response_status: result.status, response_body: result},
+            { where: { key: idempotencyKey, user_id: userId }, transaction},
+        );
+        return result;
     });
 
 // Khách hủy đơn: chỉ đơn 'processing' của chính khách; trả lại tồn kho.

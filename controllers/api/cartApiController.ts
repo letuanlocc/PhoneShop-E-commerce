@@ -11,6 +11,7 @@ const addCartItem = async (req: Request, res: Response) => {
     const productId = Number(req.body.productId);
     const quantity = Number(req.body.quantity);
     const userId = Number(req.user?.userId);
+    const key = req.header("Idempotency-Key")!;
 
     if (!isPositiveInteger(productId)) {
         return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
@@ -23,7 +24,7 @@ const addCartItem = async (req: Request, res: Response) => {
     }
 
     try {
-        const result = await cartService.addItem(userId, productId, quantity);
+        const result = await cartService.addItem(userId, productId, quantity, key);
         return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi thêm sản phẩm vào giỏ hàng:", error);
