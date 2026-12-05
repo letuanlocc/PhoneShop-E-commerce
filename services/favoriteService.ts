@@ -1,5 +1,6 @@
 import Favorite  from '../models/Favorite.js';
 import Product from '../models/Product.js';
+
 export const addFavorite = async(userId: number, productId: number) => {
     await Favorite.create({
         user_id: userId,
