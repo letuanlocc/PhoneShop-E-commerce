@@ -1,5 +1,5 @@
 
-name: CI
+name: CI - Backend Tests
 
 on:
   push:
@@ -7,27 +7,35 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: Run Backend Tests
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Lấy source code từ repository
-      - name: Checkout code
+      # 1. Checkout source code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Cài đặt Node.js
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
 
-      # 3. Cài dependencies
+      # 3. Install dependencies
       - name: Install dependencies
         run: npm ci
 
-      # 4. Chạy test
+      # 4. Check TypeScript
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      # 5. Run unit and integration tests
       - name: Run tests
         run: npm test -- --run
         env:
