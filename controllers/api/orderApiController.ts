@@ -8,8 +8,9 @@ import { sendResult } from '../../utils/serviceResult.js';
 // POST /api/orders        body: { name, phone, address } hoặc { address_id }
 // Đặt hàng: chốt giỏ hàng thành đơn 'processing'.
 const placeOrder = async (req: Request, res: Response) => {
+    const key = req.header("Idempotency-Key")!;
     try {
-        const result = await orderService.placeOrder(Number(req.user?.userId), req.body);
+        const result = await orderService.placeOrder(Number(req.user?.userId), key, req.body);
         return sendResult(res, result);
     } catch (error) {
         console.error("Lỗi đặt hàng:", error);
