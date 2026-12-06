@@ -5,14 +5,14 @@ import IdempotencyKey from "../models/IdempotencyKey.js";
 
 const STALE_MS = 15 * 60_000;
 const EXPIRE_MS = 24 * 60 * 60_000; 
-
 export async function idempotency(req: Request, res: Response, next: NextFunction) {
-    const key = req.header("Idempotency-Key");
+    const key = req.header("Idempotency-Key"); 
     if (!key) {
         return res.status(400).json({ message: "Thiếu header Idempotency-Key" });
     }
 
     const userId = req.user?.userId;
+
     if (!userId) {
         return res.status(401).json({ message: "Chưa đăng nhập" });
     }
@@ -43,14 +43,21 @@ export async function idempotency(req: Request, res: Response, next: NextFunctio
 
     // Request kết thúc mà service không đánh dấu done (404, 400, exception...)
     // thì xóa key để client sửa rồi thử lại được
-    res.on("finish", () => {
+    let cleaned = false;
+
+    const cleanup = () => {
+        if (cleaned) return;
+        cleaned = true;
         IdempotencyKey.destroy({
             where: { key, user_id: userId, status: "processing" },
         }).catch(console.error);
-    });
+    };
 
+    res.on("finish", cleanup);
     next();
 }
+
+
 
 export function startIdempotencyCleanup() {
     setInterval(async () => {

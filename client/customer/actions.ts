@@ -5,6 +5,8 @@
 import { closestTarget } from '../dom.js';
 import { showToast } from '../shared/toast.js';
 import { sendJson } from '../shared/serviceJson.js'
+import { storage } from '../shared/storage.js';
+import { useKey, removeKey,  createKey} from '../shared/idempotentKey.js';
 // Gửi JSON; trả null nếu server chuyển hướng (thường là sang /login).
 // async function sendJson(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: ApiMessage } | null> {
 //     const response = await fetch(url, {
@@ -61,9 +63,9 @@ document.addEventListener('submit', async (event) => {
         const body = Object.fromEntries(new FormData(form));
         const method = (form.dataset.method || form.getAttribute('method') || 'POST').toUpperCase();
         const url = form.getAttribute('action') ?? '';
-        const key = form.hasAttribute('data-idempotent')
-            ? (form.dataset.idempotencyKey ??= crypto.randomUUID())
-            : undefined;
+
+        const key = form.hasAttribute('data-idempotent') ? useKey('place_order') : undefined;
+        
         const result = await sendJson(url, method, body, key);
         if (!result) return;
 
@@ -72,6 +74,10 @@ document.addEventListener('submit', async (event) => {
             return;
         }
 
+        if(key){
+            removeKey('place_order');
+        }
+        
         showToast(result.data.message || "Thành công");
         setTimeout(() => {
             if (form.dataset.redirect) {

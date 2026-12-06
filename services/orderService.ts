@@ -161,6 +161,7 @@ export const placeOrder = (userId: number, idempotencyKey: string, input: PlaceO
         }, { transaction });
 
         const result = { status: 201, message: "Đặt hàng thành công", orderId: order.id };
+        
         await IdempotencyKey.update(
             { status: "done", response_status: result.status, response_body: result},
             { where: { key: idempotencyKey, user_id: userId }, transaction},
