@@ -34,7 +34,7 @@
                 <a class="btn btn-primary btn-lg" href="/">Khám phá sản phẩm</a>
             </section>
         <% } else { %>
-            <form class="checkout-layout" data-ajax data-redirect="/profile#orders" action="/api/orders" method="POST">
+            <form class="checkout-layout" data-idempotent data-ajax data-redirect="/profile#orders" action="/api/orders" method="POST">
 
                 <div class="checkout-main">
                     <section class="sub-card">
@@ -116,7 +116,7 @@
                         <strong><%= formatPrice(cartTotal) %></strong>
                     </div>
 
-                    <button class="btn btn-primary btn-lg" data-idempotent type="submit">Đặt hàng</button>
+                    <button class="btn btn-primary btn-lg" type="submit">Đặt hàng</button>
                     <p class="hint">Đơn hàng sẽ ở trạng thái "Chờ xác nhận" cho đến khi cửa hàng xác nhận.</p>
                 </aside>
             </form>

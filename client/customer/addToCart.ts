@@ -1,18 +1,21 @@
 // Trang chi tiết sản phẩm: nút "Thêm vào giỏ" (POST /api/cart/items).
 import { findById } from '../dom.js';
 import { showToast } from '../shared/toast.js';
+import { storage } from '../shared/storage.js';
 import type { ApiMessage } from '../types.js';
-let pendingKey: string | null = null; 
+import { createKey, removeKey, useKey} from '../shared/idempotentKey.js';
+
 const addCart = findById<HTMLButtonElement>('addCart');
 if (addCart) {
     addCart.addEventListener("click", async () => {
-        pendingKey ??= crypto.randomUUID();
+        const key = useKey('addToCart');
+        addCart.disabled = true;
         try {
             const response = await fetch(`/api/cart/items`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Idempotency-Key": pendingKey,
+                    "Idempotency-Key": key
                 },
                 body: JSON.stringify({
                     productId: addCart.dataset.productId,
@@ -27,15 +30,21 @@ if (addCart) {
             }
             const data: ApiMessage = await response.json();
 
+            if (response.ok || (response.status >= 400 && response.status < 500 && response.status !== 409)) {
+                removeKey('addToCart');
+            }
+            
             if (!response.ok) {
                 showToast(data.error || "Có lỗi xảy ra", 'error');
                 return;
             }
-            pendingKey = null
+
             showToast(data.message || "Đã thêm sản phẩm vào giỏ hàng!");
         } catch (err) {
             console.error("Lỗi update:", err);
             showToast("Có lỗi xảy ra khi thêm sản phẩm vào giỏ hàng", 'error');
+        }finally{
+            addCart.disabled = false;
         }
     });
 }
