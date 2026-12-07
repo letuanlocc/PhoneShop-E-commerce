@@ -21,3 +21,4 @@ export const useKey = (scope: string): string => {
 export function removeKey(scope: string) {
   storage.remove(getStorageKey(scope));
 }
+
