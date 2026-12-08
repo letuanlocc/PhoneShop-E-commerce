@@ -1,14 +1,9 @@
-import * as idempotencyMiddleware from '../../middleware/idempotencyMiddleware.js';
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import * as idempotentKey from '../../client/shared/idempotentKey.js';
 import { createTestToken } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
-import IdempotencyKey from "../../models/IdempotencyKey.js";
 import app from "../../app.js";
 import request from "supertest";
-import { storage } from '../../client/shared/storage.js';
 import * as orderService from "../../services/orderService.js";
-import type { Request, Response, NextFunction } from "express";
 
 
 let originalJwtSecret: string | undefined;
@@ -63,6 +58,5 @@ describe("Test idempotency api", () => {
         expect(addResponse.status).toBe(201);
 
          expect(createOrder ).toHaveBeenCalledWith(7,"test-key-123",{ req_body: "test_body" });
-
     })
 })

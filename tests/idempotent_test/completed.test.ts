@@ -1,9 +1,11 @@
 import * as idempotencyMiddleware from '../../middleware/idempotencyMiddleware.js';
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import IdempotencyKey from "../../models/IdempotencyKey.js";
+import { EventEmitter } from "node:events";
 
 
 //có key lần đầu
+
 describe("Completed Idempotentcy", () => {
     afterEach(async () => {
         await IdempotencyKey.destroy({
@@ -23,22 +25,24 @@ describe("Completed Idempotentcy", () => {
         body: {Product: 42, quantity: 1},
     } as any;
 
-    const res = {
+    const res = Object.assign(new EventEmitter(), {
         status: vi.fn().mockReturnThis(),
         json: vi.fn().mockReturnThis(),
-        on: vi.fn(),
-    } as any;
+    }) as any;
 
     const next = vi.fn();
 
     await idempotencyMiddleware.idempotency(req,res,next)
 
+    res.emit("finish")
+
     const record = await IdempotencyKey.findOne({
-        where: { key: "test-vi", user_id: 1 },
+        where: { key: "test-vi", user_id: 1, status: "processing" },
     });
 
-    expect(record).not.toBeNull();
-    expect(record?.status).toBe("processing");
+    expect(next).toHaveBeenCalledOnce();
+    expect(res.listenerCount("finish")).toBe(1);
+    expect(record).toBeNull();
 
 })
 })
