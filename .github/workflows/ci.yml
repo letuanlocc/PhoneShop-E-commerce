@@ -15,6 +15,29 @@ jobs:
     name: Run Backend Tests
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: phone_shop
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d phone_shop"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      JWT_SECRET: vitest-secret
+      DB_NAME: phone_shop
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_HOST: localhost
+      DB_PORT: 5432
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,10 +51,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Initialize test database schema
+        run: >-
+          npx tsx -e 'import("./models/index.ts").then(async ({ sequelize }) => {
+            await import("./models/IdempotencyKey.ts");
+            await sequelize.sync();
+            await sequelize.close();
+          })'
+
       - name: TypeScript type check
         run: npx tsc --noEmit
 
       - name: Run tests
         run: npm test -- --run
-        env:
-          JWT_SECRET: vitest-secret
