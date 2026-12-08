@@ -40,5 +40,24 @@ describe("Test key situations", () => {
         expect(IdempotencyKey.destroy).not.toHaveBeenCalled();
     })
 
+    test("Test login", async() => {
+        const req = {
+            header: vi.fn().mockReturnValue("test-vi"),
+            user: undefined,
+        } as any;
+
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            json: vi.fn().mockReturnThis(),
+            on: vi.fn()
+        } as any;
+
+        const next = vi.fn();
+
+        await idempotencyMiddleware .idempotency(req, res, next);
+        
+        expect(res.status).toHaveBeenCalledWith(401)
+        expect(res.json).toHaveBeenCalledWith({message: "Chưa đăng nhập"})
+    })
 })  
 

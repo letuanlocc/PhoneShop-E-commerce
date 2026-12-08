@@ -47,10 +47,10 @@ export async function idempotency(req: Request, res: Response, next: NextFunctio
     // thì xóa key để client sửa rồi thử lại được
     let cleaned = false;
 
-    const cleanup = () => {
+    const cleanup = async() => {
         if (cleaned) return;
         cleaned = true;
-        IdempotencyKey.destroy({
+        await IdempotencyKey.destroy({
             where: { key, user_id: userId, status: "processing" },
         }).catch(console.error);
     };

@@ -40,7 +40,7 @@ describe("Test duplicate key", () => {
             key: "test-vi",
             user_id: 1,
             request_hash: "khac-voi-request-hien-tai",
-            status: "completed",
+            status: "done",
             response_status: 422,
             response_body: {},
         } as any);
@@ -138,7 +138,7 @@ describe("Test duplicate key", () => {
             key: "test-vi",
             user_id: 1,
             request_hash: requestHash,
-            status: "completed",
+            status: "done",
             response_status: 200,
             response_body: {
                 message: "Kết quả cũ",
