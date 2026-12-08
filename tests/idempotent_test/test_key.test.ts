@@ -11,32 +11,34 @@ vi.mock("../../models/IdempotencyKey.js", () => ({
   },
 }));
 
-test("Test a lack of key" , async() =>{
-    const req = {
-        header: vi.fn().mockReturnValue(undefined),
-        user: { userId: 1 },
-        body: {},
-    } as any;
+describe("Test key situations", () => {
+    test("Test a lack of key" , async() =>{
+        const req = {
+            header: vi.fn().mockReturnValue(undefined),
+            user: { userId: 1 },
+            body: {},
+        } as any;
 
-    const res = {
-        status: vi.fn().mockReturnThis(),
-        json: vi.fn().mockReturnThis(),
-        on: vi.fn()
-    } as any;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            json: vi.fn().mockReturnThis(),
+            on: vi.fn()
+        } as any;
 
-    const next = vi.fn();
+        const next = vi.fn();
 
-    await idempotencyMiddleware .idempotency(req, res, next);
+        await idempotencyMiddleware .idempotency(req, res, next);
 
-    expect(res.status).toHaveBeenCalledWith(400);
+        expect(res.status).toHaveBeenCalledWith(400);
 
-    expect(res.json).toHaveBeenCalledWith({
-        message: "Thiếu header Idempotency-Key",
-    });
+        expect(res.json).toHaveBeenCalledWith({
+            message: "Thiếu header Idempotency-Key",
+        });
 
-    expect(next).not.toHaveBeenCalled();
-        
-    expect(IdempotencyKey.destroy).not.toHaveBeenCalled();
-})
+        expect(next).not.toHaveBeenCalled();
+            
+        expect(IdempotencyKey.destroy).not.toHaveBeenCalled();
+    })
 
-//có key lần đầu
+})  
+
