@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import Favorite from "../models/Favorite.js";
-import { addFavorite } from "../services/favoriteService.js";
-import * as favoriteService from "../services/favoriteService.js";
-import * as productAdminService from "../services/productAdminService.js";
-import app from "../app.js";
+import Favorite from "../../models/Favorite.js";
+import { addFavorite } from "../../services/favoriteService.js";
+import * as favoriteService from "../../services/favoriteService.js";
+import * as productAdminService from "../../services/productAdminService.js";
+import app from "../../app.js";
 import request from "supertest";
-import { createTestToken } from "./helpers/auth.js";
-import  { createMockProduct } from "./helpers/product.js";
+import { createTestToken } from "../helpers/auth.js";
+import  { createMockProduct } from "../helpers/product.js";
 
 let originalJwtSecret: string | undefined;
 
