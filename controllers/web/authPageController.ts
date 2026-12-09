@@ -17,7 +17,7 @@ const showLogin = (req: Request, res: Response) => {
 const register = async (req: Request, res: Response) => {
     try {
         const { username, email, password } = req.body;
-
+        
         const created = await authService.registerUser({ username, email, password });
         if (!created) {
             return res.status(409).render("register", { error: "Email này đã được đăng ký", username, email });

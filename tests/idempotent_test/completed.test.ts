@@ -34,7 +34,7 @@ describe("Completed Idempotentcy", () => {
 
     await idempotencyMiddleware.idempotency(req,res,next)
 
-    res.emit("finish")
+    await res.listeners("finish")[0]()
 
     const record = await IdempotencyKey.findOne({
         where: { key: "test-vi", user_id: 1, status: "processing" },
@@ -43,6 +43,6 @@ describe("Completed Idempotentcy", () => {
     expect(next).toHaveBeenCalledOnce();
     expect(res.listenerCount("finish")).toBe(1);
     expect(record).toBeNull();
-
+    
 })
 })
