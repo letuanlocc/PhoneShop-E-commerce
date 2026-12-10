@@ -19,13 +19,20 @@ export const registerUser = async (input: { username: string; email: string; pas
     return true;
 };
 
+const DUMMY_HASH = process.env.DUMMY_PASSWORD_HASH!
+
 // Kiểm tra email + mật khẩu. Sai bất kỳ cái nào -> null (không phân biệt để không lộ email đã đăng ký).
 export const authenticate = async (email: string, password: string): Promise<User | null> => {
     const user = await User.findOne({ where: { email } });
+
+    const hash = user?.password ?? DUMMY_HASH
+    const isValid = await bcrypt.compare(password, hash)
+
     if (!user) return null;
 
-    const passwordMatches = await bcrypt.compare(password, user.password);
-    return passwordMatches ? user : null;
+    if (!user || !isValid) return null;
+
+    return user;
 };
 
 // JWT lưu trong cookie "token"; middleware/authMiddleware.ts giải mã lại thành req.user.
