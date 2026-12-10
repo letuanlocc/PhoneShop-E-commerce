@@ -1,0 +1,33 @@
+import {expect, describe, test, beforeEach, afterEach, vi } from "vitest";
+import app from "../../app.js";
+import request from "supertest";
+import { createTestToken } from "../helpers/auth.js";
+
+let originalJwtSecret: string | undefined;
+
+
+describe("Test role", () => {
+    beforeEach(() => {
+        originalJwtSecret = process.env.JWT_SECRET;
+
+    });
+    afterEach(() => {
+        vi.restoreAllMocks();
+        if (originalJwtSecret === undefined) {
+            delete process.env.JWT_SECRET;
+        } else {
+            process.env.JWT_SECRET = originalJwtSecret;
+        }
+    });
+    test("Test Role", async() => {
+        const token = createTestToken ()
+
+        const addResponse = await request(app)
+            .post('/api/admin/products')
+            .set("Cookie", `token=${token}`)
+
+        expect(addResponse.status).toBe(403);
+        expect(addResponse.text).toBe("Access denied")
+
+    })
+})

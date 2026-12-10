@@ -1,6 +1,6 @@
 // Thông báo nhỏ góc màn hình, tự ẩn sau 3 giây.
 
-type ToastType = 'success' | 'error';
+type ToastType = 'success' | 'error' | 'waitting';
 
 export function showToast(message: string, type: ToastType = 'success'): void {
     let container = document.querySelector<HTMLDivElement>('.toast-container');
@@ -15,6 +15,7 @@ export function showToast(message: string, type: ToastType = 'success'): void {
     const icon = type === 'error' ? '✕' : '✓';
     toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${message}</span>`;
     container.appendChild(toast);
+    toast.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
 
     requestAnimationFrame(() => {
         toast.classList.add('show');
