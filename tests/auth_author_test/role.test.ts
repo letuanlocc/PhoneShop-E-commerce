@@ -30,4 +30,13 @@ describe("Test role", () => {
         expect(addResponse.text).toBe("Access denied")
 
     })
+    
+    test("Test protected router", async() =>{
+
+        const addResponse = await request(app)
+            .post('/api/cart/')
+        expect(addResponse.status).toBe(302);
+        expect(addResponse .headers.location).toBe("/login");
+
+    })
 })

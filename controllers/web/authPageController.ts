@@ -39,12 +39,20 @@ const login = async (req: Request, res: Response) => {
     try {
         const { email, password } = req.body;
 
+        if(typeof email !== "string" || !email.trim() || typeof password !== "string" || !password){
+            return res.status(400).render("login", {
+                error: "Vui lòng nhập email và mật khẩu",
+                email: typeof email === "string" ? email : ""
+            });
+        }
         const user = await authService.authenticate(email, password);
+
         if (!user) {
             // Dùng chung một thông báo để không lộ email nào đã đăng ký
             return res.status(401).render("login", { error: "Email hoặc mật khẩu không đúng", email });
         }
 
+        
         res.cookie("token", authService.createLoginToken(user), {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
