@@ -19,6 +19,7 @@ router.use(requireAdmin);
 router.route('/products')
     .get(product.listProducts)
     .post(upload.single('image'), requireForm, uploadToCloudinary, product.createProduct);
+    
 router.route('/products/:id')
     .get(product.getProduct)
     .patch(product.updateProduct)

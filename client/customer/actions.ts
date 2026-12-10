@@ -7,6 +7,7 @@ import { showToast } from '../shared/toast.js';
 import { sendJson } from '../shared/serviceJson.js'
 import { storage } from '../shared/storage.js';
 import { useKey, removeKey,  createKey} from '../shared/idempotentKey.js';
+
 // Gửi JSON; trả null nếu server chuyển hướng (thường là sang /login).
 // async function sendJson(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: ApiMessage } | null> {
 //     const response = await fetch(url, {
@@ -58,7 +59,6 @@ document.addEventListener('submit', async (event) => {
     const form = closestTarget<HTMLFormElement>(event, 'form[data-ajax]');
     if (!form) return;
     event.preventDefault();
-
     try {
         const body = Object.fromEntries(new FormData(form));
         const method = (form.dataset.method || form.getAttribute('method') || 'POST').toUpperCase();
