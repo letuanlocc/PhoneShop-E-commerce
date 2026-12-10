@@ -3,6 +3,7 @@ import app from "../../app.js";
 import request from "supertest";
 import User from "../../models/User.js";
 import { Op } from 'sequelize'
+import { parse } from "zod";
 describe("Test validate data resgister", () => {
     afterEach(async() => {
         vi.restoreAllMocks();
@@ -19,7 +20,6 @@ describe("Test validate data resgister", () => {
         const data = {
             username: "tuanloc",
             email: "123",
-            password: "locbitnot2k"
         } as any
 
         const record = await request(app)
@@ -28,6 +28,8 @@ describe("Test validate data resgister", () => {
 
         expect(record.status).toBe(400)
         expect(record.body.success).toBe(false)
+        expect(record.body.error[0].message).toBe("Email không hợp lệ")
+        expect(record.body.error[1].message).toBe("Invalid input: expected string, received undefined")
     })
 
     test("Test happy path", async() => {
@@ -40,7 +42,7 @@ describe("Test validate data resgister", () => {
         const record = await request(app)
             .post('/register')
             .send(data)
-
+        
         expect(record.status).toBe(302)
     })
 })
