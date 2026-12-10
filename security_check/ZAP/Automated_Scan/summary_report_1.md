@@ -1,4 +1,17 @@
-Báo cáo quét bảo mật từ OWASP ZAP trên trang `http://localhost:3000` ghi nhận tổng cộng **13 cảnh báo** (0 mức Cao, 6 mức Trung bình, 2 mức Thấp và 5 mức Thông tin).
+# Thông tin lần quét
+
+- **Ngày tạo báo cáo:** 09/12/2026, lúc 14:32:50
+- **Công cụ:** OWASP ZAP by Checkmarx, phiên bản 2.17.0
+- **Loại quét:** Automated Scan
+- **Target:** `http://localhost:3000`
+- **Context:** Không chọn context riêng; ZAP quét tất cả context mặc định
+- **Commit khi quét:** `6a52b19b9748632605f03b839e2b6a8fbf5108f2`
+- **Phiên bản ứng dụng:** `1.0.0`
+- **Risk được đưa vào báo cáo:** High, Medium, Low, Informational
+- **Confidence được đưa vào báo cáo:** User Confirmed, High, Medium, Low
+- **Bản báo cáo HTML đầy đủ:** Không lưu trong repository; archive nén `2026-12-09-ZAP-Report.tar.gz` (34 KB)
+
+Kết quả ghi nhận tổng cộng **13 cảnh báo** (0 mức Cao, 6 mức Trung bình, 2 mức Thấp và 5 mức Thông tin).
 
 Phần lớn các cảnh báo xuất phát từ việc thiếu các HTTP Security Header mặc định của Express và một lỗi xử lý ngoại lệ ở trang đăng ký:
 
