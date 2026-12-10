@@ -37,6 +37,7 @@ jobs:
       DB_PASSWORD: postgres
       DB_HOST: localhost
       DB_PORT: 5432
+      DUMMY_PASSWORD_HASH: ${{ secrets.DUMMY_PASSWORD_HASH }}
 
     steps:
       - name: Checkout repository
