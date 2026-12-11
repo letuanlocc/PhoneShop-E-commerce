@@ -4,7 +4,7 @@ import request from "supertest";
 import bcrypt from "bcrypt";
 import User from "../../models/User.js";
 import { Op } from 'sequelize'
-import { createTestToken } from "../helpers/auth.js";
+import { createTestTokenUser  } from "../helpers/auth.js";
 import 'dotenv/config'; 
 
 describe("Test login", () => {

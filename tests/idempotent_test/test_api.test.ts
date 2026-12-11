@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createTestToken } from "../helpers/auth.js";
+import { createTestTokenUser } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
 import app from "../../app.js";
 import request from "supertest";
@@ -25,7 +25,7 @@ describe("Test idempotency api", () => {
     });
 
     test("Test POST /api/cart/items ", async() => {
-        const token = createTestToken ()
+        const token = createTestTokenUser ()
 
         const addCartItem = vi.spyOn(cartService, 'addItem').mockResolvedValue({
             status: 200,
@@ -43,7 +43,7 @@ describe("Test idempotency api", () => {
     })  
 
     test("Test /api/orders ", async() =>{
-        const token = createTestToken ()
+        const token = createTestTokenUser ()
 
         const createOrder = vi.spyOn(orderService, 'placeOrder').mockResolvedValue({
             status: 201,
