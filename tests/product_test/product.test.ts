@@ -1,13 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import app from "../../app.js";
 import request from "supertest";
-import User from "../../models/User.js";
-import { Op } from 'sequelize'
-import { createTestToken } from "../helpers/auth.js";
-import * as cartService from "../../services/cartService.js";
-import jwt from "jsonwebtoken";
-import 'dotenv/config'; 
-
 
 describe("Test public api" ,async() => {
     test("Test public api without login and valid operations", async() => {
@@ -38,7 +31,7 @@ describe("Test public api" ,async() => {
     test("Test public api without login and invalid input", async() => {
         //getProductDetail
         await request(app)
-            .get('/products/test-vi')
+            .get('/products/test-vi-in-public-api')
             .expect(404);
         //getCategories
         await request(app)
