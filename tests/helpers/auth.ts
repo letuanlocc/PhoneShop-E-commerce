@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-export function createTestToken() {
+export function createTestTokenUser() {
     const testSecret = "vitest-favorite-test-secret";
     process.env.JWT_SECRET = testSecret;
 
@@ -13,3 +13,18 @@ export function createTestToken() {
 
     return token;
 }
+
+export function createTestTokenAdmin() {
+    const testSecret = "vitest-favorite-test-secret";
+    process.env.JWT_SECRET = testSecret;
+
+    const token = jwt.sign({
+        userName: "test-user-admin",
+        userId: 8,
+        email: "test123@example.com",
+        role: "admin",
+    }, testSecret);
+
+    return token;
+}
+

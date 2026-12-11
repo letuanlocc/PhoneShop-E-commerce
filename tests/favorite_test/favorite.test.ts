@@ -5,7 +5,7 @@ import * as favoriteService from "../../services/favoriteService.js";
 import * as productAdminService from "../../services/productAdminService.js";
 import app from "../../app.js";
 import request from "supertest";
-import { createTestToken } from "../helpers/auth.js";
+import { createTestTokenUser } from "../helpers/auth.js";
 import  { createMockProduct } from "../helpers/product.js";
 
 let originalJwtSecret: string | undefined;
@@ -43,7 +43,7 @@ describe("Favorite Feature", () => {
     //test activity stream of favorire feature
     describe('POST /api/me/favorite and DELETE /api/me/favorite/:id', ()=> {
         test('should return 201 when adding and 200 with removing favorite', async() => {
-            const token = createTestToken(); //gọi helpers/auth
+            const token = createTestTokenUser(); //gọi helpers/auth
 
             const findProductSpy = vi.spyOn(productAdminService, "findProduct")
                 .mockResolvedValue(createMockProduct()); //gọi helpers/product

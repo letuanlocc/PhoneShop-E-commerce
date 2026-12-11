@@ -31,20 +31,24 @@ Product.init({
     },
     name: {
         type: DataTypes.STRING(150),
-        allowNull: false
+        allowNull: false,
+        validate: {notEmpty: true}
     },
     slug: {
         type: DataTypes.STRING(200),
         allowNull: true,
-        unique: true
+        unique: true,
+        validate: {notEmpty: true}
     },
     price: {
         type: DataTypes.DECIMAL(12, 2),
-        allowNull: false
+        allowNull: false,
+        validate: {notEmpty: true}
     },
     stock: {
         type: DataTypes.INTEGER,
-        allowNull: false
+        allowNull: false,
+        validate: {notEmpty: true}
     },
     image_url: {
         type: DataTypes.STRING(255)

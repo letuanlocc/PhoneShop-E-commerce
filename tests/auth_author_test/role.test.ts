@@ -1,7 +1,7 @@
 import {expect, describe, test, beforeEach, afterEach, vi } from "vitest";
 import app from "../../app.js";
 import request from "supertest";
-import { createTestToken } from "../helpers/auth.js";
+import { createTestTokenUser} from "../helpers/auth.js";
 
 let originalJwtSecret: string | undefined;
 
@@ -20,7 +20,7 @@ describe("Test role", () => {
         }
     });
     test("Test Role", async() => {
-        const token = createTestToken ()
+        const token = createTestTokenUser ()
 
         const addResponse = await request(app)
             .post('/api/admin/products')

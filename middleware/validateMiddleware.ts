@@ -17,3 +17,4 @@ export const validateData = (schema: z.ZodType) =>{
         next()
     }
 }
+

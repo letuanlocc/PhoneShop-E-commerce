@@ -1,15 +1,16 @@
 // /api/admin: các API chỉ admin được gọi
 import { Router } from 'express';
 import { requireAdmin } from '../../middleware/authMiddleware.js';
-import { requireForm } from '../../middleware/productMiddleware.js';
 import upload from '../../middleware/uploadMiddleware.js';
 import uploadToCloudinary from '../../middleware/cloudinaryMiddleware.js';
-
+import { validateData } from '../../middleware/validateMiddleware.js'
 import * as product from '../../controllers/api/admin/productAdminController.js';
 import * as category from '../../controllers/api/admin/categoryAdminController.js';
 import * as order from '../../controllers/api/admin/orderAdminController.js';
 import * as price from '../../controllers/api/admin/priceAdminController.js';
 import * as competitor from '../../controllers/api/admin/competitorAdminController.js';
+import { productSchema  } from "../../schemas/product.schema.js";
+
 
 const router = Router();
 
@@ -18,7 +19,7 @@ router.use(requireAdmin);
 // Sản phẩm
 router.route('/products')
     .get(product.listProducts)
-    .post(upload.single('image'), requireForm, uploadToCloudinary, product.createProduct);
+    .post(upload.single('image'), validateData(productSchema), uploadToCloudinary, product.createProduct);
     
 router.route('/products/:id')
     .get(product.getProduct)
