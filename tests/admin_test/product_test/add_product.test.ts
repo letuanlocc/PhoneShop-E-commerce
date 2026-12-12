@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import app from "../../app.js";
+import app from "../../../app.js";
 import request from "supertest";
-import User from "../../models/User.js";
+import User from "../../../models/User.js";
 import { Op } from 'sequelize'
-import { createTestTokenAdmin } from "../helpers/auth.js";
-import * as productAdminService from '../../services/productAdminService.js';
+import { createTestTokenAdmin } from "../../helpers/auth.js";
+import * as productAdminService from '../../../services/productAdminService.js';
 import 'dotenv/config'; 
-import { sequelize, Product, ProductDescription } from '../../models/index.js';
+import { sequelize, Product, ProductDescription } from '../../../models/index.js';
 
 let originalJwtSecret: string | undefined;
 
