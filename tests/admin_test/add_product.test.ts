@@ -35,6 +35,8 @@ const image = {
     publicId: 'test-image-123'
 };
 
+let createdProductId: number | undefined;
+
 describe("Test product with admin", () =>{
     beforeEach(() => {
         originalJwtSecret = process.env.JWT_SECRET;
@@ -47,21 +49,15 @@ describe("Test product with admin", () =>{
         } else {
             process.env.JWT_SECRET = originalJwtSecret;
         }
-        const product = await Product.findOne({
-            where: {
-                [Op.or]: [{ name: "testVi" },{ slug: "test-vi" }],
-            }, include: [{
-                model: ProductDescription,
-                as: 'descriptions'
-            }]
-            
-        });
-
-        await product?.destroy()
+        if (createdProductId !== undefined) {
+            await Product.destroy({ where: { id: createdProductId } });
+            createdProductId = undefined;
+        }
     })
     test("Test add product with data valid", async() => {
 
         const product = await productAdminService.createProduct(mockProduct,image,mockDescriptions);
+        createdProductId = product.id;
 
         expect(product.id).toBeDefined();
         expect(product.name).toBe('testVi');
@@ -79,8 +75,8 @@ describe("Test product with admin", () =>{
     })
     //
     test("Test add product with data lack of important fields", async() => {
-        mockProduct.name = ''
-        await expect(productAdminService.createProduct(mockProduct, image, mockDescriptions)).rejects.toThrow();
+        const invalidProduct = { ...mockProduct, name: '' };
+        await expect(productAdminService.createProduct(invalidProduct, image, mockDescriptions)).rejects.toThrow();
 
         const product = await Product.findOne({
             where: { slug: mockProduct.slug }
