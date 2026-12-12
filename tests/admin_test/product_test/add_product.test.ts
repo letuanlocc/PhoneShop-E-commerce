@@ -19,7 +19,7 @@ const mockProduct = {
     stock: 10,
     image_url: 'https://example.com/iphone.jpg',
     public_id: null,
-    category_id: 4,
+    category_id: null,
     createdAt: new Date(),
     updatedAt: new Date()
 };
