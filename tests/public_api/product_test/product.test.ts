@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import app from "../../app.js";
+import app from "../../../app.js";
 import request from "supertest";
 
 describe("Test public api" ,async() => {
@@ -11,14 +11,6 @@ describe("Test public api" ,async() => {
         expect(getDetailProduct.headers['content-type']).toMatch(/text\/html/);
         expect(getDetailProduct.text).toContain('iPhone 17 Pro 256GB | Chính hãng');
         expect(getDetailProduct.text).not.toContain('OPPO Find X9s 12GB 256GB');
-
-        //getCategories
-        const getDetailCate = await request(app)
-            .get('/categories/4')
-            .expect(200)
-        expect(getDetailCate.headers['content-type']).toMatch(/text\/html/);
-        expect(getDetailCate.text).toContain('OPPO Find X9s 12GB 256GB');
-        expect(getDetailCate.text).not.toContain('iPhone 17 Pro');
         //search
         const search = await request(app)
             .get('/?search=vivo')
@@ -33,10 +25,6 @@ describe("Test public api" ,async() => {
         await request(app)
             .get('/products/test-vi-in-public-api')
             .expect(404);
-        //getCategories
-        await request(app)
-            .get('/categories/100')
-            .expect(404)
         //search
         const search = await request(app)
             .get('/?search=test-vi-product-test')

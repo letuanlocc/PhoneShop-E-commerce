@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import app from "../../app.js";
+import app from "../../../app.js";
 import request from "supertest";
 import { randomUUID } from 'node:crypto';
-import { createTestTokenAdmin } from "../helpers/auth.js";
-import { Product } from '../../models/index.js';
+import { createTestTokenAdmin } from "../../helpers/auth.js";
+import { Product } from '../../../models/index.js';
 let originalJwtSecret: string | undefined;
 let productId: number;
 
