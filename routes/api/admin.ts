@@ -10,6 +10,7 @@ import * as order from '../../controllers/api/admin/orderAdminController.js';
 import * as price from '../../controllers/api/admin/priceAdminController.js';
 import * as competitor from '../../controllers/api/admin/competitorAdminController.js';
 import { productSchema  } from "../../schemas/product.schema.js";
+import { categorySchema  } from "../../schemas/category.schema.js";
 
 
 const router = Router();
@@ -29,7 +30,7 @@ router.route('/products/:id')
 // Danh mục
 router.route('/categories')
     .get(category.listCategories)
-    .post(category.createCategory);
+    .post(validateData(categorySchema), category.createCategory);
 router.route('/categories/:id')
     .get(category.getCategory)
     .delete(category.deleteCategory);
