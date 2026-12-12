@@ -1,6 +1,9 @@
 
 import { z } from 'zod';
 
+const numberFromFormValue = (value: unknown) =>
+    typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+
 export const productSchema = z.object({
     name: z.string()
         .trim()
@@ -22,9 +25,12 @@ export const productSchema = z.object({
         return Number.isFinite(price) && price > 0;
     }, 'Price must be a positive number'),
 
-    stock: z.number()
-        .int('Stock must be an integer')
-        .min(0, 'Stock cannot be negative'),
+    stock: z.preprocess(
+        numberFromFormValue,
+        z.number()
+            .int('Stock must be an integer')
+            .min(0, 'Stock cannot be negative')
+    ),
 
     specifications: z.union([
         z.string(),
@@ -41,10 +47,10 @@ export const productSchema = z.object({
         .nullable()
         .optional(),
 
-    category_id: z.number()
-        .int()
-        .nullable()
-        .optional()
+    category_id: z.preprocess(
+        numberFromFormValue,
+        z.number().int().nullable().optional()
+    )
 });
 
 export type ProductInput = z.infer<typeof productSchema>;
