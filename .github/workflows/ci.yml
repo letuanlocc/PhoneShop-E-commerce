@@ -21,22 +21,23 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: phone_shop
+          POSTGRES_DB: phone_shop_vitest_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d phone_shop"
+          --health-cmd "pg_isready -U postgres -d phone_shop_vitest_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
 
     env:
       JWT_SECRET: vitest-secret
-      DB_NAME: phone_shop
+      DB_NAME: phone_shop_app_ci
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_HOST: localhost
       DB_PORT: 5432
+      TEST_DB_NAME: phone_shop_vitest_test
       DUMMY_PASSWORD_HASH: ${{ secrets.DUMMY_PASSWORD_HASH }}
 
     steps:
@@ -59,6 +60,9 @@ jobs:
             await sequelize.sync();
             await sequelize.close();
           })'
+        env:
+          NODE_ENV: test
+          TEST_DB_NAME: phone_shop_vitest_test
 
       - name: TypeScript type check
         run: npx tsc --noEmit
