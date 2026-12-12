@@ -39,7 +39,7 @@ describe("Test public api" ,async() => {
             .expect(404)
         //search
         const search = await request(app)
-            .get('/?search=test')
+            .get('/?search=test-vi-product-test')
             .expect(200)
         expect(search.text).toContain('Không có sản phẩm nào');
         })

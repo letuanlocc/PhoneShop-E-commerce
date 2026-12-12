@@ -23,7 +23,7 @@ router.route('/products')
     
 router.route('/products/:id')
     .get(product.getProduct)
-    .patch(product.updateProduct)
+    .patch(validateData(productSchema), product.updateProduct)
     .delete(product.deleteProduct);
 
 // Danh mục

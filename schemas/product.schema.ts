@@ -26,6 +26,11 @@ export const productSchema = z.object({
         .int('Stock must be an integer')
         .min(0, 'Stock cannot be negative'),
 
+    specifications: z.union([
+        z.string(),
+        z.record(z.string(), z.unknown())
+    ]).nullable().optional(),
+
     image_url: z.string()
         .max(255)
         .nullable()
