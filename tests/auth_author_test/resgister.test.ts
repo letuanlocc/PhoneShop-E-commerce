@@ -3,7 +3,7 @@ import app from "../../app.js";
 import request from "supertest";
 import User from "../../models/User.js";
 import { Op } from 'sequelize'
-import { parse } from "zod";
+
 describe("Test validate data resgister", () => {
     afterEach(async() => {
         vi.restoreAllMocks();

@@ -2,8 +2,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import app from "../../../app.js";
 import request from "supertest";
 import { randomUUID } from "node:crypto";
-import User from "../../../models/User.js";
-import { Op } from 'sequelize'
 import { createTestTokenAdmin } from "../../helpers/auth.js";
 import * as categoryService from '../../../services/categoryService.js';
 import 'dotenv/config'; 
