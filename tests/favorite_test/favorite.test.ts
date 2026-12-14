@@ -5,18 +5,44 @@ import * as favoriteService from "../../services/favoriteService.js";
 import * as productAdminService from "../../services/productAdminService.js";
 import app from "../../app.js";
 import request from "supertest";
-import { createTestTokenUser } from "../helpers/auth.js";
+import { createTestToken } from "../helpers/auth.js";
 import  { createMockProduct } from "../helpers/product.js";
+import { randomUUID } from 'node:crypto';
+import User from "../../models/User.js";
+import Product from "../../models/Product.js";
 
 let originalJwtSecret: string | undefined;
+let productIdValid: number;
+let userIdValid: number;
 
-describe("Favorite Feature", () => {
-    beforeEach(() => {
+let dataUser = {
+    username: 'test-userA-update-cart',
+    email: `${randomUUID()}@example.com`,
+    password: 'test-password',
+    role: 'customer'
+}
+
+describe("Favorite Feature", async() => {
+    beforeEach(async() => {
+        const user = await User.create(dataUser);
+
+        const product = await Product.create({
+            name: 'testviCart',
+            slug: `test-vi-cart-${randomUUID()}`,
+            price: '30000000.00',
+            stock: 2,
+        })
+
+        productIdValid = product.id
+        userIdValid = user.id
+
         originalJwtSecret = process.env.JWT_SECRET;
     });
 
-    afterEach(() => {
+    afterEach(async() => {
         vi.restoreAllMocks();
+        await Product.destroy({where: { id: productIdValid}});
+        await User.destroy({where: { id: userIdValid} })
         if (originalJwtSecret === undefined) {
             delete process.env.JWT_SECRET;
         } else {
@@ -25,60 +51,28 @@ describe("Favorite Feature", () => {
     });
 
     // test services/favoriteService.js
-    test("addFavorite creates a favorite with the expected user and product IDs", async () => {
-        const createSpy = vi.spyOn(Favorite, "create").mockImplementation(async (values) => {
-            return {} as Favorite;
-        });
+    test("DB-backed add/remove", async () => {
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
 
-        const result = await addFavorite(7, 42);
+        const token = createTestToken(dataUserForToken)
 
-        expect(createSpy).toHaveBeenCalledWith({ user_id: 7, product_id: 42 })
+        const addResponse =  await request(app)
+            .post('/api/me/favorite')
+            .set("Cookie", `token=${token}`)
+            .send({productId: productIdValid})
 
-        expect(result).toEqual({
-            status: 201,
-            message: "Đã thêm sản phẩm vào yêu thích",
-        });
+        const deleteResponse =  await request(app)
+            .delete(`/api/me/favorite/${productIdValid}`)
+            .set("Cookie", `token=${token}`)
 
-    });
-    //test activity stream of favorire feature
-    describe('POST /api/me/favorite and DELETE /api/me/favorite/:id', ()=> {
-        test('should return 201 when adding and 200 with removing favorite', async() => {
-            const token = createTestTokenUser(); //gọi helpers/auth
+        console.log(deleteResponse.body.error)
+        expect(addResponse.status).toBe(201)
+        expect(deleteResponse.status).toBe(200)
 
-            const findProductSpy = vi.spyOn(productAdminService, "findProduct")
-                .mockResolvedValue(createMockProduct()); //gọi helpers/product
-
-            const productId = 42
-
-            const addFavoriteSpy = vi.spyOn(favoriteService, "addFavorite")
-                .mockResolvedValue({
-                    status: 201,
-                    message: "Đã thêm sản phẩm vào yêu thích",
-                });
-            
-            const removeFavoriteSpy = vi.spyOn(favoriteService, "removeFavorite")
-                .mockResolvedValue({
-                    status: 200,       
-                    message: "Đã xóa sản phẩm yêu thích",
-                })
-            //test add
-            const addResponse = await request(app)
-                .post("/api/me/favorite")
-                .set("Cookie", `token=${token}`)
-                .send({ productId: 42 });
-            expect(addResponse.status).toBe(201);
-
-            //test remove
-            const removeResponse = await request(app)
-                .delete(`/api/me/favorite/${productId}`)
-                .set("Cookie", `token=${token}`)
-            expect(removeResponse.status).toBe(200);
-
-            //check controller
-            expect(findProductSpy).toHaveBeenCalledWith("42");
-            expect(addFavoriteSpy).toHaveBeenCalledWith(7, 42);
-            expect(removeFavoriteSpy).toHaveBeenCalledWith(7,42)
-        });
-    });
-
+        const find = await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
+        expect(find).toBeNull()
+    })
 })

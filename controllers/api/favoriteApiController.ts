@@ -18,6 +18,10 @@ const addFavorite = async(req: Request ,res: Response) => {
         return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
     }
 
+    if (!isPositiveInteger(userId)) {
+        return res.status(401).json({ error: "Người dùng không hợp lệ" });
+    }
+
     const product = await productAdminService.findProduct(String(productId));
         if (!product) {
             return res.status(404).json({
