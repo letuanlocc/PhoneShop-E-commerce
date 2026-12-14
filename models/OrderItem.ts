@@ -43,7 +43,8 @@ OrderItem.init({
     sequelize,
     modelName: 'OrderItem',
     tableName: 'orderitems',
-    timestamps: false
+    timestamps: false,
+    indexes: [{unique: true,fields: ["order_id", "product_id"]}]
 });
 
 export default OrderItem;
