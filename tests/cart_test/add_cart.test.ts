@@ -7,6 +7,8 @@ import { randomUUID } from 'node:crypto';
 import app from "../../app.js";
 import request from "supertest";
 import { createTestToken } from "../helpers/auth.js";
+import Order from "../../models/Order.js";
+import OrderItem from "../../models/OrderItem.js";
 
 
 
@@ -61,8 +63,18 @@ describe("Test add cart", () =>{
                 productId: productIdValid,
                 quantity: 1
             });
-        console.log(responseOk.status);
-        console.log(responseOk.body);
+        const find  = await Order.findOne({
+            where: {user_id: userIdValid},
+            include: [{
+                model: OrderItem,
+                attributes: ["quantity"]
+            }]
+        })
+        const items = find?.OrderItems ?? [];
+
+        expect(items).toHaveLength(1);
+        expect(find!.total_amount).toBe("30000000.00")
+        expect(items[0]?.quantity).toBe(1);
         expect(responseOk.status).toBe(201);
 
         const responseFail = await request(app)
@@ -73,6 +85,7 @@ describe("Test add cart", () =>{
                 productId: productIdValid,
                 quantity: 2
             });
+        expect(responseFail.body.error).toBe("Số lượng sản phẩm đã chọn lớn hơn số lượng tồn kho")
         expect(responseFail.status).toBe(400);
     })
 })
