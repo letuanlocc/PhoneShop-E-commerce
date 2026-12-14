@@ -24,7 +24,7 @@ let dataUser = {
 }
 
 
-describe("Test update cart", () =>{
+describe("Test update and delete cart", () =>{
     beforeEach(async () => {
         originalJwtSecret = process.env.JWT_SECRET;
         const user = await User.create(dataUser);
@@ -78,5 +78,30 @@ describe("Test update cart", () =>{
         })
         expect(find!.quantity).toBe(2)
         expect(responseOk.status).toBe(200)
+        expect(responseOk.body.message).toBe("Đã cập nhật giỏ hàng")
+
+    })
+
+    test("Test delete thread", async() => {
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+        const token = createTestToken(dataUserForToken)
+
+        const responseOk = await request(app)
+            .delete(`/api/cart/items/${productIdValid}`)
+            .set("Cookie", `token=${token}`)
+            .send({
+                productId: productIdValid,
+                quantity: 0
+            });
+        const find = await Order.findOne({
+            where: {user_id: userIdValid}
+        })
+        expect(find).toBeNull()
+        expect(responseOk.status).toBe(200)
+        expect(responseOk.body.message).toBe("Đã xóa giỏ hàng")
+
     })
 })
