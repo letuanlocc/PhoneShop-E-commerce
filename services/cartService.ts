@@ -139,6 +139,9 @@ export const setItemQuantity = (userId: number, productId: number, quantity: num
 
         if (quantity > 0) {
             const product = await Product.findByPk(productId, { transaction });
+            if (!product) {
+                return { status: 404, error: "Không tìm thấy sản phẩm" };
+            }
             if (product && quantity > product.stock) {
                 return { status: 400, error: "Số lượng sản phẩm đã chọn lớn hơn số lượng tồn kho" };
             }

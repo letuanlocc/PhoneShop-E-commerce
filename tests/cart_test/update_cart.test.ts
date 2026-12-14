@@ -5,21 +5,29 @@ import 'dotenv/config';
 import Product from "../../models/Product.js";
 import Order from "../../models/Order.js";
 import { randomUUID } from 'node:crypto';
+import request from "supertest";
+import app from "../../app.js";
+import { createTestToken } from "../helpers/auth.js";
+import OrderItem from "../../models/OrderItem.js";
+
 
 let originalJwtSecret: string | undefined;
 let productIdValid: number;
 let userIdValid: number;
-let orderIdValid: number | unknown;
+let orderIdValid: number;
 
-describe("Test add cart", () =>{
+let dataUser = {
+    username: 'test-user-update-cart',
+    email: `${randomUUID()}@example.com`,
+    password: 'test-password',
+    role: 'customer'
+}
+
+
+describe("Test update cart", () =>{
     beforeEach(async () => {
         originalJwtSecret = process.env.JWT_SECRET;
-        const user = await User.create({
-            username: 'test-user-update-cart',
-            email: `${randomUUID()}@example.com`,
-            password: 'test-password',
-            role: 'customer'
-        });
+        const user = await User.create(dataUser);
         const product = await Product.create({
             name: 'testviCart',
             slug: `test-vi-cart-${randomUUID()}`,
@@ -31,14 +39,19 @@ describe("Test add cart", () =>{
 
         const addCartItem = await cartService.addItem(userIdValid, productIdValid, 1, "test-idempotentcy")
 
-        orderIdValid = addCartItem.orderId 
+        if (addCartItem.status !== 201 || typeof addCartItem.orderId !== 'number'){
+            throw new Error("Failed to create cart item");
+        }
+
+        orderIdValid = addCartItem.orderId;
     });
     afterEach(async() => {
         vi.restoreAllMocks();
         await Product.destroy({ where: { id: productIdValid} });
         await User.destroy({ where: { id: userIdValid } })
-        orderIdValid ? await Order.destroy({ where: { id: orderIdValid }}) : "bản ghi tạo không thành công"
-
+        if(orderIdValid) {
+            await Order.destroy({ where: { id: orderIdValid } });
+        }
         if (originalJwtSecret === undefined) {
             delete process.env.JWT_SECRET;
         } else {
@@ -46,8 +59,24 @@ describe("Test add cart", () =>{
         }
     })
     test("Test cart if have order existing", async() =>{
-        const addCartItem = await cartService.addItem(userIdValid, productIdValid, 1, "test-idempotentcy")
-        expect(addCartItem.quantity).toBe(2)
-        expect(addCartItem.status).toBe(200)
+         let dataUserForToken = {
+                    ...dataUser,
+                    userId: userIdValid
+                }
+        const token = createTestToken(dataUserForToken)
+
+        const responseOk = await request(app)
+            .patch(`/api/cart/items/${productIdValid}`)
+            .set("Cookie", `token=${token}`)
+            .send({
+                productId: productIdValid,
+                quantity: 2
+            });
+
+        const find = await OrderItem.findOne({
+            where: {order_id: orderIdValid, product_id: productIdValid }
+        })
+        expect(find!.quantity).toBe(2)
+        expect(responseOk.status).toBe(200)
     })
 })

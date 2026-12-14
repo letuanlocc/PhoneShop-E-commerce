@@ -28,3 +28,12 @@ export function createTestTokenAdmin() {
     return token;
 }
 
+
+export function createTestToken(data: {}){
+    const testSecret = "vitest-favorite-test-secret";
+    process.env.JWT_SECRET = testSecret;
+
+    const token = jwt.sign(data, testSecret)
+
+    return token
+}
