@@ -85,6 +85,10 @@ describe("Test add cart", () =>{
                 productId: productIdValid,
                 quantity: 2
             });
+        const findOrderItem = await OrderItem.findOne({
+            where: {product_id: productIdValid}
+        })
+        expect(findOrderItem?.quantity).toBe(1) //unchanged
         expect(responseFail.body.error).toBe("Số lượng sản phẩm đã chọn lớn hơn số lượng tồn kho")
         expect(responseFail.status).toBe(400);
     })

@@ -58,13 +58,13 @@ describe("Test update and delete cart", () =>{
             process.env.JWT_SECRET = originalJwtSecret;
         }
     })
-    test("Test cart if have order existing", async() =>{
+    test("Test update a product to an existing cart when the product is in stock and when stock is insufficent.", async() =>{
          let dataUserForToken = {
                     ...dataUser,
                     userId: userIdValid
                 }
         const token = createTestToken(dataUserForToken)
-
+            
         const responseOk = await request(app)
             .patch(`/api/cart/items/${productIdValid}`)
             .set("Cookie", `token=${token}`)
@@ -73,13 +73,35 @@ describe("Test update and delete cart", () =>{
                 quantity: 2
             });
 
-        const find = await OrderItem.findOne({
-            where: {order_id: orderIdValid, product_id: productIdValid }
+        const findOrder = await Order.findOne({
+            where: {user_id: userIdValid},
+            include: [{
+                model: OrderItem,
+                attributes: ["quantity"]
+            }]
         })
-        expect(find!.quantity).toBe(2)
+        const items = findOrder?.OrderItems ?? [];
+
+        expect(items[0]?.quantity).toBe(2)
+        expect(findOrder!.total_amount).toBe("60000000.00")
         expect(responseOk.status).toBe(200)
         expect(responseOk.body.message).toBe("Đã cập nhật giỏ hàng")
 
+
+        const responseFail = await request(app)
+            .patch(`/api/cart/items/${productIdValid}`)
+            .set("Cookie", `token=${token}`)
+            .send({
+                productId: productIdValid,
+                quantity: 4
+            });
+
+        const findOrderItem = await OrderItem.findOne({
+            where: {order_id: orderIdValid, product_id: productIdValid}
+        })
+        expect(responseFail.status).toBe(400)
+        expect(findOrderItem?.quantity).toBe(2) //unchanged
+        expect(responseFail.body.error).toBe("Số lượng sản phẩm đã chọn lớn hơn số lượng tồn kho")
     })
 
     test("Test delete thread", async() => {
