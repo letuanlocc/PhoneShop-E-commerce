@@ -57,13 +57,22 @@ describe("Test list favorite", () => {
             process.env.JWT_SECRET = originalJwtSecret;
         }
     });
-    test("Test list favorite with happy-path", async() => {
+    test("Test list favorite with return product with happy-path", async() => {
         const result = await favoriteService.listFavoriteByProduct(userIdValid) 
         
         expect(result).toHaveLength(1);
+        //return right data
         expect(result[0]).toMatchObject({
             id: productIdValid,
             name: 'testviCart',
         });
+
+    })
+    test("Test list favorite but return product Id", async() => {
+        const result = await favoriteService.listFavoriteById(userIdValid) 
+        
+        //Get the right data with a valid productIdValid that has already been created
+        expect(result.productIds[0]).toBe(productIdValid)
+
     })
 })

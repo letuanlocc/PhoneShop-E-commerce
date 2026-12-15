@@ -47,11 +47,11 @@ describe("Test update and delete cart", () =>{
     });
     afterEach(async() => {
         vi.restoreAllMocks();
-        await Product.destroy({ where: { id: productIdValid} });
-        await User.destroy({ where: { id: userIdValid } })
         if(orderIdValid) {
             await Order.destroy({ where: { id: orderIdValid } });
         }
+        await Product.destroy({ where: { id: productIdValid} });
+        await User.destroy({ where: { id: userIdValid } })
         if (originalJwtSecret === undefined) {
             delete process.env.JWT_SECRET;
         } else {
