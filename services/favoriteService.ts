@@ -2,10 +2,18 @@ import Favorite  from '../models/Favorite.js';
 import Product from '../models/Product.js';
 
 export const addFavorite = async(userId: number, productId: number) => {
-    await Favorite.create({
-        user_id: userId,
-        product_id: productId,
-    })
+
+    const find = await Favorite.findOne({
+        where: {
+            user_id: userId,
+            product_id: productId,
+        }
+    }) 
+    if(find){
+        return {status : 400, message: "Đã thêm sản phẩm vào yêu thích rồi", }
+    }
+
+    await Favorite.create({user_id: userId, product_id: productId})
 
     return {
         status: 201,       

@@ -63,16 +63,60 @@ describe("Favorite Feature", async() => {
             .post('/api/me/favorite')
             .set("Cookie", `token=${token}`)
             .send({productId: productIdValid})
+        const findButYes= await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
+        expect(findButYes).not.toBeNull()
 
         const deleteResponse =  await request(app)
             .delete(`/api/me/favorite/${productIdValid}`)
             .set("Cookie", `token=${token}`)
 
-        console.log(deleteResponse.body.error)
         expect(addResponse.status).toBe(201)
         expect(deleteResponse.status).toBe(200)
 
-        const find = await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
-        expect(find).toBeNull()
+        const findButNo= await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
+        expect(findButNo).toBeNull()
+    })
+
+    test("Test duplicate add", async() => {
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+
+        const token = createTestToken(dataUserForToken)
+
+        const addResponse1 =  await request(app)
+            .post('/api/me/favorite')
+            .set("Cookie", `token=${token}`)
+            .send({productId: productIdValid})
+
+        const findButYes= await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
+        expect(findButYes).not.toBeNull()
+
+        const addResponse2 =  await request(app)
+            .post('/api/me/favorite')
+            .set("Cookie", `token=${token}`)
+            .send({productId: productIdValid})
+        
+        const findCheck= await Favorite.count({where: {user_id: userIdValid, product_id: productIdValid }})
+        expect(findCheck).toBe(1)
+        expect(addResponse2.body.message).toBe("Đã thêm sản phẩm vào yêu thích rồi")
+        expect(addResponse2.status).toBe(400)
+    })
+
+    test("Test product invalid", async() => {
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+
+        const token = createTestToken(dataUserForToken)
+
+        const addResponse1 =  await request(app)
+            .post('/api/me/favorite')
+            .set("Cookie", `token=${token}`)
+            .send({productId: 1000})
+
+        expect(addResponse1.status).toBe(404)
     })
 })
