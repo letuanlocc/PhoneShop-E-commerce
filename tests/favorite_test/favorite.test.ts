@@ -43,6 +43,7 @@ describe("Favorite Feature", async() => {
         vi.restoreAllMocks();
         await Product.destroy({where: { id: productIdValid}});
         await User.destroy({where: { id: userIdValid} })
+        await Favorite.destroy({where: {user_id: userIdValid,product_id: productIdValid}});
         if (originalJwtSecret === undefined) {
             delete process.env.JWT_SECRET;
         } else {
@@ -104,7 +105,7 @@ describe("Favorite Feature", async() => {
         expect(addResponse2.status).toBe(400)
     })
 
-    test("Test product invalid", async() => {
+    test("Test product invalid when add", async() => {
         let dataUserForToken = {
             ...dataUser,
             userId: userIdValid
@@ -119,4 +120,35 @@ describe("Favorite Feature", async() => {
 
         expect(addResponse1.status).toBe(404)
     })
+
+    test("Test product invalid when remove", async() => {
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+
+        const token = createTestToken(dataUserForToken)
+
+        const addResponse1 =  await request(app)
+            .delete(`/api/me/favorite/${10000}`)
+            .set("Cookie", `token=${token}`)
+
+        expect(addResponse1.status).toBe(404)
+    })
+
+    test("Test product empty when remove", async() => {
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+        const id = {}
+        const token = createTestToken(dataUserForToken)
+
+        const addResponse1 =  await request(app)
+            .delete(`/api/me/favorite/${id}`)
+            .set("Cookie", `token=${token}`)
+
+        expect(addResponse1.status).toBe(400)
+    })
+
 })

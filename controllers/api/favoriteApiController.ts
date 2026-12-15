@@ -50,7 +50,7 @@ const removeFavorite = async(req: Request ,res: Response) => {
     const product = await productAdminService.findProduct(String(productId));
         if (!product) {
             return res.status(404).json({
-                error: "Không tìm thấy sản phẩm"
+                   error: "Không tìm thấy sản phẩm"
             });
         }
     try{

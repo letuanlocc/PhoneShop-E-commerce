@@ -38,11 +38,15 @@ export const listFavoriteById = async(userId: number) => {
         productIds 
     };
 }
-
+//user isolation
 export const removeFavorite = async(userId: number, productId: number) => {
-    await Favorite.destroy({
+    const deletedCount = await Favorite.destroy({
        where: { user_id: userId, product_id: productId }
     })
+
+    if (deletedCount === 0) {
+        return { status: 404, message: "Không tìm thấy sản phẩm yêu thích" };
+    }
 
     return {
         status: 200,       
