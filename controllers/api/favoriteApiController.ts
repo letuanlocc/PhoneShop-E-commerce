@@ -31,7 +31,7 @@ const addFavorite = async(req: Request ,res: Response) => {
     try{
         const result = await favoriteService.addFavorite(userId, productId)
         return sendResult(res, result);
-
+        
     }catch (error) {
         console.error("Lỗi khi thêm vào yêu thích:", error);
         return res.status(500).json({ error: "Lỗi hệ thống khi thêm vào yêu thích" });
