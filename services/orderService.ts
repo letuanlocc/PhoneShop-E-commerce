@@ -129,6 +129,7 @@ export const placeOrder = (userId: number, idempotencyKey: string, input: PlaceO
             phone = saved.phone;
             address = saved.address;
         }
+        
         if (!name || !phone || !address) {
             return { status: 400, error: "Thiếu thông tin người nhận" };
         }

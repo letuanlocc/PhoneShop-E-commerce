@@ -158,6 +158,5 @@ export const setItemQuantity = (userId: number, productId: number, quantity: num
 
         const totalAmount = sumItems(remainingItems);
         await cart.update({ total_amount: totalAmount }, { transaction });
-
         return { status: 200, message: "Đã cập nhật giỏ hàng", quantity, totalAmount };
     });
