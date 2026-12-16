@@ -4,11 +4,8 @@ import request from "supertest";
 import User from "../../models/User.js";
 import Product from "../../models/Product.js";
 import Order from "../../models/Order.js";
-import { Op } from 'sequelize'
 import { createTestToken } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
-import * as orderService from "../../services/orderService.js";
-import jwt from "jsonwebtoken";
 import 'dotenv/config'; 
 import { randomUUID } from 'node:crypto';
 
@@ -16,7 +13,6 @@ let originalJwtSecret: string | undefined;
 let productIdValid: number;
 let userIdValid: number;
 let orderIdValid: number;
-let orderIdValidB: number;
 
 let dataUser = {
     username: 'test-userA-update-cart',
@@ -64,7 +60,7 @@ describe("Test checkout", () =>{
         }
     });
 
-    test("Test checkout happy-path", async () =>{
+    test("Test checkout happy-path and cancelled", async () =>{
         let dataAddress = {
             name: 'Tuanloc',
             phone: '0123456789',
@@ -91,7 +87,19 @@ describe("Test checkout", () =>{
         expect(findProduct!.stock).toBe(1)
 
         expect(addResponse.status).toBe(201)
+    
+        const updateResponse = await request(app)
+            .patch(`/api/orders/${orderIdValid}`)
+            .set("Cookie", `token=${token}`) 
+            .set("Idempotency-Key", "test-key-123")
+            .send({status: "cancelled"})
+        expect(updateResponse.status).toBe(200)
 
+        const findProductForUpdate = await Product.findOne({where: {id: productIdValid}})
+        expect(findProductForUpdate !.stock).toBe(2)
+
+        const findOrderForUpdate = await Order.findOne({where: {user_id: userIdValid}})
+        expect(findOrderForUpdate!.status).toBe("cancelled")
     })
 
     test("Test checkout bad-path", async () =>{
