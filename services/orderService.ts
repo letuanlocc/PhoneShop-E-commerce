@@ -8,6 +8,8 @@ import { ORDER_STATUS_FLOW } from '../constants/orderStatus.js';
 import { countPages, pageOffset } from '../utils/pagination.js';
 import type { ServiceResult } from '../utils/serviceResult.js';
 import IdempotencyKey from "../models/IdempotencyKey.js"
+import { CheckoutError } from '../utils/errors.js';
+
 // ---------- Đọc ----------
 
 type ListOrdersOptions = {
@@ -107,68 +109,105 @@ export type PlaceOrderInput = {
 };
 
 // Đặt hàng: chốt giỏ hàng ('pending') thành đơn 'processing', trừ tồn kho, chốt giá hiện tại.
-export const placeOrder = (userId: number, idempotencyKey: string, input: PlaceOrderInput) =>
-    sequelize.transaction(async (transaction): Promise<ServiceResult> => {
-        let { name, phone, address } = input;
-        await lockUser(userId, transaction);
+export const placeOrder = async (userId: number,idempotencyKey: string,input: PlaceOrderInput): Promise<ServiceResult> => {
+    try {
+        return await sequelize.transaction(async (transaction) => {
+            let { name, phone, address } = input;
 
-        const order = await Order.findOne({
-            where: { user_id: userId, status: 'pending' },
-            transaction,
-            lock: transaction.LOCK.UPDATE
-        });
-        if (!order) return { status: 404, error: "Không tìm thấy giỏ hàng" };
+            await lockUser(userId, transaction);
 
-        if (input.address_id) {
-            const saved = await Address.findOne({
-                where: { id: input.address_id, user_id: userId },
+            const order = await Order.findOne({
+                where: { user_id: userId, status: 'pending' },
+                transaction,
+                lock: transaction.LOCK.UPDATE
+            });
+            if (!order) {
+                throw new CheckoutError(404, "Không tìm thấy giỏ hàng");
+            }
+            if (input.address_id) {
+                const saved = await Address.findOne({
+                    where: { id: input.address_id, user_id: userId },
+                    transaction
+                });
+                if (!saved) {
+                    throw new CheckoutError(400, "Địa chỉ không hợp lệ");
+                }
+                name = saved.name;
+                phone = saved.phone;
+                address = saved.address;
+            }
+            if (!name || !phone || !address) {
+                throw new CheckoutError(400, "Thiếu thông tin người nhận");
+            }
+            const orderItems = await OrderItem.findAll({
+                where: { order_id: order.id },
+                order: [['product_id', 'ASC']],
                 transaction
             });
-            if (!saved) return { status: 400, error: "Địa chỉ không hợp lệ" };
-            name = saved.name;
-            phone = saved.phone;
-            address = saved.address;
-        }
-        
-        if (!name || !phone || !address) {
-            return { status: 400, error: "Thiếu thông tin người nhận" };
-        }
 
-        const orderItems = await OrderItem.findAll({
-            where: { order_id: order.id },
-            order: [['product_id', 'ASC']],
-            transaction
-        });
+            let totalAmount = 0;
+            for (const item of orderItems) {
+                const product = item.product_id == null
+                    ? null
+                    : await Product.findByPk(item.product_id, {
+                        transaction,
+                        lock: transaction.LOCK.UPDATE
+                    });
+                if (!product) {
+                    throw new CheckoutError(400, "Có sản phẩm không còn bán");
+                }
+                if (item.quantity > product.stock) {
+                    throw new CheckoutError(400,`${product.name} không đủ tồn kho`);
+                }
+                await product.update({
+                    stock: product.stock - item.quantity
+                }, { transaction });
 
-        let totalAmount = 0;
-        for (const item of orderItems) {
-            const product = item.product_id == null ? null
-                : await Product.findByPk(item.product_id, { transaction, lock: transaction.LOCK.UPDATE });
-            if (!product) return { status: 400, error: "Có sản phẩm không còn bán" };
-            if (item.quantity > product.stock) {
-                return { status: 400, error: `${product.name} không đủ tồn kho` };
+                await item.update({
+                    price_at_that_time: product.price
+                }, { transaction });
+
+                totalAmount += item.quantity * Number(product.price);
             }
-            await product.update({ stock: product.stock - item.quantity }, { transaction });
-            await item.update({ price_at_that_time: product.price }, { transaction });
-            totalAmount += item.quantity * Number(product.price);
+
+            await order.update({
+                total_amount: totalAmount,
+                status: 'processing',
+                shipping_address: address,
+                phone,
+                receiver_name: name
+            }, { transaction });
+
+            const result = {
+                status: 201,
+                message: "Đặt hàng thành công",
+                orderId: order.id
+            };
+
+            await IdempotencyKey.update(
+                {
+                    status: "done",
+                    response_status: result.status,
+                    response_body: result
+                },
+                {
+                    where: { key: idempotencyKey, user_id: userId },
+                    transaction
+                }
+            );
+
+            return result;
+        });
+    } catch (error) {
+        if (error instanceof CheckoutError) {
+            return {
+                status: error.status,
+                error: error.message
+            };
         }
-
-        await order.update({
-            total_amount: totalAmount,
-            status: 'processing',
-            shipping_address: address,
-            phone: phone,
-            receiver_name: name
-        }, { transaction });
-
-        const result = { status: 201, message: "Đặt hàng thành công", orderId: order.id };
-        
-        await IdempotencyKey.update(
-            { status: "done", response_status: result.status, response_body: result},
-            { where: { key: idempotencyKey, user_id: userId }, transaction},
-        );
-        return result;
-    });
+        throw error;
+    }
+};
 
 // Khách hủy đơn: chỉ đơn 'processing' của chính khách; trả lại tồn kho.
 export const cancelOrderByCustomer = (userId: number, orderId: number) =>
