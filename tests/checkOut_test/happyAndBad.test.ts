@@ -70,7 +70,11 @@ describe("Test checkout", () =>{
             ...dataUser,
             userId: userIdValid
         }
+        
         const token = createTestToken(dataUserForToken)
+
+        const findOrderBefore = await Order.findOne({where: {user_id: userIdValid}})
+        expect(findOrderBefore!.status).toBe("pending")
 
         const addResponse = await request(app)
             .post('/api/orders')
@@ -79,9 +83,9 @@ describe("Test checkout", () =>{
             .send(dataAddress)
         expect(addResponse.status).toBe(201)
 
-        const findOrder = await Order.findOne({where: {user_id: userIdValid}})
-        expect(findOrder!.total_amount).toBe("30000000.00")
-        expect(findOrder!.status).toBe("processing")
+        const findOrderAfter = await Order.findOne({where: {user_id: userIdValid}})
+        expect(findOrderAfter !.total_amount).toBe("30000000.00")
+        expect(findOrderAfter !.status).toBe("processing")
 
         const findProduct = await Product.findOne({where: {id: productIdValid}})
         expect(findProduct!.stock).toBe(1)
@@ -102,7 +106,7 @@ describe("Test checkout", () =>{
         expect(findOrderForUpdate!.status).toBe("cancelled")
     })
 
-    test("Test checkout bad-path", async () =>{
+    test("Test checkout bad-path ", async () =>{
         let dataAddress = {
             name: 'Tuanloc',
             phone: '0123as789',
@@ -113,6 +117,34 @@ describe("Test checkout", () =>{
             userId: userIdValid
         }
         const token = createTestToken(dataUserForToken)
+
+        const addResponse = await request(app)
+            .post('/api/orders')
+            .set("Cookie", `token=${token}`) 
+            .set("Idempotency-Key", "test-key-123")
+            .send(dataAddress)
+        expect(addResponse.status).toBe(400)
+
+        const findOrder = await Order.findOne({where: {user_id: userIdValid, status: "processing"}})
+        expect(findOrder).toBeNull()
+
+        const findProduct = await Product.findOne({where: {id: productIdValid}})
+        expect(findProduct!.stock).toBe(2)
+    })
+
+    test("Test checkout bad-path with lack of important fields ", async () =>{
+        let dataAddress = {
+            name: 'Tuanloc',
+            phone: '0123456789',
+        }
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+        const token = createTestToken(dataUserForToken)
+
+        const findOrderBefore = await Order.findOne({where: {user_id: userIdValid}})
+        expect(findOrderBefore!.status).toBe("pending")
 
         const addResponse = await request(app)
             .post('/api/orders')

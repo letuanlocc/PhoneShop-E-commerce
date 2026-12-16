@@ -15,7 +15,8 @@ let userIdValidA: number;
 let orderIdValidA: number;
 let userIdValidB: number;
 let orderIdValidB: number;
-
+let productIdValidBonus: number;
+let orderIdValidBonus: number;
 
 let dataUserA = {
     username: 'test-userA-update-cart',
@@ -47,9 +48,9 @@ describe("Test checkout", () =>{
         userIdValidA = userA.id
         userIdValidB = userB.id
  
-        const addCartItemA = await cartService.addItem(userIdValidA, productIdValid, 2, "test-idempotentcy")
-        const addCartItemB = await cartService.addItem(userIdValidB, productIdValid, 2, "test-idempotentcy")
-        
+        const addCartItemA = await cartService.addItem(userIdValidA, productIdValid, 2, "test-idempotentcy-a")
+        const addCartItemB = await cartService.addItem(userIdValidB, productIdValid, 2, "test-idempotentcy-b")
+
         if (addCartItemA.status !== 201 || typeof addCartItemA.orderId !== 'number'){
             throw new Error("Failed to create cart item");
         }
@@ -126,6 +127,65 @@ describe("Test checkout", () =>{
         const findProduct = await Product.findOne({where: {id: productIdValid}})
         expect(findProduct!.stock).toBe(0)
     })
+})
+
+describe("Test transaction", () =>{
+    beforeEach(async() => {
+        const userA = await User.create(dataUserA);
+
+        const product = await Product.create({
+            name: 'testviCart',
+            slug: `test-vi-cart-${randomUUID()}`,
+            price: '30000000.00',
+            stock: 2,
+        })
+
+        const productBonus = await Product.create({
+            name: 'testviCartBonus',
+            slug: `test-vi-cart-${randomUUID()}`,
+            price: '30000000.00',
+            stock: 1,
+        })
+        
+        productIdValidBonus = productBonus.id
+        productIdValid = product.id
+        userIdValidA = userA.id
+ 
+        const addCartItemA = await cartService.addItem(userIdValidA, productIdValid, 2, "test-idempotentcy-a")
+        const addCartItemBonus = await cartService.addItem(userIdValidA, productIdValidBonus, 1, "test-idempotentcy-b")
+
+        if (addCartItemA.status !== 201 || typeof addCartItemA.orderId !== 'number'){
+            throw new Error("Failed to create cart item");
+        }
+        if (addCartItemBonus.status !== 200 || typeof addCartItemBonus.orderId !== 'number'){
+            throw new Error("Failed to create cart item");
+        }
+
+        orderIdValidA = addCartItemA.orderId;
+        orderIdValidBonus = addCartItemBonus.orderId;
+        await productBonus.update({ stock: 0 });
+
+        originalJwtSecret = process.env.JWT_SECRET;
+    });
+
+    afterEach(async() => {
+        vi.restoreAllMocks();
+        if(orderIdValidA) {
+            await Order.destroy({ where: { id: orderIdValidA } });
+        }
+        if(orderIdValidBonus) {
+            await Order.destroy({ where: { id: orderIdValidBonus} });
+        }
+        await Product.destroy({where: { id: productIdValid}});
+        await User.destroy({where: { id: userIdValidA} })
+        await Product.destroy({where: { id: productIdValidBonus}});
+
+        if (originalJwtSecret === undefined) {
+            delete process.env.JWT_SECRET;
+        } else {
+            process.env.JWT_SECRET = originalJwtSecret;
+        }
+    });
     test("Test transaction checkout rollback when the second product insufficient", async () =>{
         let dataAddress = {
             name: 'Tuanloc',
@@ -144,11 +204,17 @@ describe("Test checkout", () =>{
             .set("Cookie", `token=${tokenA}`) 
             .set("Idempotency-Key", "test-key-123")
             .send(dataAddress)
-        expect(addResponseA.status).toBe(201)
+        
+        expect(addResponseA.status).toBe(400)
+        expect(addResponseA.body.error).toBe("testviCartBonus không đủ tồn kho")
 
-        const findOrderA = await Order.findOne({where: {user_id: userIdValidA}})
-        expect(findOrderA!.total_amount).toBe("60000000.00")
-        expect(findOrderA!.status).toBe("processing")
+        const findOrder = await Order.findByPk(orderIdValidA)
+        expect(findOrder!.status).toBe("pending")
 
+        const findFirstProduct = await Product.findByPk(productIdValid)
+        expect(findFirstProduct!.stock).toBe(2)
+
+        const findSecondProduct = await Product.findByPk(productIdValidBonus)
+        expect(findSecondProduct!.stock).toBe(0)
     })
 })
