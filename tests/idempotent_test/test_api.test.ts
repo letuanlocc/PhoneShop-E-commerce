@@ -44,7 +44,11 @@ describe("Test idempotency api", () => {
 
     test("Test /api/orders ", async() =>{
         const token = createTestTokenUser ()
-
+        const body = {
+            name: "Tuanloc",
+            phone: "0123456789",
+            address: "123 Le Hong Phong",
+        };
         const createOrder = vi.spyOn(orderService, 'placeOrder').mockResolvedValue({
             status: 201,
             message: "Đặt hàng thành công",
@@ -54,9 +58,9 @@ describe("Test idempotency api", () => {
             .post('/api/orders')
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", "test-key-123")
-            .send({ req_body: "test_body" });
+            .send(body);
         expect(addResponse.status).toBe(201);
 
-         expect(createOrder ).toHaveBeenCalledWith(7,"test-key-123",{ req_body: "test_body" });
+         expect(createOrder ).toHaveBeenCalledWith(7,"test-key-123",body);
     })
 })

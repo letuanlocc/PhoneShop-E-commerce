@@ -1,5 +1,4 @@
-import Favorite  from '../models/Favorite.js';
-import Product from '../models/Product.js';
+import { Favorite, Product } from '../models/index.js';
 
 export const addFavorite = async(userId: number, productId: number) => {
 
