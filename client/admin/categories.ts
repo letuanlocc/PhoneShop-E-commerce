@@ -1,6 +1,7 @@
 // Trang admin, tab Sản phẩm: thêm / xóa danh mục.
 import { byId } from '../dom.js';
 import type { ApiMessage } from '../types.js';
+import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
 const categoryName = byId<HTMLInputElement>("categoryName");
 const categoryToDelete = byId<HTMLSelectElement>("categoryToDelete");
@@ -8,11 +9,13 @@ const addCategoryBtn = byId<HTMLButtonElement>("addCategoryBtn");
 const deleteCategoryBtn = byId<HTMLButtonElement>("deleteCategoryBtn");
 
 addCategoryBtn.addEventListener("click", async () => {
+    const token = await getTokenCSRF()
     try {
         const response = await fetch(`/api/admin/categories`, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "x-csrf-token": token
             },
             body: JSON.stringify({ name: categoryName.value.trim() })
         });
@@ -30,6 +33,7 @@ addCategoryBtn.addEventListener("click", async () => {
 });
 
 deleteCategoryBtn.addEventListener("click", async () => {
+    const token = await getTokenCSRF()
     const isConfirmed = confirm("Bạn có chắc chắn muốn xóa sản phẩm này không?");
     if (!isConfirmed) {
         return;
@@ -41,6 +45,7 @@ deleteCategoryBtn.addEventListener("click", async () => {
     }
     try {
         const response = await fetch(`/api/admin/categories/${categoryId}`, {
+            headers: {"x-csrf-token": token},
             method: "DELETE"
         });
 

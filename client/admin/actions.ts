@@ -3,16 +3,18 @@
 // Khác bản phía khách (customer/actions.ts): dùng alert và tải lại trang ngay.
 import { closestTarget } from '../dom.js';
 import type { ApiMessage } from '../types.js';
+import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
 document.addEventListener('click', async (event) => {
     const button = closestTarget(event, '[data-action-url]');
+    const token = await getTokenCSRF()
 
     if (!button) return;
 
     try {
         const response = await fetch(button.dataset.actionUrl ?? '', {
             method: button.dataset.method || 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', "x-csrf-token": token},
             body: button.dataset.body ?? null   // đã là chuỗi JSON; null nếu không có
         });
 

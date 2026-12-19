@@ -1,6 +1,7 @@
 // Trang admin, tab Sản phẩm: form tìm / thêm / sửa / xóa một sản phẩm.
 import { byId } from '../dom.js';
 import type { AdminProduct, ApiMessage, ProductListResponse } from '../types.js';
+import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
 // Sản phẩm đang được chọn trên form (sau khi tìm hoặc bấm "Sửa" ở bảng). null = chưa chọn.
 let productId: number | null = null;
@@ -65,7 +66,7 @@ searchProductBtn.addEventListener("click", async () => {
 
 // Sửa sản phẩm đang chọn (gửi JSON)
 updateProductBtn.addEventListener("click", async () => {
-
+    const token = await getTokenCSRF()
     if (!productId) {
         alert("Hãy tìm sản phẩm trước");
         return;
@@ -83,7 +84,8 @@ updateProductBtn.addEventListener("click", async () => {
         const response = await fetch(`/api/admin/products/${productId}`, {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "x-csrf-token": token
             },
             body: JSON.stringify(productData)
         });
@@ -106,6 +108,7 @@ updateProductBtn.addEventListener("click", async () => {
 // Thêm sản phẩm mới (gửi multipart để kèm được ảnh)
 addProductBtn.addEventListener("click", async () => {
     const formData = new FormData();
+    const token = await getTokenCSRF()
 
     formData.append("name", productName.value.trim());
     formData.append("price", price.value);
@@ -121,6 +124,7 @@ addProductBtn.addEventListener("click", async () => {
     try {
         const response = await fetch(`/api/admin/products`, {
             method: "POST",
+            headers: {"x-csrf-token": token},
             body: formData
         });
 
@@ -142,6 +146,7 @@ addProductBtn.addEventListener("click", async () => {
 
 // Xóa sản phẩm đang chọn
 deleteProductBtn.addEventListener("click", async () => {
+    const token = await getTokenCSRF()
     const isConfirmed = confirm("Bạn có chắc chắn muốn xóa sản phẩm này không?");
 
     if (!productId) {
@@ -154,6 +159,7 @@ deleteProductBtn.addEventListener("click", async () => {
     }
     try {
         const response = await fetch(`/api/admin/products/${productId}`, {
+            headers: {"x-csrf-token": token},
             method: "DELETE"
         });
 

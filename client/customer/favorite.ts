@@ -1,6 +1,7 @@
 // Thêm/xóa sản phẩm yêu thích bằng nút trái tim.
 import { showToast } from '../shared/toast.js';
 import type { ApiMessage } from '../types.js';
+import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
 document.querySelectorAll<HTMLButtonElement>('.favorite[data-favorite-url]').forEach((button) => {
     button.addEventListener("click", async(event) => {
@@ -39,11 +40,13 @@ document.querySelectorAll<HTMLButtonElement>('.favorite[data-favorite-url]').for
         });
 
 async function addFavorite(url: string, productId: number, status: boolean, method: string): Promise<boolean> {
+    const token = await getTokenCSRF()
     try{   
         const response = await fetch(url ,{
             method: method,
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "x-csrf-token": token
             },
             body: JSON.stringify({ productId, status })
         })
@@ -71,11 +74,14 @@ async function addFavorite(url: string, productId: number, status: boolean, meth
 
 
 async function removeFavorite (url: string, status: boolean, method: string): Promise<boolean> {
+    const token = await getTokenCSRF()
     try{   
         const response = await fetch(url ,{
             method: method,
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "x-csrf-token": token
+
             },
             body: JSON.stringify({status})
         })
