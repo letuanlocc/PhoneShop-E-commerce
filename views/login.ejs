@@ -23,7 +23,7 @@
             <% if (locals.error) { %>
                 <p class="field-error" role="alert"><%= error %></p>
             <% } %>
-
+            <input type="hidden" name="_csrf" value="<%= _csrf %>">
             <div class="field">
                 <label for="email">Email</label>
                 <input class="input <%= locals.error ? 'is-invalid' : '' %>" type="email" id="email" name="email" placeholder="ten@email.com" value="<%= locals.email || '' %>" required>

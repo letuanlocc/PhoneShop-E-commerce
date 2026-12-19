@@ -4,18 +4,22 @@ import { showToast } from '../shared/toast.js';
 import { storage } from '../shared/storage.js';
 import type { ApiMessage } from '../types.js';
 import { createKey, removeKey, useKey} from '../shared/idempotentKey.js';
+import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
 const addCart = findById<HTMLButtonElement>('addCart');
 if (addCart) {
     addCart.addEventListener("click", async () => {
         const key = useKey('addToCart');
+        const token = await getTokenCSRF()
+
         addCart.disabled = true;
         try {
             const response = await fetch(`/api/cart/items`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Idempotency-Key": key
+                    "Idempotency-Key": key,
+                    "x-csrf-token": token
                 },
                 body: JSON.stringify({
                     productId: addCart.dataset.productId,

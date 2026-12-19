@@ -1,17 +1,21 @@
 // Trang giỏ hàng: nút +/- đổi số lượng (PATCH /api/cart/items/:productId { quantity }).
 import { showToast } from '../shared/toast.js';
 import type { ApiMessage } from '../types.js';
+import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
 async function changeCartQuantity(button: HTMLElement, step: number): Promise<void> {
     const stepper = button.closest<HTMLElement>('.qty-stepper');
     if (!stepper) return;
     const quantity = Number(stepper.dataset.quantity) + step;
+    const token = await getTokenCSRF()
 
     try {
         const response = await fetch(`/api/cart/items/${stepper.dataset.productId}`, {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "x-csrf-token": token
+
             },
             body: JSON.stringify({ quantity: Math.max(0, quantity) })
         });
