@@ -3,8 +3,15 @@ import app from "../../app.js";
 import request from "supertest";
 import User from "../../models/User.js";
 import { Op } from 'sequelize'
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 describe("Test validate data resgister", () => {
+    let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
+
+    beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
+    });
+
     afterEach(async() => {
         vi.restoreAllMocks();
         await User.destroy({
@@ -22,7 +29,7 @@ describe("Test validate data resgister", () => {
             email: "123",
         } as any
 
-        const record = await request(app)
+        const record = await csrfAgent
             .post('/register')
             .send(data)
 
@@ -39,7 +46,7 @@ describe("Test validate data resgister", () => {
             password: "123456789"
         } as any
 
-        const record = await request(app)
+        const record = await csrfAgent
             .post('/register')
             .send(data)
         

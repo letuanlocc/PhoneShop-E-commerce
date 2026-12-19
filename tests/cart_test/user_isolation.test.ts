@@ -9,9 +9,11 @@ import request from "supertest";
 import app from "../../app.js";
 import { createTestToken } from "../helpers/auth.js";
 import OrderItem from "../../models/OrderItem.js";
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValidA: number;
 let productIdValidB: number;
 let userIdValidA: number;
@@ -34,6 +36,7 @@ let dataUserB = {
 
 describe("Test user isolation different order cart", () =>{
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
 
         const userA = await User.create(dataUserA);
@@ -104,7 +107,7 @@ describe("Test user isolation different order cart", () =>{
         }
         const tokenA = createTestToken(dataUserForTokenA)
         const tokenB = createTestToken(dataUserForTokenB)
-        const responseOk = await request(app)
+        const responseOk = await csrfAgent
             .patch(`/api/cart/items/${productIdValidA}`)
             .set("Cookie", `token=${tokenA}`)
             .send({
@@ -112,7 +115,7 @@ describe("Test user isolation different order cart", () =>{
                 quantity: 1
             });
         
-        const reponseIsolation = await request(app)
+        const reponseIsolation = await csrfAgent
             .patch(`/api/cart/items/${productIdValidA}`)
             .set("Cookie", `token=${tokenB}`)
             .send({
@@ -142,6 +145,7 @@ describe("Test user isolation different order cart", () =>{
 
 describe("Test user isolation same order cart", () =>{
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
 
         const userA = await User.create(dataUserA);
@@ -212,7 +216,7 @@ describe("Test user isolation same order cart", () =>{
         }
         const tokenA = createTestToken(dataUserForTokenA)
         const tokenB = createTestToken(dataUserForTokenB)
-        const responseOk = await request(app)
+        const responseOk = await csrfAgent
             .patch(`/api/cart/items/${productIdValidA}`)
             .set("Cookie", `token=${tokenA}`)
             .send({
@@ -220,7 +224,7 @@ describe("Test user isolation same order cart", () =>{
                 quantity: 1
             });
         
-        const reponseIsolation = await request(app)
+        const reponseIsolation = await csrfAgent
             .patch(`/api/cart/items/${productIdValidA}`)
             .set("Cookie", `token=${tokenB}`)
             .send({

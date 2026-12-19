@@ -9,10 +9,11 @@ import request from "supertest";
 import { createTestToken } from "../helpers/auth.js";
 import Order from "../../models/Order.js";
 import OrderItem from "../../models/OrderItem.js";
-
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValid: number;
 let userIdValid: number;
 
@@ -25,6 +26,7 @@ let dataUser = {
 
 describe("Test add cart", () =>{
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
         const user = await User.create(dataUser);
 
@@ -55,7 +57,7 @@ describe("Test add cart", () =>{
         }
         const token = createTestToken(dataUserForToken)
 
-        const responseOk = await request(app)
+        const responseOk = await csrfAgent
             .post('/api/cart/items')
             .set("Cookie", `token=${token}`)
             .set("Idempotency-Key", "test-key-123")
@@ -77,7 +79,7 @@ describe("Test add cart", () =>{
         expect(items[0]?.quantity).toBe(1);
         expect(responseOk.status).toBe(201);
 
-        const responseFail = await request(app)
+        const responseFail = await csrfAgent
             .post('/api/cart/items')
             .set("Cookie", `token=${token}`)
             .set("Idempotency-Key", "test-key-456")

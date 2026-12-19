@@ -4,6 +4,7 @@ import request from "supertest";
 import { randomUUID } from 'node:crypto';
 import { createTestTokenAdmin } from "../../helpers/auth.js";
 import { Product } from '../../../models/index.js';
+import { createCsrfAgent } from "../../helpers/csrf.js";
 
 
 const mockProduct = {
@@ -15,9 +16,11 @@ const mockProduct = {
 
 let originalJwtSecret: string | undefined;
 let productIdValid: number;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 
 describe("Test delete product", () => {
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
         const productValid = await Product.create({
             name: 'Delete product test',
@@ -41,7 +44,7 @@ describe("Test delete product", () => {
     test("Test delete with have product", async() => {
         const token = createTestTokenAdmin()
 
-        const deleteValid = await request(app)
+        const deleteValid = await csrfAgent
             .delete(`/api/admin/products/${productIdValid}`)
             .set('Cookie', `token=${token}`)
 
@@ -55,7 +58,7 @@ describe("Test delete product", () => {
 
         const productIdFake = 999999999;
 
-        const deleteValid = await request(app)
+        const deleteValid = await csrfAgent
             .delete(`/api/admin/products/${productIdFake}`)
             .set('Cookie', `token=${token}`)
 

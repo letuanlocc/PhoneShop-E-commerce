@@ -290,7 +290,7 @@ img { max-width: 100%; }
 .product-bottom { margin-top: auto; padding-top: 4px; display: flex; align-items: center; justify-content: space-between; }
 .rating { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .rating svg { fill: #f59e0b; stroke: #f59e0b; }
-.favorite {
+.product-bottom .favorite {
     width: 44px;
     height: 44px;
     margin: -8px -8px -8px 0;
@@ -302,9 +302,9 @@ img { max-width: 100%; }
     align-items: center;
     justify-content: center;
 }
-.favorite svg { fill: none; stroke: currentColor; }
-.favorite[aria-pressed="true"] { color: var(--accent); }
-.favorite[aria-pressed="true"] svg { fill: var(--accent); }
+.product-bottom .favorite svg { fill: none; stroke: currentColor; }
+.product-bottom .favorite[aria-pressed="true"] { color: var(--accent); }
+.product-bottom .favorite[aria-pressed="true"] svg { fill: var(--accent); }
 
 .no-product, .no-products {
     grid-column: 1 / -1;

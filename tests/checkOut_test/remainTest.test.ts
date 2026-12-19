@@ -8,8 +8,10 @@ import { createTestToken } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
 import 'dotenv/config'; 
 import { randomUUID } from 'node:crypto';
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValid: number;
 let userIdValidA: number;
 let orderIdValidA: number;
@@ -34,6 +36,7 @@ let dataUserB = {
 
 describe("Test checkout", () =>{
     beforeEach(async() => {
+        csrfAgent = await createCsrfAgent();
         const userA = await User.create(dataUserA);
         const userB = await User.create(dataUserB);
 
@@ -100,7 +103,7 @@ describe("Test checkout", () =>{
         const tokenA = createTestToken(dataUserForTokenA)
         const tokenB = createTestToken(dataUserForTokenB)
 
-        const addResponseA = await request(app)
+        const addResponseA = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${tokenA}`) 
             .set("Idempotency-Key", "test-key-123")
@@ -111,7 +114,7 @@ describe("Test checkout", () =>{
         expect(findOrderA!.total_amount).toBe("60000000.00")
         expect(findOrderA!.status).toBe("processing")
 
-        const addResponseB = await request(app)
+        const addResponseB = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${tokenB}`) 
             .set("Idempotency-Key", "test-key-123")
@@ -131,6 +134,7 @@ describe("Test checkout", () =>{
 
 describe("Test transaction", () =>{
     beforeEach(async() => {
+        csrfAgent = await createCsrfAgent();
         const userA = await User.create(dataUserA);
 
         const product = await Product.create({
@@ -199,7 +203,7 @@ describe("Test transaction", () =>{
 
         const tokenA = createTestToken(dataUserForTokenA)
 
-        const addResponseA = await request(app)
+        const addResponseA = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${tokenA}`) 
             .set("Idempotency-Key", "test-key-123")

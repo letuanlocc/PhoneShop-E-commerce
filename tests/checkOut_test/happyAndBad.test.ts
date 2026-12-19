@@ -8,8 +8,10 @@ import { createTestToken } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
 import 'dotenv/config'; 
 import { randomUUID } from 'node:crypto';
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValid: number;
 let userIdValid: number;
 let orderIdValid: number;
@@ -23,6 +25,7 @@ let dataUser = {
 
 describe("Test checkout", () =>{
     beforeEach(async() => {
+        csrfAgent = await createCsrfAgent();
         const user = await User.create(dataUser);
 
         const product = await Product.create({
@@ -76,7 +79,7 @@ describe("Test checkout", () =>{
         const findOrderBefore = await Order.findOne({where: {user_id: userIdValid}})
         expect(findOrderBefore!.status).toBe("pending")
 
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", "test-key-123")
@@ -92,7 +95,7 @@ describe("Test checkout", () =>{
 
         expect(addResponse.status).toBe(201)
     
-        const updateResponse = await request(app)
+        const updateResponse = await csrfAgent
             .patch(`/api/orders/${orderIdValid}`)
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", "test-key-123")
@@ -118,7 +121,7 @@ describe("Test checkout", () =>{
         }
         const token = createTestToken(dataUserForToken)
 
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", "test-key-123")
@@ -146,7 +149,7 @@ describe("Test checkout", () =>{
         const findOrderBefore = await Order.findOne({where: {user_id: userIdValid}})
         expect(findOrderBefore!.status).toBe("pending")
 
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", "test-key-123")

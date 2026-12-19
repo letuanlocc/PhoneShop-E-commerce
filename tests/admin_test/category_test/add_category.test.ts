@@ -6,8 +6,10 @@ import { createTestTokenAdmin } from "../../helpers/auth.js";
 import * as categoryService from '../../../services/categoryService.js';
 import 'dotenv/config'; 
 import {  Category} from '../../../models/index.js';
+import { createCsrfAgent } from "../../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 
 
 const mockCategory = {
@@ -17,7 +19,8 @@ const mockCategory = {
 let createdCategoryId: number | undefined;
 
 describe("Test category", () => {
-    beforeEach(() => {
+    beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
     });
 
@@ -49,7 +52,7 @@ describe("Test category", () => {
         const name = `cat-${randomUUID().slice(0, 8)}`;
         const token = createTestTokenAdmin();
 
-        const response = await request(app)
+        const response = await csrfAgent
             .post('/api/admin/categories')
             .set('Cookie', `token=${token}`)
             .send({ name });
@@ -65,7 +68,7 @@ describe("Test category", () => {
     test("Test add category with data invalid", async() =>{
         const token = createTestTokenAdmin()
 
-        const record = await request(app)
+        const record = await csrfAgent
             .post('/api/admin/categories')
             .set('Cookie', `token=${token}`)
             .send('')

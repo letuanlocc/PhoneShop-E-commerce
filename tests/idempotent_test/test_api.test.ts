@@ -6,14 +6,17 @@ import app from "../../app.js";
 import request from "supertest";
 import * as orderService from "../../services/orderService.js";
 import IdempotencyKey from "../../models/IdempotencyKey.js";
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 const idempotencyKeys: string[] = [];
 
 //test
 describe("Test idempotency api", () => {
-    beforeEach(() => {
+    beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
         idempotencyKeys.length = 0;
     });
@@ -40,7 +43,7 @@ describe("Test idempotency api", () => {
             message: "Đã thêm sản phẩm vào giỏ hàng",
         });
 
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/api/cart/items')
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", idempotencyKey)
@@ -64,7 +67,7 @@ describe("Test idempotency api", () => {
             message: "Đặt hàng thành công",
         });
 
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${token}`) 
             .set("Idempotency-Key", idempotencyKey)

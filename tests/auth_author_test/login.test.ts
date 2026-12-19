@@ -5,9 +5,13 @@ import bcrypt from "bcrypt";
 import User from "../../models/User.js";
 import { Op } from 'sequelize'
 import 'dotenv/config'; 
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 describe("Test login", () => {
+    let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
+
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         const dataTest = {
             email: 'test312@gmail.com',
             username: 'testLogin',
@@ -32,14 +36,14 @@ describe("Test login", () => {
             email: 'test312@gmail.com',
             password: 'testLogin'
         }
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/login')
             .send(data)
         expect(addResponse.status).toBe(302);
     })
 
     test("Test lack of password or email", async() => {
-            const addResponse = await request(app)
+            const addResponse = await csrfAgent
                 .post('/login')
                 .send({})
             expect(addResponse.status).toBe(400);
@@ -50,14 +54,14 @@ describe("Test login", () => {
                 email: 'test312@gmail.com',
                 password: '321'
             }
-            const addResponse = await request(app)
+            const addResponse = await csrfAgent
                 .post('/login')
                 .send(data)
             expect(addResponse.status).toBe(401);
         })
     
     test("Should reject when email does not exist", async () => {
-        const response = await request(app)
+        const response = await csrfAgent
             .post('/login')
             .send({
                 email: 'notexist@gmail.com',
@@ -67,7 +71,7 @@ describe("Test login", () => {
         expect(response.status).toBe(401)
     })
     test("Should reject when email is missing", async () => {
-        const response = await request(app)
+        const response = await csrfAgent
             .post('/login')
             .send({ password: '123' })
 
@@ -75,7 +79,7 @@ describe("Test login", () => {
     })
 
     test("Should reject when password is missing", async () => {
-        const response = await request(app)
+        const response = await csrfAgent
             .post('/login')
             .send({ email: 'test312@gmail.com' })
 
