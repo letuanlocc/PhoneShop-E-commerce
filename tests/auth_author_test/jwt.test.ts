@@ -4,13 +4,16 @@ import request from "supertest";
 import * as cartService from "../../services/cartService.js";
 import jwt from "jsonwebtoken";
 import 'dotenv/config'; 
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let err: string | unknown
 const SECRET = "test-secret";
 
 describe("Test validate data resgister", () => {
-    beforeEach(() => {
+    beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
 
     });
@@ -31,7 +34,7 @@ describe("Test validate data resgister", () => {
             message: "Đã thêm sản phẩm vào giỏ hàng",
         });
 
-        const addResponse = await request(app)
+        const addResponse = await csrfAgent
             .post('/api/cart/items')
             .set("Cookie", `token=${tokenFake}`) 
             .set("Idempotency-Key", "test-key-123")
@@ -46,7 +49,7 @@ describe("Test validate data resgister", () => {
         const token = jwt.sign({ userId: 7 }, "secret-khac");
         const addItem = vi.spyOn(cartService, "addItem");
 
-        const res = await request(app)
+        const res = await csrfAgent
             .post("/api/cart/items")
             .set("Cookie", `token=${token}`)
             .set("Idempotency-Key", "test-key-123");
@@ -61,7 +64,7 @@ describe("Test validate data resgister", () => {
         const token = jwt.sign({ userId: 7 }, secretRoot!, { expiresIn: -10 });
         const addItem = vi.spyOn(cartService, "addItem");
 
-        const res = await request(app)
+        const res = await csrfAgent
             .post("/api/cart/items")
             .set("Cookie", `token=${token}`)
             .set("Idempotency-Key", "test-key-123");

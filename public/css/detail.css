@@ -52,6 +52,11 @@
 
 .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .detail-actions .btn { height: 40px; border-radius: 10px; font-weight: 500; }
+.detail-actions .favorite[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
 
 .price-box {
     display: flex;

@@ -4,12 +4,15 @@ import request from "supertest";
 import { createTestTokenAdmin } from "../../helpers/auth.js";
 import 'dotenv/config'; 
 import {  Category} from '../../../models/index.js';
+import { createCsrfAgent } from "../../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
 let categoryIdValid: number;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 
 describe("Test delete product", () => {
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
         const categoryValid = await Category.create({
             name: 'Delete category test',
@@ -29,7 +32,7 @@ describe("Test delete product", () => {
     test("Test delete category with have category", async() => {
         const token = createTestTokenAdmin()
 
-        const deleteValid = await request(app)
+        const deleteValid = await csrfAgent
             .delete(`/api/admin/categories/${categoryIdValid}`)
             .set('Cookie', `token=${token}`)
 
@@ -41,7 +44,7 @@ describe("Test delete product", () => {
     test("Test delete category with have no category", async() => {
         const token = createTestTokenAdmin()
         const fakeId = 999999999
-        const deleteValid = await request(app)
+        const deleteValid = await csrfAgent
             .delete(`/api/admin/categories/${fakeId}`)
             .set('Cookie', `token=${token}`)
 

@@ -6,8 +6,10 @@ import { createTestToken } from "../helpers/auth.js";
 import { randomUUID } from 'node:crypto';
 import User from "../../models/User.js";
 import Product from "../../models/Product.js";
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValid: number;
 let userIdValid: number;
 
@@ -20,6 +22,7 @@ let dataUser = {
 
 describe("Favorite Feature", async() => {
     beforeEach(async() => {
+        csrfAgent = await createCsrfAgent();
         const user = await User.create(dataUser);
 
         const product = await Product.create({
@@ -56,14 +59,14 @@ describe("Favorite Feature", async() => {
 
         const token = createTestToken(dataUserForToken)
 
-        const addResponse =  await request(app)
+        const addResponse =  await csrfAgent
             .post('/api/me/favorite')
             .set("Cookie", `token=${token}`)
             .send({productId: productIdValid})
         const findButYes= await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
         expect(findButYes).not.toBeNull()
 
-        const deleteResponse =  await request(app)
+        const deleteResponse =  await csrfAgent
             .delete(`/api/me/favorite/${productIdValid}`)
             .set("Cookie", `token=${token}`)
 
@@ -82,7 +85,7 @@ describe("Favorite Feature", async() => {
 
         const token = createTestToken(dataUserForToken)
 
-        const addResponse1 =  await request(app)
+        const addResponse1 =  await csrfAgent
             .post('/api/me/favorite')
             .set("Cookie", `token=${token}`)
             .send({productId: productIdValid})
@@ -90,7 +93,7 @@ describe("Favorite Feature", async() => {
         const findButYes= await Favorite.findOne({where: {user_id: userIdValid, product_id: productIdValid }})
         expect(findButYes).not.toBeNull()
 
-        const addResponse2 =  await request(app)
+        const addResponse2 =  await csrfAgent
             .post('/api/me/favorite')
             .set("Cookie", `token=${token}`)
             .send({productId: productIdValid})
@@ -109,7 +112,7 @@ describe("Favorite Feature", async() => {
 
         const token = createTestToken(dataUserForToken)
 
-        const addResponse1 =  await request(app)
+        const addResponse1 =  await csrfAgent
             .post('/api/me/favorite')
             .set("Cookie", `token=${token}`)
             .send({productId: 1000})
@@ -125,7 +128,7 @@ describe("Favorite Feature", async() => {
 
         const token = createTestToken(dataUserForToken)
 
-        const addResponse1 =  await request(app)
+        const addResponse1 =  await csrfAgent
             .delete(`/api/me/favorite/${10000}`)
             .set("Cookie", `token=${token}`)
 
@@ -140,7 +143,7 @@ describe("Favorite Feature", async() => {
         const id = {}
         const token = createTestToken(dataUserForToken)
 
-        const addResponse1 =  await request(app)
+        const addResponse1 =  await csrfAgent
             .delete(`/api/me/favorite/${id}`)
             .set("Cookie", `token=${token}`)
 

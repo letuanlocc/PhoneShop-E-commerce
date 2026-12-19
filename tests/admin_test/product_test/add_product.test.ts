@@ -6,8 +6,10 @@ import { createTestTokenAdmin } from "../../helpers/auth.js";
 import * as productAdminService from '../../../services/productAdminService.js';
 import 'dotenv/config'; 
 import { sequelize, Category, Product, ProductDescription } from '../../../models/index.js';
+import { createCsrfAgent } from "../../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 
 
 const mockProduct = {
@@ -38,7 +40,8 @@ let createdProductId: number | undefined;
 let createdCategoryId: number | undefined;
 
 describe("Test product with admin", () =>{
-    beforeEach(() => {
+    beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
     });
 
@@ -105,7 +108,7 @@ describe("Test product with admin", () =>{
             updatedAt: new Date()
         };
 
-        const record = await request(app)
+        const record = await csrfAgent
             .post('/api/admin/products')
             .set('Cookie', `token=${token}`)
             .send(mockProduct)
@@ -123,7 +126,7 @@ describe("Test product with admin", () =>{
 
         const name = `Product route test ${randomUUID()}`;
         const token = createTestTokenAdmin();
-        const record = await request(app)
+        const record = await csrfAgent
             .post('/api/admin/products')
             .set('Cookie', `token=${token}`)
             .field('name', name)

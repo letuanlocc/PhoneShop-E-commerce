@@ -9,9 +9,11 @@ import request from "supertest";
 import app from "../../app.js";
 import { createTestToken } from "../helpers/auth.js";
 import OrderItem from "../../models/OrderItem.js";
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValid: number;
 let userIdValid: number;
 let orderIdValid: number;
@@ -26,6 +28,7 @@ let dataUser = {
 
 describe("Test update and delete cart", () =>{
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
         const user = await User.create(dataUser);
         const product = await Product.create({
@@ -65,7 +68,7 @@ describe("Test update and delete cart", () =>{
                 }
         const token = createTestToken(dataUserForToken)
             
-        const responseOk = await request(app)
+        const responseOk = await csrfAgent
             .patch(`/api/cart/items/${productIdValid}`)
             .set("Cookie", `token=${token}`)
             .send({
@@ -88,7 +91,7 @@ describe("Test update and delete cart", () =>{
         expect(responseOk.body.message).toBe("Đã cập nhật giỏ hàng")
 
 
-        const responseFail = await request(app)
+        const responseFail = await csrfAgent
             .patch(`/api/cart/items/${productIdValid}`)
             .set("Cookie", `token=${token}`)
             .send({
@@ -111,7 +114,7 @@ describe("Test update and delete cart", () =>{
         }
         const token = createTestToken(dataUserForToken)
 
-        const responseOk = await request(app)
+        const responseOk = await csrfAgent
             .delete(`/api/cart/items/${productIdValid}`)
             .set("Cookie", `token=${token}`)
             .send({

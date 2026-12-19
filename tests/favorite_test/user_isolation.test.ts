@@ -6,8 +6,10 @@ import { createTestToken } from "../helpers/auth.js";
 import { randomUUID } from 'node:crypto';
 import User from "../../models/User.js";
 import Product from "../../models/Product.js";
+import { createCsrfAgent } from "../helpers/csrf.js";
 
 let originalJwtSecret: string | undefined;
+let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValidA: number;
 let productIdValidB: number;
 let userIdValidA: number;
@@ -30,6 +32,7 @@ let dataUserB = {
 
 describe("Test user isolation", () => {
     beforeEach(async () => {
+        csrfAgent = await createCsrfAgent();
         originalJwtSecret = process.env.JWT_SECRET;
 
         const userA = await User.create(dataUserA);
@@ -75,7 +78,7 @@ describe("Test user isolation", () => {
         const tokenA = createTestToken(dataUserForTokenA)
         const tokenB = createTestToken(dataUserForTokenB)
         //user A add favorite
-        const addResponse =  await request(app)
+        const addResponse =  await csrfAgent
             .post('/api/me/favorite')
             .set("Cookie", `token=${tokenA}`)
             .send({productId: productIdValidA})
@@ -84,7 +87,7 @@ describe("Test user isolation", () => {
         expect(findButYes).not.toBeNull()
         expect(addResponse.status).toBe(201)
         //User B remove favorite of A ?
-        const deleteResponse =  await request(app)
+        const deleteResponse =  await csrfAgent
             .delete(`/api/me/favorite/${productIdValidA}`)
             .set("Cookie", `token=${tokenB}`)
 

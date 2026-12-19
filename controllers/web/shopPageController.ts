@@ -112,9 +112,13 @@ const getProductPage = async (req: Request, res: Response) => {
 
         // Chức năng đánh giá chưa làm: luôn là danh sách rỗng
         const reviews: reviewService.ReviewLike[] = [];
+        const favoriteProductIds = req.user
+            ? (await favoriteService.listFavoriteById(req.user.userId)).productIds
+            : [];
 
         res.render('product-detail', {
             product: detail.product,
+            favoriteProductIds,
             user: req.user,
             inStock: detail.inStock,
             specificationRows: detail.specificationRows,

@@ -45,7 +45,7 @@
                 </div>
 
                 <div class="detail-actions">
-                    <button class="btn btn-outline" type="button" data-action-url="/api/me/favorites" data-body='{"productId":<%= product.id %>}'>Yêu thích</button>
+                    <button class="btn btn-outline favorite" type="button" aria-pressed="<%= favoriteProductIds.includes(product.id) ? 'true' : 'false' %>" aria-label="Yêu thích" data-favorite-url="/api/me/favorite" data-product-id="<%= product.id %>" data-no-reload>Yêu thích</button>
                     <button class="btn btn-outline" type="button">Hỏi đáp</button>
                     <a class="btn btn-outline" href="#specs">Thông số</a>
                 </div>
