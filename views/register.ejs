@@ -19,7 +19,7 @@
 
         <form class="auth-card" action="/register" method="POST">
             <h1>Đăng ký</h1>
-
+            <input type="hidden" name="_csrf" value="<%= _csrf %>">
             <% if (locals.error) { %>
                 <p class="field-error" role="alert"><%= error %></p>
             <% } %>
