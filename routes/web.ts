@@ -8,8 +8,8 @@ import * as cart from '../controllers/web/cartPageController.js';
 import * as account from '../controllers/web/accountPageController.js';
 import * as admin from '../controllers/web/adminPageController.js';
 import * as auth from '../controllers/web/authPageController.js';
-import { registerSchema } from "../schemas/user.schema.js";
-import { authLimiter } from '../middleware/rateLimiter.js'
+import { registerSchema, loginSchema} from "../schemas/user.schema.js";
+import { loginEmailIpLimiter, loginEmailLimiter, postApiLimiter, registerLimiter, loginlIpLimiter } from '../middleware/rateLimiter.js'
 
 const router = Router();
 
@@ -31,9 +31,9 @@ router.get('/admin', checkUser, requireAdmin, admin.getAdminPage);
 
 // Đăng nhập / đăng ký (form HTML)
 router.get('/register', auth.showRegister);
-router.post('/register', authLimiter, validateFormData(registerSchema, 'register'), auth.register);
+router.post('/register', registerLimiter, validateFormData(registerSchema, 'register'), auth.register);
 router.get('/login', auth.showLogin);
-router.post('/login', authLimiter,  auth.login);
-router.post('/logout', auth.logout);
+router.post('/login', loginlIpLimiter ,validateFormData(loginSchema, 'login'), loginEmailIpLimiter, loginEmailLimiter, auth.login);
+router.post('/logout', postApiLimiter, auth.logout);
 
 export default router;

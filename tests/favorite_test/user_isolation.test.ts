@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import Favorite from "../../models/Favorite.js";
-import app from "../../app.js";
-import request from "supertest";
 import { createTestToken } from "../helpers/auth.js";
 import { randomUUID } from 'node:crypto';
 import User from "../../models/User.js";
@@ -11,11 +9,8 @@ import { createCsrfAgent } from "../helpers/csrf.js";
 let originalJwtSecret: string | undefined;
 let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
 let productIdValidA: number;
-let productIdValidB: number;
 let userIdValidA: number;
 let userIdValidB: number;
-let favoriteIdValidA: number
-let favoriteIdValidB: number
 
 let dataUserA = {
     username: 'test-userA-update-cart',

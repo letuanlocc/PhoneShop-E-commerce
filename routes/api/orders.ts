@@ -5,12 +5,13 @@ import * as order from '../../controllers/api/orderApiController.js';
 import { idempotency } from '../../middleware/idempotencyMiddleware.js';
 import { validateData } from '../../middleware/validateMiddleware.js'
 import { addressSchema } from "../../schemas/address.schema.js";
+import { postApiLimiter } from '../../middleware/rateLimiter.js';
 
 const router = Router();
 
 router.use(requireAuth);
 
-router.post('/', validateData(addressSchema) ,idempotency, order.placeOrder);         // đặt hàng từ giỏ
+router.post('/', postApiLimiter, validateData(addressSchema) ,idempotency, order.placeOrder);         // đặt hàng từ giỏ
 router.get('/', order.listMyOrders);
 router.patch('/:id', order.updateOrder);    // { status: 'cancelled' | 'delivered' }
 

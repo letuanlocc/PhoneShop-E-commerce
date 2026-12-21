@@ -5,8 +5,6 @@ import 'dotenv/config';
 import Product from "../../models/Product.js";
 import Order from "../../models/Order.js";
 import { randomUUID } from 'node:crypto';
-import request from "supertest";
-import app from "../../app.js";
 import { createTestToken } from "../helpers/auth.js";
 import OrderItem from "../../models/OrderItem.js";
 import { createCsrfAgent } from "../helpers/csrf.js";

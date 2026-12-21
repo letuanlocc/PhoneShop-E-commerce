@@ -1,17 +1,35 @@
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit, type Options} from 'express-rate-limit';
 
-export const authLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 5,
-    handler: (req, res, next, options) => {
-        const resetTime = (req as any).rateLimit?.resetTime as Date | undefined;
-        const seconds = resetTime
-            ? Math.max(1, Math.ceil((resetTime.getTime() - Date.now()) / 1000))
-            : Math.ceil(options.windowMs / 1000);
-        const wait = seconds >= 60 ? `${Math.ceil(seconds / 60)} phút` : `${seconds} giây`;
+export function createLimiter(minutes: number, limit: number, extra: Partial<Options> = {}){
+    return rateLimit({
+        windowMs: minutes * 60 * 1000,
+        limit,
+        standardHeaders: 'draft-8',
+        legacyHeaders: false,
+        message: { message: 'Bạn thao tác quá nhiều, vui lòng thử lại sau.' }, 
+        ...extra,
+    })
+}
 
-        res.status(options.statusCode).json({
-            message: `Bạn thao tác quá nhanh, vui lòng thử lại sau ${wait}.`,
-        });
-    },
+export const loginlIpLimiter = createLimiter(15, 5 , {
+    skipSuccessfulRequests: true,
+    keyGenerator: (req) => ipKeyGenerator(req.ip ?? req.socket.remoteAddress ?? 'unknown'),
+})
+
+export const loginEmailIpLimiter = createLimiter(15, 5 , {
+    skipSuccessfulRequests: true,
+    keyGenerator: (req) => `${req.body?.email}:${ipKeyGenerator(req.ip ?? req.socket.remoteAddress ?? 'unknown')}`,
+})
+
+export const loginEmailLimiter = createLimiter(15, 20, {
+    skipSuccessfulRequests: true,
+    keyGenerator: (req) => `${req.body?.email}`
 });
+
+export const registerLimiter = createLimiter(15, 5)
+
+export const postApiLimiter = createLimiter(15, 30)
+
+
+
+

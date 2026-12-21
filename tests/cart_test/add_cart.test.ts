@@ -1,11 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import User from "../../models/User.js";
-import * as cartService from "../../services/cartService.js";
 import 'dotenv/config'; 
 import Product from "../../models/Product.js";
 import { randomUUID } from 'node:crypto';
-import app from "../../app.js";
-import request from "supertest";
 import { createTestToken } from "../helpers/auth.js";
 import Order from "../../models/Order.js";
 import OrderItem from "../../models/OrderItem.js";

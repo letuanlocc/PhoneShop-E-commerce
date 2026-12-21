@@ -2,8 +2,6 @@ import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createTestTokenUser } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
-import app from "../../app.js";
-import request from "supertest";
 import * as orderService from "../../services/orderService.js";
 import IdempotencyKey from "../../models/IdempotencyKey.js";
 import { createCsrfAgent } from "../helpers/csrf.js";

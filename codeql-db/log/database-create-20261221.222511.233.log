@@ -1,0 +1,1359 @@
+[2026-12-21 22:25:11] This is codeql database create codeql-db --language=javascript-typescript --source-root=.
+[2026-12-21 22:25:11] Log file was started late.
+[2026-12-21 22:25:11] [PROGRESS] database create> Initializing database at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db.
+[2026-12-21 22:25:11] Running plumbing command: codeql database init --language=javascript-typescript --extractor-options-verbosity=1 --qlconfig-file=/home/tuanloc/Projects/PhoneShop-E-commerce/qlconfig.yml --source-root=/home/tuanloc/Projects/PhoneShop-E-commerce --allow-missing-source-root=false --allow-already-existing -- /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db
+[2026-12-21 22:25:11] Calling plumbing command: codeql resolve languages --extractor-options-verbosity=1 --format=betterjson
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Scanning for [codeql-extractor.yml] from /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/.codeqlmanifest.json
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/xml/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/csv/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/go/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/python/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/swift/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/properties/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/rust/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/cpp/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/yaml/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/html/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/java/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/ruby/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/actions/codeql-extractor.yml.
+[2026-12-21 22:25:11] [DETAILS] resolve languages> Parsing /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/csharp/codeql-extractor.yml.
+[2026-12-21 22:25:11] Plumbing command codeql resolve languages completed:
+                      {
+                        "aliases" : {
+                          "c" : "cpp",
+                          "c++" : "cpp",
+                          "c-c++" : "cpp",
+                          "c-cpp" : "cpp",
+                          "c#" : "csharp",
+                          "java-kotlin" : "java",
+                          "kotlin" : "java",
+                          "javascript-typescript" : "javascript",
+                          "typescript" : "javascript"
+                        },
+                        "extractors" : {
+                          "xml" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/xml"
+                            }
+                          ],
+                          "csv" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/csv"
+                            }
+                          ],
+                          "go" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/go",
+                              "extractor_options" : {
+                                "extract_tests" : {
+                                  "title" : "Whether to include Go test files in the CodeQL database.",
+                                  "description" : "A value indicating whether Go test files should be included in the CodeQL database. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "extract_vendor_dirs" : {
+                                  "title" : "Whether to include Go vendor directories in the CodeQL database.",
+                                  "description" : "A value indicating whether Go vendor directories should be included in the CodeQL database. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "python" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/python",
+                              "extractor_options" : {
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Python extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the CodeQL Python extractor.\nThe supported levels are (in order of increasing verbosity):\n\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    }
+                                  }
+                                },
+                                "python_executable_name" : {
+                                  "title" : "Controls the name of the Python executable used by the Python extractor.",
+                                  "description" : "The Python extractor uses platform-dependent heuristics to determine the name of the Python executable to use. Specifying a value for this option overrides the name of the Python executable used by the extractor. Accepted values are py, python and python3. Use this setting with caution, the Python extractor requires Python 3 to run.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(py|python|python3)$"
+                                }
+                              }
+                            }
+                          ],
+                          "swift" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/swift"
+                            }
+                          ],
+                          "properties" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/properties"
+                            }
+                          ],
+                          "rust" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/rust",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (to write gzip-compressed TRAP) 'zstd' (the default, to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|zstd)$"
+                                    }
+                                  }
+                                },
+                                "cargo_target_dir" : {
+                                  "title" : "Directory to use for cargo output files.",
+                                  "description" : "This value is an optional path to use as `CARGO_TARGET_DIR` for the internal cargo commands the extractor uses. Pointing it to a persistent directory may reduce execution time of consecutive extractor runs. By default, a new scratch directory is used for each extraction, while qltests use the test's `target` directory so artifacts can be reused across runs.\n",
+                                  "type" : "string"
+                                },
+                                "cargo_target" : {
+                                  "title" : "Target architecture",
+                                  "description" : "Target architecture to use for analysis, analogous to `cargo --target`. By default the host architecture is used.\n",
+                                  "type" : "string"
+                                },
+                                "cargo_features" : {
+                                  "title" : "Cargo features to turn on",
+                                  "description" : "Comma-separated list of features to turn on. By default all features are enabled. If any features are specified, then only those features are enabled. The `default` feature must be explicitly specified if only default features are desired. Can be repeated.\n",
+                                  "type" : "array"
+                                },
+                                "cargo_cfg_overrides" : {
+                                  "title" : "Cargo cfg overrides",
+                                  "description" : "Comma-separated list of cfg settings to enable, or disable if prefixed with `-`. Can be repeated.\n",
+                                  "type" : "array"
+                                },
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    },
+                                    "flamegraph" : {
+                                      "title" : "[Experimental] File path for write flame graph log",
+                                      "description" : "Collect flame graph data using the `tracing-flame` crate. To render a flame graph or chart, run the `inferno-flamegraph` command. See also: https://crates.io/crates/tracing-flame\n",
+                                      "type" : "string"
+                                    }
+                                  }
+                                },
+                                "extract_dependencies_as_source" : {
+                                  "title" : "Extract dependencies as source code",
+                                  "description" : "Extract the full source code of dependencies instead of only extracting signatures.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "cpp" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/cpp",
+                              "extractor_options" : {
+                                "scale_timeouts" : {
+                                  "title" : "Value to scale compiler introspection timeouts with",
+                                  "description" : "The extractor attempts to determine what compiler the source code being extracted is compiled with. To this end the extractor makes additional calls to the compiler, some of which are expected to return within a certain fixed time (either 10s or 15s). On some systems that are under high load this time might be too short, and can be scaled up using this option.\n",
+                                  "type" : "string",
+                                  "pattern" : "[0-9]+"
+                                },
+                                "log_verbosity" : {
+                                  "title" : "Verbosity of the extractor logging",
+                                  "description" : "Set the verbosity of the extractor logging to 'quiet' (0), 'normal' (1), 'chatty' (2), or 'noisy' (3). The default is 'normal'.\n",
+                                  "type" : "string",
+                                  "pattern" : "[0-3]"
+                                }
+                              }
+                            }
+                          ],
+                          "javascript" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript",
+                              "extractor_options" : {
+                                "skip_types" : {
+                                  "title" : "Skip type extraction for TypeScript",
+                                  "description" : "Whether to skip the extraction of types in a TypeScript application",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "yaml" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/yaml"
+                            }
+                          ],
+                          "html" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/html"
+                            }
+                          ],
+                          "java" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/java",
+                              "extractor_options" : {
+                                "exclude" : {
+                                  "title" : "A glob excluding files from analysis.",
+                                  "description" : "A glob indicating what files to exclude from the analysis. This accepts glob patterns that are supported by Java's 'getPathMatcher' implementation.\n",
+                                  "type" : "string"
+                                },
+                                "add_prefer_source" : {
+                                  "title" : "Whether to always prefer source files over class files.",
+                                  "description" : "A value indicating whether source files should be preferred over class files. If set to 'true', the extraction adds '-Xprefer:source' to the javac command line. If set to 'false', the extraction uses the default javac behavior ('-Xprefer:newer'). The default is 'true'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "buildless" : {
+                                  "title" : "Whether to use buildless (standalone) extraction (experimental).",
+                                  "description" : "A value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "buildless_dependency_dir" : {
+                                  "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+                                  "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+                                  "type" : "string"
+                                },
+                                "minimize_dependency_jars" : {
+                                  "title" : "Whether to rewrite and minimize downloaded JAR dependencies (experimental).",
+                                  "description" : "If 'true', JAR dependencies downloaded during extraction will be rewritten to remove unneeded data, such as method bodies. The default is 'false'.\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                }
+                              }
+                            }
+                          ],
+                          "ruby" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/ruby",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'gzip' (the default, to write gzip-compressed TRAP) 'zstd' (to write Zstandard-compressed TRAP) and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|zstd)$"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "actions" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/actions",
+                              "extractor_options" : { }
+                            }
+                          ],
+                          "csharp" : [
+                            {
+                              "extractor_root" : "/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/csharp",
+                              "extractor_options" : {
+                                "trap" : {
+                                  "title" : "Options pertaining to TRAP.",
+                                  "description" : "Options pertaining to TRAP.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "compression" : {
+                                      "title" : "Controls compression for the TRAP files written by the extractor.",
+                                      "description" : "This option is only intended for use in debugging the extractor. Accepted values are 'brotli' (the default, to write brotli-compressed TRAP), 'gzip', and 'none' (to write uncompressed TRAP).\n",
+                                      "type" : "string",
+                                      "pattern" : "^(none|gzip|brotli)$"
+                                    }
+                                  }
+                                },
+                                "buildless" : {
+                                  "title" : "DEPRECATED - Whether to use buildless (standalone) extraction.",
+                                  "description" : "DEPRECATED: Use `--build-mode none` instead.\nA value indicating, which type of extraction the autobuilder should perform. If 'true', then the standalone extractor will be used, otherwise tracing extraction will be performed. The default is 'false'. Note that buildless extraction will generally yield less accurate analysis results, and should only be used in cases where it is not possible to build the code (for example if it uses inaccessible dependencies).\n",
+                                  "type" : "string",
+                                  "pattern" : "^(false|true)$"
+                                },
+                                "logging" : {
+                                  "title" : "Options pertaining to logging.",
+                                  "description" : "Options pertaining to logging.",
+                                  "type" : "object",
+                                  "properties" : {
+                                    "verbosity" : {
+                                      "title" : "Extractor logging verbosity level.",
+                                      "description" : "Controls the level of verbosity of the extractor. The supported levels are (in order of increasing verbosity):\n  - off\n  - errors\n  - warnings\n  - info or progress\n  - debug or progress+\n  - trace or progress++\n  - progress+++\n",
+                                      "type" : "string",
+                                      "pattern" : "^(off|errors|warnings|(info|progress)|(debug|progress\\+)|(trace|progress\\+\\+)|progress\\+\\+\\+)$"
+                                    }
+                                  }
+                                },
+                                "binlog" : {
+                                  "title" : "Binlog",
+                                  "description" : "[EXPERIMENTAL] The value is a path to the MsBuild binary log file that should be extracted. This option only works when `--build-mode none` is also specified.\n",
+                                  "type" : "array"
+                                },
+                                "buildless_dependency_dir" : {
+                                  "title" : "The path where buildless (standalone) extraction should keep dependencies.",
+                                  "description" : "If set, the buildless (standalone) extractor will store dependencies in this directory.\n",
+                                  "type" : "string"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+[2026-12-21 22:25:11] [PROGRESS] database init> Calculating baseline information in /home/tuanloc/Projects/PhoneShop-E-commerce
+[2026-12-21 22:25:11] [SPAMMY] database init> Ignoring the following directories when processing baseline information: .git, .hg, .svn.
+[2026-12-21 22:25:11] [DETAILS] database init> Running command in /home/tuanloc/Projects/PhoneShop-E-commerce: /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/tools/linux64/scc --no-config --by-file --exclude-dir .git,.hg,.svn --format json --no-large --no-min .
+[2026-12-21 22:25:11] Using configure-baseline script /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/configure-baseline.sh.
+[2026-12-21 22:25:11] [PROGRESS] database init> Running command in /home/tuanloc/Projects/PhoneShop-E-commerce: [/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/configure-baseline.sh]
+[2026-12-21 22:25:11] Using configure-baseline script /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/actions/tools/configure-baseline.sh.
+[2026-12-21 22:25:11] [PROGRESS] database init> Running command in /home/tuanloc/Projects/PhoneShop-E-commerce: [/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/actions/tools/configure-baseline.sh]
+[2026-12-21 22:25:11] [SPAMMY] database init> Ignored an additional 1 files when processing baseline information for YAML due to paths and paths-ignore configuration.
+[2026-12-21 22:25:11] [SPAMMY] database init> Found 127 baseline files for javascript.
+[2026-12-21 22:25:11] [SPAMMY] database init> Found 2 baseline files for actions.
+[2026-12-21 22:25:11] [PROGRESS] database init> Calculated baseline information for languages: actions, javascript (68ms).
+[2026-12-21 22:25:11] [SPAMMY] database init> Selected JGit Git client for /home/tuanloc/Projects/PhoneShop-E-commerce because the repository uses SHA-1 object format.
+[2026-12-21 22:25:11] [PROGRESS] database init> Resolving extractor javascript.
+[2026-12-21 22:25:11] [DETAILS] database init> Found candidate extractor root for javascript: /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript.
+[2026-12-21 22:25:11] [PROGRESS] database init> Successfully loaded extractor JavaScript/TypeScript (javascript) from /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript.
+[2026-12-21 22:25:11] [PROGRESS] database init> Created skeleton CodeQL database at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db. This in-progress database is ready to be populated by an extractor.
+[2026-12-21 22:25:11] Plumbing command codeql database init completed.
+[2026-12-21 22:25:11] [PROGRESS] database create> Running build command: []
+[2026-12-21 22:25:11] Running plumbing command: codeql database trace-command --working-dir=/home/tuanloc/Projects/PhoneShop-E-commerce --index-traceless-dbs --no-db-cluster -- /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db
+[2026-12-21 22:25:11] Using autobuild script /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/autobuild.sh.
+[2026-12-21 22:25:11] [PROGRESS] database trace-command> Running command in /home/tuanloc/Projects/PhoneShop-E-commerce: [/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/autobuild.sh]
+[2026-12-21 22:25:12] [build-stdout] Single-threaded extraction.
+[2026-12-21 22:25:13] [build-stdout] package.json: Main file set to server.ts
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/admin-order-table.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/admin-order-table.ejs (76 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/floating.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/floating.ejs (1 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/header.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/header.ejs (26 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/order-list.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/order-list.ejs (15 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/pagination.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/pagination.ejs (4 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/product-card.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/partials/product-card.ejs (6 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/admin.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/admin.ejs (16 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/cart.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/cart.ejs (13 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/category.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/category.ejs (6 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/checkout.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/checkout.ejs (10 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/home.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/home.ejs (4 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/login.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/login.ejs (3 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/product-detail.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/product-detail.ejs (14 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/profile.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/profile.ejs (22 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/register.ejs
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/views/register.ejs (8 ms)
+[2026-12-21 22:25:13] [build-stdout] Found Node.js at: node
+[2026-12-21 22:25:13] [build-stdout] Found Node.js version: v24.19.0
+[2026-12-21 22:25:13] [build-stdout] Memory for TypeScript process: 2000 MB, and 400 MB reserve
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/categoryAdminController.ts
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/categoryAdminController.ts (47 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/competitorAdminController.ts
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/competitorAdminController.ts (4 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/orderAdminController.ts
+[2026-12-21 22:25:13] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/orderAdminController.ts (17 ms)
+[2026-12-21 22:25:13] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/priceAdminController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/priceAdminController.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/productAdminController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/admin/productAdminController.ts (27 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/category_test/add_category.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/category_test/add_category.test.ts (16 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/category_test/delete_category.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/category_test/delete_category.test.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/add_product.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/add_product.test.ts (23 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/delete_product.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/delete_product.test.ts (12 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/read_product.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/read_product.test.ts (33 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/update_product.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/admin_test/product_test/update_product.test.ts (16 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/public_api/category_test/category.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/public_api/category_test/category.test.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/public_api/product_test/product.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/public_api/product_test/product.test.ts (7 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/actions.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/actions.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/categories.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/categories.ts (7 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/orders.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/orders.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/productForm.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/productForm.ts (18 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/productTable.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/productTable.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/tabs.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin/tabs.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/actions.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/actions.ts (12 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/addToCart.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/addToCart.ts (12 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/cartQuantity.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/cartQuantity.ts (11 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/favorite.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/favorite.ts (14 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/quantityPicker.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/customer/quantityPicker.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/idempotentKey.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/idempotentKey.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/serviceJson.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/serviceJson.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/storage.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/storage.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/toast.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/toast.ts (8 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/tokenCSRF.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/shared/tokenCSRF.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/addressApiController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/addressApiController.ts (18 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/cartApiController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/cartApiController.ts (12 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/favoriteApiController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/favoriteApiController.ts (8 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/orderApiController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/orderApiController.ts (17 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/profileApiController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/profileApiController.ts (1 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/reviewApiController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/api/reviewApiController.ts (1 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/accountPageController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/accountPageController.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/adminPageController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/adminPageController.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/authPageController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/authPageController.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/cartPageController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/cartPageController.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/shopPageController.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/controllers/web/shopPageController.ts (15 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/admin.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/admin.ts (7 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/cart.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/cart.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/index.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/index.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/me.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/me.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/orders.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/orders.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/reviews.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/api/reviews.ts (1 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/jwt.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/jwt.test.ts (14 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/login.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/login.test.ts (14 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/resgister.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/resgister.test.ts (9 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/role.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/auth_author_test/role.test.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/cart_test/add_cart.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/cart_test/add_cart.test.ts (11 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/cart_test/updateAndDelete_cart.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/cart_test/updateAndDelete_cart.test.ts (17 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/cart_test/user_isolation.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/cart_test/user_isolation.test.ts (26 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/checkOut_test/happyAndBad.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/checkOut_test/happyAndBad.test.ts (24 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/checkOut_test/remainTest.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/checkOut_test/remainTest.test.ts (28 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/favorite_test/favorite.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/favorite_test/favorite.test.ts (15 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/favorite_test/list_favorite.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/favorite_test/list_favorite.test.ts (12 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/favorite_test/user_isolation.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/favorite_test/user_isolation.test.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/helpers/auth.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/helpers/auth.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/helpers/csrf.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/helpers/csrf.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/helpers/product.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/helpers/product.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/completed.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/completed.test.ts (9 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/test_api.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/test_api.test.ts (14 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/test_duplicateKey.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/test_duplicateKey.test.ts (21 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/test_key.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/idempotent_test/test_key.test.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/security_test/csrf.test.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tests/security_test/csrf.test.ts (8 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/admin.ts (1 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/dom.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/dom.ts (7 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/profile.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/profile.ts (28 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/types.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/types.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/user.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/user.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/config/cloudinary.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/config/cloudinary.ts (1 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/config/database.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/config/database.ts (5 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/config/db.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/config/db.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/constants/orderStatus.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/constants/orderStatus.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/authMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/authMiddleware.ts (5 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/categoryMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/categoryMiddleware.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/cloudinaryMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/cloudinaryMiddleware.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/csrfMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/csrfMiddleware.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/idempotencyMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/idempotencyMiddleware.ts (9 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/rateLimiter.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/rateLimiter.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/sessionMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/sessionMiddleware.ts (1 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/uploadMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/uploadMiddleware.ts (0 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/validateMiddleware.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/middleware/validateMiddleware.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Address.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Address.ts (8 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Category.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Category.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Favorite.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Favorite.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/IdempotencyKey.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/IdempotencyKey.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Order.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Order.ts (5 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/OrderItem.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/OrderItem.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Product.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/Product.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/ProductDescription.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/ProductDescription.ts (3 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/User.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/User.ts (5 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/index.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/models/index.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/web.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/routes/web.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/address.schema.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/address.schema.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/category.schema.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/category.schema.ts (2 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/product.schema.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/product.schema.ts (10 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/user.schema.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/schemas/user.schema.ts (4 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/addressService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/addressService.ts (12 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/authService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/authService.ts (6 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/cartService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/cartService.ts (27 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/catalogService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/catalogService.ts (15 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/categoryService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/categoryService.ts (5 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/favoriteService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/favoriteService.ts (7 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/orderService.ts
+[2026-12-21 22:25:14] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/orderService.ts (45 ms)
+[2026-12-21 22:25:14] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/productAdminService.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/productAdminService.ts (13 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/productSearch.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/productSearch.ts (12 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/reviewService.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/reviewService.ts (3 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/userLock.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/services/userLock.ts (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/automaticAdd.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/automaticAdd.ts (23 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_category.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_category.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_description.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_description.ts (8 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_href.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_href.ts (6 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_info.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/simple_scraper/scraper_info.ts (6 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/types/auth.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/types/auth.ts (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/types/express.d.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/types/express.d.ts (2 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/errors.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/errors.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/http.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/http.ts (4 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/pagination.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/pagination.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/query.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/query.ts (7 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/serviceResult.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/serviceResult.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/specifications.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/specifications.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/viewHelpers.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/utils/viewHelpers.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/app.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/app.ts (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/server.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/server.ts (2 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/vitest.config.ts
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/vitest.config.ts (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/.github/workflows/ci.yml
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/.github/workflows/ci.yml (17 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/.github/workflows/codeql.yml
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/.github/workflows/codeql.yml (2 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/tsconfig.json
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/client/tsconfig.json (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/docker-compose.yml
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/docker-compose.yml (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/package.json
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/package.json (0 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tsconfig.json
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/Projects/PhoneShop-E-commerce/tsconfig.json (0 ms)
+[2026-12-21 22:25:15] [build-stderr] No externs trap cache found
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/proxy.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/proxy.js (3 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/intl.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/intl.js (9 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es5.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es5.js (10 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es6.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es6.js (62 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es6_collections.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es6_collections.js (7 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es2017.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es2017.js (2 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es2016.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es2016.js (0 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es3.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/es/es3.js (70 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/v8.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/v8.js (4 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/rhino.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/rhino.js (3 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/jsshell.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/jsshell.js (28 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/spidermonkey.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/vm/spidermonkey.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/process.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/process.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/sys.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/sys.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/fs.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/fs.js (77 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/console.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/console.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/zlib.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/zlib.js (18 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/querystring.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/querystring.js (4 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/constants.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/constants.js (62 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/repl.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/repl.js (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/module.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/module.js (3 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/http.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/http.js (24 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/util.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/util.js (11 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/net.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/net.js (26 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/assert.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/assert.js (6 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/globals.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/globals.js (75 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/readline.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/readline.js (9 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/crypto.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/crypto.js (39 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/os.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/os.js (10 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/v8.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/v8.js (2 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/https.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/https.js (11 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/tty.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/tty.js (5 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/url.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/url.js (4 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/dgram.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/dgram.js (8 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/dns.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/dns.js (11 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/punycode.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/punycode.js (3 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/path.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/path.js (12 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/string_decoder.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/string_decoder.js (2 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/timers.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/timers.js (4 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/assert_legacy.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/assert_legacy.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/tls.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/tls.js (21 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/buffer.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/buffer.js (8 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/events.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/events.js (9 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/cluster.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/cluster.js (42 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/child_process.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/child_process.js (32 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/domain.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/domain.js (3 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/stream.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/stream.js (33 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/vm.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/nodejs/vm.js (7 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_vml.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_vml.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/whatwg_encoding.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/whatwg_encoding.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_requestidlecallback.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_requestidlecallback.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_xml.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_xml.js (1 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_navigation_timing.js
+[2026-12-21 22:25:15] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_navigation_timing.js (10 ms)
+[2026-12-21 22:25:15] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_event.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_event.js (16 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/chrome.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/chrome.js (18 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_permissions.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_permissions.js (3 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webgl.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webgl.js (113 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/flash.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/flash.js (6 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_range.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_range.js (6 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom1.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom1.js (29 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/intl.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/intl.js (10 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/fileapi.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/fileapi.js (52 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/mediasource.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/mediasource.js (11 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_event.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_event.js (18 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_xml.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_xml.js (21 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_touch_event.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_touch_event.js (9 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webstorage.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webstorage.js (9 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom4.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom4.js (2 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_css.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_css.js (64 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/window.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/window.js (4 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom2.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom2.js (62 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_dom.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_dom.js (12 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_dom.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_dom.js (39 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_usercontent.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_usercontent.js (3 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_ext.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_ext.js (1 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_encoding.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_encoding.js (2 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/streamsapi.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/streamsapi.js (17 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_gamepad.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_gamepad.js (2 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/url.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/url.js (5 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_event.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_event.js (4 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/fetchapi.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/fetchapi.js (15 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_geolocation.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_geolocation.js (4 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_indexeddb.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_indexeddb.js (32 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_midi.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_midi.js (8 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_event.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_event.js (1 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_notifications.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/webkit_notifications.js (7 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_anim_timing.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_anim_timing.js (3 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_css3d.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_css3d.js (5 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_device_sensor_event.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_device_sensor_event.js (2 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_webcrypto.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_webcrypto.js (11 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_css.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_css.js (8 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom3.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_dom3.js (22 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/page_visibility.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/page_visibility.js (0 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_selectors.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_selectors.js (3 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_css.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_css.js (59 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_pointer_events.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_pointer_events.js (3 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_elementtraversal.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_elementtraversal.js (2 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_rtc.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_rtc.js (62 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_serviceworker.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_serviceworker.js (18 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_screen_orientation.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_screen_orientation.js (1 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_css.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/ie_css.js (7 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_dom.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/gecko_dom.js (32 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/html5.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/html5.js (131 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_event3.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_event3.js (2 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_batterystatus.js
+[2026-12-21 22:25:16] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/w3c_batterystatus.js (1 ms)
+[2026-12-21 22:25:16] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/iphone.js
+[2026-12-21 22:25:17] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/web/iphone.js (4 ms)
+[2026-12-21 22:25:17] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/vows.js
+[2026-12-21 22:25:17] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/vows.js (10 ms)
+[2026-12-21 22:25:17] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/should.js
+[2026-12-21 22:25:17] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/should.js (9 ms)
+[2026-12-21 22:25:17] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/jquery-3.2.js
+[2026-12-21 22:25:17] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/jquery-3.2.js (90 ms)
+[2026-12-21 22:25:17] [build-stdout] Extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/bdd.js
+[2026-12-21 22:25:17] [build-stdout] Done extracting /home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/tools/data/externs/lib/bdd.js (3 ms)
+[2026-12-21 22:25:17] Plumbing command codeql database trace-command completed.
+[2026-12-21 22:25:17] [PROGRESS] database create> Finalizing database at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db.
+[2026-12-21 22:25:17] Running plumbing command: codeql database finalize --no-db-cluster -- /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db
+[2026-12-21 22:25:17] [PROGRESS] database finalize> Running TRAP import for CodeQL database at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db...
+[2026-12-21 22:25:17] Running plumbing command: codeql dataset import --dbscheme=/home/tuanloc/.config/Code/User/globalStorage/github.vscode-codeql/distribution1/codeql/javascript/semmlecode.javascript.dbscheme -- /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/trap/javascript
+[2026-12-21 22:25:17] Clearing disk cache since the version file /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript/default/cache/version does not exist
+[2026-12-21 22:25:17] Tuple pool not found. Clearing relations with cached strings
+[2026-12-21 22:25:17] Trimming disk cache at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript/default/cache in mode clear.
+[2026-12-21 22:25:17] Sequence stamp origin is -5832107240964301922
+[2026-12-21 22:25:17] Pausing evaluation to hard-clear memory at sequence stamp o+0
+[2026-12-21 22:25:17] Unpausing evaluation
+[2026-12-21 22:25:17] Pausing evaluation to quickly trim disk at sequence stamp o+1
+[2026-12-21 22:25:17] Unpausing evaluation
+[2026-12-21 22:25:17] Pausing evaluation to zealously trim disk at sequence stamp o+2
+[2026-12-21 22:25:17] Unpausing evaluation
+[2026-12-21 22:25:17] Trimming completed (6ms): Purged everything.
+[2026-12-21 22:25:17] Scanning for files in /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/trap/javascript
+[2026-12-21 22:25:17] Found 259 TRAP files (11.58 MiB)
+[2026-12-21 22:25:17] [PROGRESS] dataset import> Importing TRAP files
+[2026-12-21 22:25:17] Importing es2016.js.trap.gz (1 of 259)
+[2026-12-21 22:25:17] Importing es2017.js.trap.gz (2 of 259)
+[2026-12-21 22:25:17] Importing es3.js.trap.gz (3 of 259)
+[2026-12-21 22:25:17] Importing es5.js.trap.gz (4 of 259)
+[2026-12-21 22:25:17] Importing es6.js.trap.gz (5 of 259)
+[2026-12-21 22:25:17] Importing es6_collections.js.trap.gz (6 of 259)
+[2026-12-21 22:25:17] Importing intl.js.trap.gz (7 of 259)
+[2026-12-21 22:25:17] Importing proxy.js.trap.gz (8 of 259)
+[2026-12-21 22:25:17] Importing bdd.js.trap.gz (9 of 259)
+[2026-12-21 22:25:17] Importing jquery-3.2.js.trap.gz (10 of 259)
+[2026-12-21 22:25:17] Importing should.js.trap.gz (11 of 259)
+[2026-12-21 22:25:17] Importing vows.js.trap.gz (12 of 259)
+[2026-12-21 22:25:17] Importing assert.js.trap.gz (13 of 259)
+[2026-12-21 22:25:17] Importing assert_legacy.js.trap.gz (14 of 259)
+[2026-12-21 22:25:17] Importing buffer.js.trap.gz (15 of 259)
+[2026-12-21 22:25:17] Importing child_process.js.trap.gz (16 of 259)
+[2026-12-21 22:25:17] Importing cluster.js.trap.gz (17 of 259)
+[2026-12-21 22:25:17] Importing console.js.trap.gz (18 of 259)
+[2026-12-21 22:25:17] Importing constants.js.trap.gz (19 of 259)
+[2026-12-21 22:25:17] Importing crypto.js.trap.gz (20 of 259)
+[2026-12-21 22:25:17] Importing dgram.js.trap.gz (21 of 259)
+[2026-12-21 22:25:17] Importing dns.js.trap.gz (22 of 259)
+[2026-12-21 22:25:17] Importing domain.js.trap.gz (23 of 259)
+[2026-12-21 22:25:17] Importing events.js.trap.gz (24 of 259)
+[2026-12-21 22:25:17] Importing fs.js.trap.gz (25 of 259)
+[2026-12-21 22:25:17] Importing globals.js.trap.gz (26 of 259)
+[2026-12-21 22:25:17] Importing http.js.trap.gz (27 of 259)
+[2026-12-21 22:25:17] Importing https.js.trap.gz (28 of 259)
+[2026-12-21 22:25:17] Importing module.js.trap.gz (29 of 259)
+[2026-12-21 22:25:17] Importing net.js.trap.gz (30 of 259)
+[2026-12-21 22:25:17] Importing os.js.trap.gz (31 of 259)
+[2026-12-21 22:25:18] Importing path.js.trap.gz (32 of 259)
+[2026-12-21 22:25:18] Importing process.js.trap.gz (33 of 259)
+[2026-12-21 22:25:18] Importing punycode.js.trap.gz (34 of 259)
+[2026-12-21 22:25:18] Importing querystring.js.trap.gz (35 of 259)
+[2026-12-21 22:25:18] Importing readline.js.trap.gz (36 of 259)
+[2026-12-21 22:25:18] Importing repl.js.trap.gz (37 of 259)
+[2026-12-21 22:25:18] Importing stream.js.trap.gz (38 of 259)
+[2026-12-21 22:25:18] Importing string_decoder.js.trap.gz (39 of 259)
+[2026-12-21 22:25:18] Importing sys.js.trap.gz (40 of 259)
+[2026-12-21 22:25:18] Importing timers.js.trap.gz (41 of 259)
+[2026-12-21 22:25:18] Importing tls.js.trap.gz (42 of 259)
+[2026-12-21 22:25:18] Importing tty.js.trap.gz (43 of 259)
+[2026-12-21 22:25:18] Importing url.js.trap.gz (44 of 259)
+[2026-12-21 22:25:18] Importing util.js.trap.gz (45 of 259)
+[2026-12-21 22:25:18] Importing v8.js.trap.gz (46 of 259)
+[2026-12-21 22:25:18] Importing vm.js.trap.gz (47 of 259)
+[2026-12-21 22:25:18] Importing zlib.js.trap.gz (48 of 259)
+[2026-12-21 22:25:18] Importing jsshell.js.trap.gz (49 of 259)
+[2026-12-21 22:25:18] Importing rhino.js.trap.gz (50 of 259)
+[2026-12-21 22:25:18] Importing spidermonkey.js.trap.gz (51 of 259)
+[2026-12-21 22:25:18] Importing v8.js.trap.gz (52 of 259)
+[2026-12-21 22:25:18] Importing chrome.js.trap.gz (53 of 259)
+[2026-12-21 22:25:18] Importing fetchapi.js.trap.gz (54 of 259)
+[2026-12-21 22:25:18] Importing fileapi.js.trap.gz (55 of 259)
+[2026-12-21 22:25:18] Importing flash.js.trap.gz (56 of 259)
+[2026-12-21 22:25:18] Importing gecko_css.js.trap.gz (57 of 259)
+[2026-12-21 22:25:18] Importing gecko_dom.js.trap.gz (58 of 259)
+[2026-12-21 22:25:18] Importing gecko_event.js.trap.gz (59 of 259)
+[2026-12-21 22:25:18] Importing gecko_ext.js.trap.gz (60 of 259)
+[2026-12-21 22:25:18] Importing gecko_xml.js.trap.gz (61 of 259)
+[2026-12-21 22:25:18] Importing html5.js.trap.gz (62 of 259)
+[2026-12-21 22:25:18] Importing ie_css.js.trap.gz (63 of 259)
+[2026-12-21 22:25:18] Importing ie_dom.js.trap.gz (64 of 259)
+[2026-12-21 22:25:18] Importing ie_event.js.trap.gz (65 of 259)
+[2026-12-21 22:25:18] Importing ie_vml.js.trap.gz (66 of 259)
+[2026-12-21 22:25:18] Importing intl.js.trap.gz (67 of 259)
+[2026-12-21 22:25:18] Importing iphone.js.trap.gz (68 of 259)
+[2026-12-21 22:25:18] Importing mediasource.js.trap.gz (69 of 259)
+[2026-12-21 22:25:18] Importing page_visibility.js.trap.gz (70 of 259)
+[2026-12-21 22:25:18] Importing streamsapi.js.trap.gz (71 of 259)
+[2026-12-21 22:25:18] Importing url.js.trap.gz (72 of 259)
+[2026-12-21 22:25:18] Importing w3c_anim_timing.js.trap.gz (73 of 259)
+[2026-12-21 22:25:18] Importing w3c_batterystatus.js.trap.gz (74 of 259)
+[2026-12-21 22:25:18] Importing w3c_css.js.trap.gz (75 of 259)
+[2026-12-21 22:25:18] Importing w3c_css3d.js.trap.gz (76 of 259)
+[2026-12-21 22:25:18] Importing w3c_device_sensor_event.js.trap.gz (77 of 259)
+[2026-12-21 22:25:18] Importing w3c_dom1.js.trap.gz (78 of 259)
+[2026-12-21 22:25:18] Importing w3c_dom2.js.trap.gz (79 of 259)
+[2026-12-21 22:25:18] Importing w3c_dom3.js.trap.gz (80 of 259)
+[2026-12-21 22:25:18] Importing w3c_dom4.js.trap.gz (81 of 259)
+[2026-12-21 22:25:18] Importing w3c_elementtraversal.js.trap.gz (82 of 259)
+[2026-12-21 22:25:18] Importing w3c_encoding.js.trap.gz (83 of 259)
+[2026-12-21 22:25:18] Importing w3c_event.js.trap.gz (84 of 259)
+[2026-12-21 22:25:18] Importing w3c_event3.js.trap.gz (85 of 259)
+[2026-12-21 22:25:18] Importing w3c_gamepad.js.trap.gz (86 of 259)
+[2026-12-21 22:25:18] Importing w3c_geolocation.js.trap.gz (87 of 259)
+[2026-12-21 22:25:18] Importing w3c_indexeddb.js.trap.gz (88 of 259)
+[2026-12-21 22:25:18] Importing w3c_midi.js.trap.gz (89 of 259)
+[2026-12-21 22:25:18] Importing w3c_navigation_timing.js.trap.gz (90 of 259)
+[2026-12-21 22:25:18] Importing w3c_permissions.js.trap.gz (91 of 259)
+[2026-12-21 22:25:18] Importing w3c_pointer_events.js.trap.gz (92 of 259)
+[2026-12-21 22:25:18] Importing w3c_range.js.trap.gz (93 of 259)
+[2026-12-21 22:25:18] Importing w3c_requestidlecallback.js.trap.gz (94 of 259)
+[2026-12-21 22:25:18] Importing w3c_rtc.js.trap.gz (95 of 259)
+[2026-12-21 22:25:18] Importing w3c_screen_orientation.js.trap.gz (96 of 259)
+[2026-12-21 22:25:18] Importing w3c_selectors.js.trap.gz (97 of 259)
+[2026-12-21 22:25:18] Importing w3c_serviceworker.js.trap.gz (98 of 259)
+[2026-12-21 22:25:18] Importing w3c_touch_event.js.trap.gz (99 of 259)
+[2026-12-21 22:25:18] Importing w3c_webcrypto.js.trap.gz (100 of 259)
+[2026-12-21 22:25:18] Importing w3c_xml.js.trap.gz (101 of 259)
+[2026-12-21 22:25:18] Importing webgl.js.trap.gz (102 of 259)
+[2026-12-21 22:25:18] Importing webkit_css.js.trap.gz (103 of 259)
+[2026-12-21 22:25:18] Importing webkit_dom.js.trap.gz (104 of 259)
+[2026-12-21 22:25:18] Importing webkit_event.js.trap.gz (105 of 259)
+[2026-12-21 22:25:18] Importing webkit_notifications.js.trap.gz (106 of 259)
+[2026-12-21 22:25:18] Importing webkit_usercontent.js.trap.gz (107 of 259)
+[2026-12-21 22:25:18] Importing webstorage.js.trap.gz (108 of 259)
+[2026-12-21 22:25:18] Importing whatwg_encoding.js.trap.gz (109 of 259)
+[2026-12-21 22:25:18] Importing window.js.trap.gz (110 of 259)
+[2026-12-21 22:25:18] Importing ci.yml.trap.gz (111 of 259)
+[2026-12-21 22:25:18] Importing codeql.yml.trap.gz (112 of 259)
+[2026-12-21 22:25:18] Importing app.ts.trap.gz (113 of 259)
+[2026-12-21 22:25:18] Importing actions.ts.trap.gz (114 of 259)
+[2026-12-21 22:25:18] Importing categories.ts.trap.gz (115 of 259)
+[2026-12-21 22:25:18] Importing orders.ts.trap.gz (116 of 259)
+[2026-12-21 22:25:18] Importing productForm.ts.trap.gz (117 of 259)
+[2026-12-21 22:25:18] Importing productTable.ts.trap.gz (118 of 259)
+[2026-12-21 22:25:18] Importing tabs.ts.trap.gz (119 of 259)
+[2026-12-21 22:25:18] Importing admin.ts.trap.gz (120 of 259)
+[2026-12-21 22:25:18] Importing actions.ts.trap.gz (121 of 259)
+[2026-12-21 22:25:18] Importing addToCart.ts.trap.gz (122 of 259)
+[2026-12-21 22:25:18] Importing cartQuantity.ts.trap.gz (123 of 259)
+[2026-12-21 22:25:18] Importing favorite.ts.trap.gz (124 of 259)
+[2026-12-21 22:25:18] Importing quantityPicker.ts.trap.gz (125 of 259)
+[2026-12-21 22:25:18] Importing dom.ts.trap.gz (126 of 259)
+[2026-12-21 22:25:18] Importing profile.ts.trap.gz (127 of 259)
+[2026-12-21 22:25:18] Importing idempotentKey.ts.trap.gz (128 of 259)
+[2026-12-21 22:25:18] Importing serviceJson.ts.trap.gz (129 of 259)
+[2026-12-21 22:25:18] Importing storage.ts.trap.gz (130 of 259)
+[2026-12-21 22:25:18] Importing toast.ts.trap.gz (131 of 259)
+[2026-12-21 22:25:18] Importing tokenCSRF.ts.trap.gz (132 of 259)
+[2026-12-21 22:25:18] Importing tsconfig.json.trap.gz (133 of 259)
+[2026-12-21 22:25:18] Importing types.ts.trap.gz (134 of 259)
+[2026-12-21 22:25:18] Importing user.ts.trap.gz (135 of 259)
+[2026-12-21 22:25:18] Importing cloudinary.ts.trap.gz (136 of 259)
+[2026-12-21 22:25:18] Importing database.ts.trap.gz (137 of 259)
+[2026-12-21 22:25:18] Importing db.ts.trap.gz (138 of 259)
+[2026-12-21 22:25:18] Importing orderStatus.ts.trap.gz (139 of 259)
+[2026-12-21 22:25:18] Importing addressApiController.ts.trap.gz (140 of 259)
+[2026-12-21 22:25:18] Importing categoryAdminController.ts.trap.gz (141 of 259)
+[2026-12-21 22:25:18] Importing competitorAdminController.ts.trap.gz (142 of 259)
+[2026-12-21 22:25:18] Importing orderAdminController.ts.trap.gz (143 of 259)
+[2026-12-21 22:25:18] Importing priceAdminController.ts.trap.gz (144 of 259)
+[2026-12-21 22:25:18] Importing productAdminController.ts.trap.gz (145 of 259)
+[2026-12-21 22:25:18] Importing cartApiController.ts.trap.gz (146 of 259)
+[2026-12-21 22:25:18] Importing favoriteApiController.ts.trap.gz (147 of 259)
+[2026-12-21 22:25:18] Importing orderApiController.ts.trap.gz (148 of 259)
+[2026-12-21 22:25:18] Importing profileApiController.ts.trap.gz (149 of 259)
+[2026-12-21 22:25:18] Importing reviewApiController.ts.trap.gz (150 of 259)
+[2026-12-21 22:25:18] Importing accountPageController.ts.trap.gz (151 of 259)
+[2026-12-21 22:25:18] Importing adminPageController.ts.trap.gz (152 of 259)
+[2026-12-21 22:25:18] Importing authPageController.ts.trap.gz (153 of 259)
+[2026-12-21 22:25:18] Importing cartPageController.ts.trap.gz (154 of 259)
+[2026-12-21 22:25:18] Importing shopPageController.ts.trap.gz (155 of 259)
+[2026-12-21 22:25:18] Importing docker-compose.yml.trap.gz (156 of 259)
+[2026-12-21 22:25:18] Importing authMiddleware.ts.trap.gz (157 of 259)
+[2026-12-21 22:25:18] Importing categoryMiddleware.ts.trap.gz (158 of 259)
+[2026-12-21 22:25:18] Importing cloudinaryMiddleware.ts.trap.gz (159 of 259)
+[2026-12-21 22:25:18] Importing csrfMiddleware.ts.trap.gz (160 of 259)
+[2026-12-21 22:25:18] Importing idempotencyMiddleware.ts.trap.gz (161 of 259)
+[2026-12-21 22:25:18] Importing rateLimiter.ts.trap.gz (162 of 259)
+[2026-12-21 22:25:18] Importing sessionMiddleware.ts.trap.gz (163 of 259)
+[2026-12-21 22:25:18] Importing uploadMiddleware.ts.trap.gz (164 of 259)
+[2026-12-21 22:25:18] Importing validateMiddleware.ts.trap.gz (165 of 259)
+[2026-12-21 22:25:18] Importing Address.ts.trap.gz (166 of 259)
+[2026-12-21 22:25:18] Importing Category.ts.trap.gz (167 of 259)
+[2026-12-21 22:25:18] Importing Favorite.ts.trap.gz (168 of 259)
+[2026-12-21 22:25:18] Importing IdempotencyKey.ts.trap.gz (169 of 259)
+[2026-12-21 22:25:18] Importing Order.ts.trap.gz (170 of 259)
+[2026-12-21 22:25:18] Importing OrderItem.ts.trap.gz (171 of 259)
+[2026-12-21 22:25:18] Importing Product.ts.trap.gz (172 of 259)
+[2026-12-21 22:25:18] Importing ProductDescription.ts.trap.gz (173 of 259)
+[2026-12-21 22:25:18] Importing User.ts.trap.gz (174 of 259)
+[2026-12-21 22:25:18] Importing index.ts.trap.gz (175 of 259)
+[2026-12-21 22:25:18] Importing package.json.trap.gz (176 of 259)
+[2026-12-21 22:25:18] Importing admin.ts.trap.gz (177 of 259)
+[2026-12-21 22:25:18] Importing cart.ts.trap.gz (178 of 259)
+[2026-12-21 22:25:18] Importing index.ts.trap.gz (179 of 259)
+[2026-12-21 22:25:18] Importing me.ts.trap.gz (180 of 259)
+[2026-12-21 22:25:18] Importing orders.ts.trap.gz (181 of 259)
+[2026-12-21 22:25:18] Importing reviews.ts.trap.gz (182 of 259)
+[2026-12-21 22:25:18] Importing web.ts.trap.gz (183 of 259)
+[2026-12-21 22:25:18] Importing address.schema.ts.trap.gz (184 of 259)
+[2026-12-21 22:25:18] Importing category.schema.ts.trap.gz (185 of 259)
+[2026-12-21 22:25:18] Importing product.schema.ts.trap.gz (186 of 259)
+[2026-12-21 22:25:18] Importing user.schema.ts.trap.gz (187 of 259)
+[2026-12-21 22:25:18] Importing server.ts.trap.gz (188 of 259)
+[2026-12-21 22:25:18] Importing addressService.ts.trap.gz (189 of 259)
+[2026-12-21 22:25:18] Importing authService.ts.trap.gz (190 of 259)
+[2026-12-21 22:25:18] Importing cartService.ts.trap.gz (191 of 259)
+[2026-12-21 22:25:18] Importing catalogService.ts.trap.gz (192 of 259)
+[2026-12-21 22:25:18] Importing categoryService.ts.trap.gz (193 of 259)
+[2026-12-21 22:25:18] Importing favoriteService.ts.trap.gz (194 of 259)
+[2026-12-21 22:25:18] Importing orderService.ts.trap.gz (195 of 259)
+[2026-12-21 22:25:18] Importing productAdminService.ts.trap.gz (196 of 259)
+[2026-12-21 22:25:18] Importing productSearch.ts.trap.gz (197 of 259)
+[2026-12-21 22:25:18] Importing reviewService.ts.trap.gz (198 of 259)
+[2026-12-21 22:25:18] Importing userLock.ts.trap.gz (199 of 259)
+[2026-12-21 22:25:18] Importing automaticAdd.ts.trap.gz (200 of 259)
+[2026-12-21 22:25:18] Importing scraper_category.ts.trap.gz (201 of 259)
+[2026-12-21 22:25:18] Importing scraper_description.ts.trap.gz (202 of 259)
+[2026-12-21 22:25:18] Importing scraper_href.ts.trap.gz (203 of 259)
+[2026-12-21 22:25:18] Importing scraper_info.ts.trap.gz (204 of 259)
+[2026-12-21 22:25:18] Importing add_category.test.ts.trap.gz (205 of 259)
+[2026-12-21 22:25:18] Importing delete_category.test.ts.trap.gz (206 of 259)
+[2026-12-21 22:25:18] Importing add_product.test.ts.trap.gz (207 of 259)
+[2026-12-21 22:25:18] Importing delete_product.test.ts.trap.gz (208 of 259)
+[2026-12-21 22:25:18] Importing read_product.test.ts.trap.gz (209 of 259)
+[2026-12-21 22:25:18] Importing update_product.test.ts.trap.gz (210 of 259)
+[2026-12-21 22:25:18] Importing jwt.test.ts.trap.gz (211 of 259)
+[2026-12-21 22:25:18] Importing login.test.ts.trap.gz (212 of 259)
+[2026-12-21 22:25:18] Importing resgister.test.ts.trap.gz (213 of 259)
+[2026-12-21 22:25:18] Importing role.test.ts.trap.gz (214 of 259)
+[2026-12-21 22:25:18] Importing add_cart.test.ts.trap.gz (215 of 259)
+[2026-12-21 22:25:18] Importing updateAndDelete_cart.test.ts.trap.gz (216 of 259)
+[2026-12-21 22:25:18] Importing user_isolation.test.ts.trap.gz (217 of 259)
+[2026-12-21 22:25:18] Importing happyAndBad.test.ts.trap.gz (218 of 259)
+[2026-12-21 22:25:18] Importing remainTest.test.ts.trap.gz (219 of 259)
+[2026-12-21 22:25:18] Importing favorite.test.ts.trap.gz (220 of 259)
+[2026-12-21 22:25:18] Importing list_favorite.test.ts.trap.gz (221 of 259)
+[2026-12-21 22:25:18] Importing user_isolation.test.ts.trap.gz (222 of 259)
+[2026-12-21 22:25:18] Importing auth.ts.trap.gz (223 of 259)
+[2026-12-21 22:25:18] Importing csrf.ts.trap.gz (224 of 259)
+[2026-12-21 22:25:18] Importing product.ts.trap.gz (225 of 259)
+[2026-12-21 22:25:18] Importing completed.test.ts.trap.gz (226 of 259)
+[2026-12-21 22:25:18] Importing test_api.test.ts.trap.gz (227 of 259)
+[2026-12-21 22:25:18] Importing test_duplicateKey.test.ts.trap.gz (228 of 259)
+[2026-12-21 22:25:18] Importing test_key.test.ts.trap.gz (229 of 259)
+[2026-12-21 22:25:18] Importing category.test.ts.trap.gz (230 of 259)
+[2026-12-21 22:25:18] Importing product.test.ts.trap.gz (231 of 259)
+[2026-12-21 22:25:18] Importing csrf.test.ts.trap.gz (232 of 259)
+[2026-12-21 22:25:18] Importing tsconfig.json.trap.gz (233 of 259)
+[2026-12-21 22:25:18] Importing auth.ts.trap.gz (234 of 259)
+[2026-12-21 22:25:18] Importing express.d.ts.trap.gz (235 of 259)
+[2026-12-21 22:25:18] Importing errors.ts.trap.gz (236 of 259)
+[2026-12-21 22:25:18] Importing http.ts.trap.gz (237 of 259)
+[2026-12-21 22:25:18] Importing pagination.ts.trap.gz (238 of 259)
+[2026-12-21 22:25:18] Importing query.ts.trap.gz (239 of 259)
+[2026-12-21 22:25:18] Importing serviceResult.ts.trap.gz (240 of 259)
+[2026-12-21 22:25:18] Importing specifications.ts.trap.gz (241 of 259)
+[2026-12-21 22:25:18] Importing viewHelpers.ts.trap.gz (242 of 259)
+[2026-12-21 22:25:18] Importing admin.ejs.trap.gz (243 of 259)
+[2026-12-21 22:25:18] Importing cart.ejs.trap.gz (244 of 259)
+[2026-12-21 22:25:18] Importing category.ejs.trap.gz (245 of 259)
+[2026-12-21 22:25:18] Importing checkout.ejs.trap.gz (246 of 259)
+[2026-12-21 22:25:18] Importing home.ejs.trap.gz (247 of 259)
+[2026-12-21 22:25:18] Importing login.ejs.trap.gz (248 of 259)
+[2026-12-21 22:25:18] Importing admin-order-table.ejs.trap.gz (249 of 259)
+[2026-12-21 22:25:18] Importing floating.ejs.trap.gz (250 of 259)
+[2026-12-21 22:25:18] Importing header.ejs.trap.gz (251 of 259)
+[2026-12-21 22:25:18] Importing order-list.ejs.trap.gz (252 of 259)
+[2026-12-21 22:25:18] Importing pagination.ejs.trap.gz (253 of 259)
+[2026-12-21 22:25:18] Importing product-card.ejs.trap.gz (254 of 259)
+[2026-12-21 22:25:18] Importing product-detail.ejs.trap.gz (255 of 259)
+[2026-12-21 22:25:18] Importing profile.ejs.trap.gz (256 of 259)
+[2026-12-21 22:25:18] Importing register.ejs.trap.gz (257 of 259)
+[2026-12-21 22:25:18] Importing vitest.config.ts.trap.gz (258 of 259)
+[2026-12-21 22:25:18] Importing metadata.trap.gz (259 of 259)
+[2026-12-21 22:25:18] [PROGRESS] dataset import> Merging relations
+[2026-12-21 22:25:19] Merging 1 fragment for 'files'.
+[2026-12-21 22:25:19] Merged 903 bytes for 'files'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'folders'.
+[2026-12-21 22:25:19] Merged 208 bytes for 'folders'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'containerparent'.
+[2026-12-21 22:25:19] Merged 820 bytes for 'containerparent'.
+[2026-12-21 22:25:19] Merging 3 fragments for 'locations_default'.
+[2026-12-21 22:25:19] Merged 1097781 bytes (1.05 MiB) for 'locations_default'.
+[2026-12-21 22:25:19] Merging 4 fragments for 'hasLocation'.
+[2026-12-21 22:25:19] Merged 708086 bytes (691.49 KiB) for 'hasLocation'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'extraction_data'.
+[2026-12-21 22:25:19] Merged 1084 bytes (1.06 KiB) for 'extraction_data'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'scopes'.
+[2026-12-21 22:25:19] Merged 6366 bytes (6.22 KiB) for 'scopes'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'comments'.
+[2026-12-21 22:25:19] Merged 39038 bytes (38.12 KiB) for 'comments'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'indentation'.
+[2026-12-21 22:25:19] Merged 36928 bytes (36.06 KiB) for 'indentation'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'numlines'.
+[2026-12-21 22:25:19] Merged 3380 bytes (3.30 KiB) for 'numlines'.
+[2026-12-21 22:25:19] Merging 2 fragments for 'tokeninfo'.
+[2026-12-21 22:25:19] Merged 679003 bytes (663.09 KiB) for 'tokeninfo'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'next_token'.
+[2026-12-21 22:25:19] Merged 21433 bytes (20.93 KiB) for 'next_token'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc'.
+[2026-12-21 22:25:19] Merged 20286 bytes (19.81 KiB) for 'jsdoc'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_tags'.
+[2026-12-21 22:25:19] Merged 95365 bytes (93.13 KiB) for 'jsdoc_tags'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_tag_descriptions'.
+[2026-12-21 22:25:19] Merged 7322 bytes (7.15 KiB) for 'jsdoc_tag_descriptions'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_tag_names'.
+[2026-12-21 22:25:19] Merged 14310 bytes (13.97 KiB) for 'jsdoc_tag_names'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_type_exprs'.
+[2026-12-21 22:25:19] Merged 125823 bytes (122.87 KiB) for 'jsdoc_type_exprs'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'toplevels'.
+[2026-12-21 22:25:19] Merged 683 bytes for 'toplevels'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'variables'.
+[2026-12-21 22:25:19] Merged 62416 bytes (60.95 KiB) for 'variables'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'stmts'.
+[2026-12-21 22:25:19] Merged 128468 bytes (125.46 KiB) for 'stmts'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'stmt_containers'.
+[2026-12-21 22:25:19] Merged 54625 bytes (53.34 KiB) for 'stmt_containers'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'exprs'.
+[2026-12-21 22:25:19] Merged 594788 bytes (580.85 KiB) for 'exprs'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'enclosing_stmt'.
+[2026-12-21 22:25:19] Merged 119042 bytes (116.25 KiB) for 'enclosing_stmt'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'expr_containers'.
+[2026-12-21 22:25:19] Merged 125161 bytes (122.23 KiB) for 'expr_containers'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'literals'.
+[2026-12-21 22:25:19] Merged 105263 bytes (102.80 KiB) for 'literals'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'bind'.
+[2026-12-21 22:25:19] Merged 27925 bytes (27.27 KiB) for 'bind'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'scopenodes'.
+[2026-12-21 22:25:19] Merged 11170 bytes (10.91 KiB) for 'scopenodes'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'scopenesting'.
+[2026-12-21 22:25:19] Merged 7758 bytes (7.58 KiB) for 'scopenesting'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'decl'.
+[2026-12-21 22:25:19] Merged 17907 bytes (17.49 KiB) for 'decl'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_arguments_object'.
+[2026-12-21 22:25:19] Merged 4076 bytes (3.98 KiB) for 'is_arguments_object'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'entry_cfg_node'.
+[2026-12-21 22:25:19] Merged 11304 bytes (11.04 KiB) for 'entry_cfg_node'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'exit_cfg_node'.
+[2026-12-21 22:25:19] Merged 11304 bytes (11.04 KiB) for 'exit_cfg_node'.
+[2026-12-21 22:25:19] Merging 2 fragments for 'successor'.
+[2026-12-21 22:25:19] Merged 237892 bytes (232.32 KiB) for 'successor'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_externs'.
+[2026-12-21 22:25:19] Merged 223 bytes for 'is_externs'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'filetype'.
+[2026-12-21 22:25:19] Merged 554 bytes for 'filetype'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'extraction_time'.
+[2026-12-21 22:25:19] Merged 29823 bytes (29.12 KiB) for 'extraction_time'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_prefix_qualifier'.
+[2026-12-21 22:25:19] Merged 1904 bytes (1.86 KiB) for 'jsdoc_prefix_qualifier'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_errors'.
+[2026-12-21 22:25:19] Merged 1139 bytes (1.11 KiB) for 'jsdoc_errors'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_record_field_name'.
+[2026-12-21 22:25:19] Merged 1597 bytes (1.56 KiB) for 'jsdoc_record_field_name'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jsdoc_has_new_parameter'.
+[2026-12-21 22:25:19] Merged 35 bytes for 'jsdoc_has_new_parameter'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'properties'.
+[2026-12-21 22:25:19] Merged 9570 bytes (9.35 KiB) for 'properties'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'regexpterm'.
+[2026-12-21 22:25:19] Merged 25596 bytes (25.00 KiB) for 'regexpterm'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'regexp_const_value'.
+[2026-12-21 22:25:19] Merged 8034 bytes (7.85 KiB) for 'regexp_const_value'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'guard_node'.
+[2026-12-21 22:25:19] Merged 3466 bytes (3.38 KiB) for 'guard_node'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_module'.
+[2026-12-21 22:25:19] Merged 521 bytes for 'is_module'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_nodejs'.
+[2026-12-21 22:25:19] Merged 86 bytes for 'is_nodejs'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'yaml_scalars'.
+[2026-12-21 22:25:19] Merged 618 bytes for 'yaml_scalars'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'yaml'.
+[2026-12-21 22:25:19] Merged 1574 bytes (1.54 KiB) for 'yaml'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'yaml_locations'.
+[2026-12-21 22:25:19] Merged 497 bytes for 'yaml_locations'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'yaml_comments'.
+[2026-12-21 22:25:19] Merged 54 bytes for 'yaml_comments'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_es2015_module'.
+[2026-12-21 22:25:19] Merged 251 bytes for 'is_es2015_module'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'local_type_names'.
+[2026-12-21 22:25:19] Merged 2673 bytes (2.61 KiB) for 'local_type_names'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'local_namespace_names'.
+[2026-12-21 22:25:19] Merged 2514 bytes (2.46 KiB) for 'local_namespace_names'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'typedecl'.
+[2026-12-21 22:25:19] Merged 1697 bytes (1.66 KiB) for 'typedecl'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'namespacedecl'.
+[2026-12-21 22:25:19] Merged 1613 bytes (1.58 KiB) for 'namespacedecl'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'has_type_keyword'.
+[2026-12-21 22:25:19] Merged 161 bytes for 'has_type_keyword'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_async'.
+[2026-12-21 22:25:19] Merged 343 bytes for 'is_async'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'typeexprs'.
+[2026-12-21 22:25:19] Merged 8763 bytes (8.56 KiB) for 'typeexprs'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'typebind'.
+[2026-12-21 22:25:19] Merged 798 bytes for 'typebind'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_greedy'.
+[2026-12-21 22:25:19] Merged 51 bytes for 'is_greedy'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'isOptionalChaining'.
+[2026-12-21 22:25:19] Merged 94 bytes for 'isOptionalChaining'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'array_size'.
+[2026-12-21 22:25:19] Merged 302 bytes for 'array_size'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'jump_targets'.
+[2026-12-21 22:25:19] Merged 62 bytes for 'jump_targets'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_optional_parameter_declaration'.
+[2026-12-21 22:25:19] Merged 25 bytes for 'is_optional_parameter_declaration'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_abstract_member'.
+[2026-12-21 22:25:19] Merged 152 bytes for 'is_abstract_member'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_optional_member'.
+[2026-12-21 22:25:19] Merged 70 bytes for 'is_optional_member'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'json'.
+[2026-12-21 22:25:19] Merged 539 bytes for 'json'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'json_locations'.
+[2026-12-21 22:25:19] Merged 250 bytes for 'json_locations'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'json_literals'.
+[2026-12-21 22:25:19] Merged 334 bytes for 'json_literals'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'json_properties'.
+[2026-12-21 22:25:19] Merged 305 bytes for 'json_properties'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'namespacebind'.
+[2026-12-21 22:25:19] Merged 75 bytes for 'namespacebind'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_computed'.
+[2026-12-21 22:25:19] Merged 40 bytes for 'is_computed'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'has_declare_keyword'.
+[2026-12-21 22:25:19] Merged 100 bytes for 'has_declare_keyword'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'has_rest_parameter'.
+[2026-12-21 22:25:19] Merged 37 bytes for 'has_rest_parameter'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_method'.
+[2026-12-21 22:25:19] Merged 42 bytes for 'is_method'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'range_quantifier_lower_bound'.
+[2026-12-21 22:25:19] Merged 30 bytes for 'range_quantifier_lower_bound'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'range_quantifier_upper_bound'.
+[2026-12-21 22:25:19] Merged 30 bytes for 'range_quantifier_upper_bound'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'char_class_escape'.
+[2026-12-21 22:25:19] Merged 63 bytes for 'char_class_escape'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_capture'.
+[2026-12-21 22:25:19] Merged 42 bytes for 'is_capture'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'is_inverted'.
+[2026-12-21 22:25:19] Merged 26 bytes for 'is_inverted'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'has_public_keyword'.
+[2026-12-21 22:25:19] Merged 21 bytes for 'has_public_keyword'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'parameter_fields'.
+[2026-12-21 22:25:19] Merged 43 bytes for 'parameter_fields'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'template_placeholder_tag_info'.
+[2026-12-21 22:25:19] Merged 1349 bytes (1.32 KiB) for 'template_placeholder_tag_info'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'toplevel_parent_xml_node'.
+[2026-12-21 22:25:19] Merged 450 bytes for 'toplevel_parent_xml_node'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'expr_contains_template_tag_location'.
+[2026-12-21 22:25:19] Merged 34 bytes for 'expr_contains_template_tag_location'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'xmlElements'.
+[2026-12-21 22:25:19] Merged 4470 bytes (4.37 KiB) for 'xmlElements'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'xmllocations'.
+[2026-12-21 22:25:19] Merged 4159 bytes (4.06 KiB) for 'xmllocations'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'xmlAttrs'.
+[2026-12-21 22:25:19] Merged 9799 bytes (9.57 KiB) for 'xmlAttrs'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'xmlComments'.
+[2026-12-21 22:25:19] Merged 113 bytes for 'xmlComments'.
+[2026-12-21 22:25:19] Merging 1 fragment for 'sourceLocationPrefix'.
+[2026-12-21 22:25:19] Merged 19 bytes for 'sourceLocationPrefix'.
+[2026-12-21 22:25:19] Saving string and id pools to disk.
+[2026-12-21 22:25:19] Finished importing TRAP files.
+[2026-12-21 22:25:19] Read 60.03 MiB of uncompressed TRAP data.
+[2026-12-21 22:25:19] Uncompressed relation data size: 18.56 MiB
+[2026-12-21 22:25:19] Relation data size: 4.30 MiB (merge rate: 21.46 MiB/s)
+[2026-12-21 22:25:19] String pool size: 5.53 MiB
+[2026-12-21 22:25:19] ID pool size: 21.00 MiB
+[2026-12-21 22:25:19] [PROGRESS] dataset import> Finished writing database (relations: 4.30 MiB; string pool: 5.53 MiB).
+[2026-12-21 22:25:19] Pausing evaluation to close the cache at sequence stamp o+197
+[2026-12-21 22:25:19] The disk cache is freshly trimmed; leave it be.
+[2026-12-21 22:25:19] Unpausing evaluation
+[2026-12-21 22:25:19] Plumbing command codeql dataset import completed.
+[2026-12-21 22:25:19] [PROGRESS] database finalize> TRAP import complete (2.1s).
+[2026-12-21 22:25:19] Running plumbing command: codeql database cleanup -- /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db
+[2026-12-21 22:25:19] [PROGRESS] database cleanup> Cleaning up existing TRAP files after import...
+[2026-12-21 22:25:19] [PROGRESS] database cleanup> TRAP files cleaned up (4ms).
+[2026-12-21 22:25:19] [PROGRESS] database cleanup> Cleaning up scratch directory...
+[2026-12-21 22:25:19] [PROGRESS] database cleanup> Scratch directory cleaned up (0ms).
+[2026-12-21 22:25:19] Running plumbing command: codeql dataset cleanup -- /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript
+[2026-12-21 22:25:19] [PROGRESS] dataset cleanup> Cleaning up dataset in /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript.
+[2026-12-21 22:25:19] Trimming disk cache at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript/default/cache in mode trim.
+[2026-12-21 22:25:19] Sequence stamp origin is -5832107231903224304
+[2026-12-21 22:25:19] Pausing evaluation to quickly trim memory at sequence stamp o+0
+[2026-12-21 22:25:19] Unpausing evaluation
+[2026-12-21 22:25:19] Pausing evaluation to zealously trim disk at sequence stamp o+1
+[2026-12-21 22:25:19] Unpausing evaluation
+[2026-12-21 22:25:19] Trimming completed (2ms): Trimmed disposable data from cache.
+[2026-12-21 22:25:19] Pausing evaluation to close the cache at sequence stamp o+2
+[2026-12-21 22:25:19] The disk cache is freshly trimmed; leave it be.
+[2026-12-21 22:25:19] Unpausing evaluation
+[2026-12-21 22:25:19] [PROGRESS] dataset cleanup> Trimmed disposable data from cache.
+[2026-12-21 22:25:19] [PROGRESS] dataset cleanup> Finalizing dataset in /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript
+[2026-12-21 22:25:19] [DETAILS] dataset cleanup> Finished deleting ID pool from /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db/db-javascript (3ms).
+[2026-12-21 22:25:19] Plumbing command codeql dataset cleanup completed.
+[2026-12-21 22:25:19] Plumbing command codeql database cleanup completed with status 0.
+[2026-12-21 22:25:19] [PROGRESS] database finalize> Finished zipping source archive (401.05 KiB).
+[2026-12-21 22:25:19] Plumbing command codeql database finalize completed.
+[2026-12-21 22:25:19] [PROGRESS] database create> Successfully created database at /home/tuanloc/Projects/PhoneShop-E-commerce/codeql-db.
+[2026-12-21 22:25:19] Terminating normally.

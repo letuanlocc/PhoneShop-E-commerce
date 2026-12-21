@@ -1,11 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import app from "../../app.js";
 import request from "supertest";
-import User from "../../models/User.js";
-import { Op } from 'sequelize'
-import { createTestToken } from "../helpers/auth.js";
-import * as cartService from "../../services/cartService.js";
-import jwt from "jsonwebtoken";
 import 'dotenv/config'; 
 import { randomUUID } from 'node:crypto';
 import { createCsrfAgent } from "../helpers/csrf.js";
@@ -13,15 +8,8 @@ import {  Category} from '../../models/index.js';
 import { createTestTokenAdmin } from "../helpers/auth.js";
 
 let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
-let csrfAgentA: Awaited<ReturnType<typeof createCsrfAgent>>;
-let csrfAgentB: Awaited<ReturnType<typeof createCsrfAgent>>;
 let originalJwtSecret: string | undefined;
 let createdCategoryId: number | undefined;
-
-const mockCategory = {
-    name: 'testVi',
-};
-
 
 describe("Test csrf", () => {
     beforeEach(async () => {
@@ -71,7 +59,7 @@ describe("Test csrf", () => {
 
     test("should reject CSRF token from another session", async () => {
         const name = `cat-${randomUUID().slice(0, 8)}`;
-        const jwt = createTestTokenAdmin();
+        const token = createTestTokenAdmin();
 
         const agentB = await createCsrfAgent();
         const agentA = request.agent(app);
@@ -81,7 +69,7 @@ describe("Test csrf", () => {
 
         const response = await agentB
         .post('/api/admin/categories')
-        .set('Cookie', `token=${jwt}`)
+        .set('Cookie', `token=${token}`)
         .set('x-csrf-token', tokenA)
         .send({ name });
 
