@@ -4,6 +4,7 @@ import { requireAuth } from '../../middleware/authMiddleware.js';
 import * as profile from '../../controllers/api/profileApiController.js';
 import * as address from '../../controllers/api/addressApiController.js';
 import * as favorite from '../../controllers/api/favoriteApiController.js';
+import { postApiLimiter } from '../../middleware/rateLimiter.js';
 
 const router = Router();
 
@@ -13,12 +14,12 @@ router.use(requireAuth);
 router.patch('/', profile.updateProfile);
 
 // Sổ địa chỉ
-router.post('/addresses', address.addAddress);
+router.post('/addresses', postApiLimiter, address.addAddress);
 router.patch('/addresses/:id', address.updateAddress);
-router.delete('/addresses/:id', address.deleteAddress);
+router.delete('/addresses/:id', postApiLimiter, address.deleteAddress);
 
 // Sản phẩm yêu thích
-router.post('/favorite', favorite.addFavorite);
-router.delete('/favorite/:productId', favorite.removeFavorite)
+router.post('/favorite', postApiLimiter, favorite.addFavorite);
+router.delete('/favorite/:productId', postApiLimiter, favorite.removeFavorite)
 
 export default router;

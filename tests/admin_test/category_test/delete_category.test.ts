@@ -1,6 +1,4 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import app from "../../../app.js";
-import request from "supertest";
 import { createTestTokenAdmin } from "../../helpers/auth.js";
 import 'dotenv/config'; 
 import {  Category} from '../../../models/index.js';

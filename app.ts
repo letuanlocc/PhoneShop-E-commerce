@@ -9,9 +9,13 @@ import { viewHelpers } from './utils/viewHelpers.js';
 import { startIdempotencyCleanup } from './middleware/idempotencyMiddleware.js';
 import createSession from './middleware/sessionMiddleware.js'
 import { csrfProtection, csrfErrorHandler } from './middleware/csrfMiddleware.js'
+import { createLimiter } from './middleware/rateLimiter.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
+const apiLimiter = createLimiter(15, 5);
+const pageLimiter = createLimiter(15, 300);
+
 startIdempotencyCleanup()
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -31,8 +35,8 @@ app.get('/csrf-token', (req, res) => {
   res.json({ token: res.locals._csrf });
 });
 
-app.use('/api', apiRoutes);
-app.use('/', webRoutes);
+app.use('/api', apiLimiter, apiRoutes);
+app.use('/', pageLimiter, webRoutes);
 
 app.use(csrfErrorHandler);
 

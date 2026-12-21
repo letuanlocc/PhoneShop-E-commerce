@@ -1,6 +1,4 @@
 import {expect, describe, test, beforeEach, afterEach, vi } from "vitest";
-import app from "../../app.js";
-import request from "supertest";
 import { createTestTokenUser} from "../helpers/auth.js";
 import { createCsrfAgent } from "../helpers/csrf.js";
 

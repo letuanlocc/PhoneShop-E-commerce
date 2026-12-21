@@ -9,3 +9,10 @@ export const registerSchema  = z.object({
     password: z.string()
          .min(8, "Password tối thiểu 8 ký tự")
 })
+
+export const loginSchema  = z.object({
+    email: z.string()
+        .email("Email không hợp lệ"),
+    password: z.string()
+         .min(1, "Password không được để trống")
+})

@@ -1,6 +1,4 @@
 import { afterEach, beforeEach, describe, expect, test, vi, it } from "vitest";
-import app from "../../app.js";
-import request from "supertest";
 import bcrypt from "bcrypt";
 import User from "../../models/User.js";
 import { Op } from 'sequelize'
