@@ -9,7 +9,7 @@ import * as account from '../controllers/web/accountPageController.js';
 import * as admin from '../controllers/web/adminPageController.js';
 import * as auth from '../controllers/web/authPageController.js';
 import { registerSchema, loginSchema} from "../schemas/user.schema.js";
-import { loginEmailIpLimiter, loginEmailLimiter, postApiLimiter, registerLimiter, loginlIpLimiter } from '../middleware/rateLimiter.js'
+import { loginEmailIpLimiter, loginEmailLimiter, postApiLimiter, registerLimiter, loginlIpLimiter, testApiLimiter } from '../middleware/rateLimiter.js'
 
 const router = Router();
 
@@ -36,4 +36,10 @@ router.get('/login', auth.showLogin);
 router.post('/login', loginlIpLimiter ,validateFormData(loginSchema, 'login'), loginEmailIpLimiter, loginEmailLimiter, auth.login);
 router.post('/logout', postApiLimiter, auth.logout);
 
+router.post('/test-rate-limit', testApiLimiter , (req, res) => {
+    res.status(400).json({
+        used: req.rateLimit?.used,
+        remaining: req.rateLimit?.remaining
+    });
+});
 export default router;

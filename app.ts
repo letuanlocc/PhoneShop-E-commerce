@@ -13,10 +13,11 @@ import { createLimiter } from './middleware/rateLimiter.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
-const apiLimiter = createLimiter(15, 5);
+const apiLimiter = createLimiter(15, 30);
 const pageLimiter = createLimiter(15, 300);
 
 startIdempotencyCleanup()
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
