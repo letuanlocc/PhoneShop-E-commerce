@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import axios from 'axios';
-import * as cheerio from 'cheerio';
 import { errorMessage } from '../utils/errors.js';
+import { findByClass, findByTag, getAttr, getText, parseHtml } from '../utils/scraperDom.js';
 
 async function scraper() {
     try {
@@ -22,20 +22,20 @@ async function scraper() {
 
             try {
                 const response = await axios.get<string>(URL);
-                const $ = cheerio.load(response.data);
+                const document = parseHtml(response.data);
 
-                $(".product-info").each((index, element) => {
-                    const name = $(element).find("a .product__name").text().trim();
-                    const price = $(element).find("a .box-info__box-price .product__price--show").text().trim();
-                    const image_url = $(element).find('a img').attr('src');
+                for (const element of findByClass(document, "product-info")) {
+                    const nameNode = findByClass(element, "product__name")[0];
+                    const priceNode = findByClass(element, "product__price--show")[0];
+                    const image = findByTag(element, "img")[0];
 
                     allProducts.push({
-                        name,
-                        price,
-                        image_url,
+                        name: nameNode ? getText(nameNode) : "",
+                        price: priceNode ? getText(priceNode) : "",
+                        image_url: image ? getAttr(image, "src") : undefined,
                         name_category
                     });
-                });
+                }
 
             } catch (pageError) {
                 console.warn(`Bỏ qua trang ${URL} do lỗi:`, errorMessage(pageError));
