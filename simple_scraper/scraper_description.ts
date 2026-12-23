@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import axios from 'axios';
-import * as cheerio from 'cheerio';
 import { errorMessage } from '../utils/errors.js';
+import { findByClass, findByTag, getText, parseHtml } from '../utils/scraperDom.js';
 
 type ProductDescription = {
     name: string;
@@ -24,22 +24,33 @@ async function scraper() {
             try {
                 const response = await axios.get<string>(url);
 
-                const $ = cheerio.load(response.data);
+                const document = parseHtml(response.data);
 
                 const product: ProductDescription = {
                     name: name,
                     description: {}
                 };
                 ///loop 2
-                $(".technical-content tbody tr").each((index, element) => {
-                    const cells = $(element).find("td");
-                    const attribute = cells.eq(0).text().trim();
-                    const value = cells.eq(1).find("p").text().trim() || cells.eq(1).text().trim();
+                for (const technicalContent of findByClass(document, "technical-content")) {
+                    for (const row of findByTag(technicalContent, "tr")) {
+                        const cells = findByTag(row, "td");
+                        if (cells.length < 2) continue;
 
-                    if (attribute && value) {
-                        product.description[attribute] = value;
+                        const firstCell = cells[0];
+                        const secondCell = cells[1];
+                        if (!firstCell || !secondCell) continue;
+
+                        const attribute = getText(firstCell);
+                        const paragraphs = findByTag(secondCell, "p");
+                        const value = paragraphs.length > 0
+                            ? getText(paragraphs)
+                            : getText(secondCell);
+
+                        if (attribute && value) {
+                            product.description[attribute] = value;
+                        }
                     }
-                });
+                }
 
                 allProducts.push(product);
 
