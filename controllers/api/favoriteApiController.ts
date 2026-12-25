@@ -62,4 +62,21 @@ const removeFavorite = async(req: Request ,res: Response) => {
     }
 };
 
-export {  addFavorite, removeFavorite };
+// GET /api/me/favorite
+const getFavoriteIds = async (req: Request, res: Response) => {
+    const userId = Number(req.user?.userId);
+
+    if (!isPositiveInteger(userId)) {
+        return res.status(401).json({ error: "Người dùng không hợp lệ" });
+    }
+
+    try {
+        const result = await favoriteService.listFavoriteById(userId);
+        return res.status(200).json(result);
+    } catch (error) {
+        console.error("Lỗi khi lấy danh sách yêu thích:", error);
+        return res.status(500).json({ error: "Lỗi hệ thống khi lấy danh sách yêu thích" });
+    }
+};
+
+export { getFavoriteIds, addFavorite, removeFavorite };

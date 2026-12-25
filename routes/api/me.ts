@@ -19,6 +19,7 @@ router.patch('/addresses/:id', address.updateAddress);
 router.delete('/addresses/:id', postApiLimiter, address.deleteAddress);
 
 // Sản phẩm yêu thích
+router.get('/favorite', favorite.getFavoriteIds);
 router.post('/favorite', postApiLimiter, favorite.addFavorite);
 router.delete('/favorite/:productId', postApiLimiter, favorite.removeFavorite)
 

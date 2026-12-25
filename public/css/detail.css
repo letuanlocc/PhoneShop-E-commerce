@@ -8,8 +8,20 @@
 .review-bar-row { display: flex; align-items: center; gap: 12px; font-size: 13px; }
 .review-bar-row > span:first-child { flex: 0 0 44px; }
 .review-bar-row > span:last-child { flex: 0 0 24px; text-align: right; }
-.review-bar { flex: 1 1 auto; height: 8px; border-radius: 4px; background: var(--soft); }
-.review-bar div { height: 100%; border-radius: 4px; background: #f59e0b; }
+.review-bar {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--soft);
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+.review-bar::-webkit-progress-bar { border-radius: 4px; background: var(--soft); }
+.review-bar::-webkit-progress-value { border-radius: 4px; background: #f59e0b; }
+.review-bar::-moz-progress-bar { border-radius: 4px; background: #f59e0b; }
 
 .review-list { display: flex; flex-direction: column; }
 .review-item { display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid var(--line); }

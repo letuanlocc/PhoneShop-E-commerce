@@ -10,10 +10,33 @@ import { startIdempotencyCleanup } from './middleware/idempotencyMiddleware.js';
 import createSession from './middleware/sessionMiddleware.js'
 import { csrfProtection, csrfErrorHandler } from './middleware/csrfMiddleware.js'
 import { createLimiter } from './middleware/rateLimiter.js'
+import helmet from 'helmet';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+
 const app = express();
-const apiLimiter = createLimiter(15, 30);
+//Use CSP (Content-Security-Policy)
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      reportOnly: false,
+      directives: {
+        upgradeInsecureRequests: null,
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", 'https://fonts.googleapis.com',],
+        imgSrc: ["'self'", 'https://res.cloudinary.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        frameAncestors: ["'none'"],
+        formAction: ["'self'"],
+      },
+    },
+  })
+);
+
+const apiLimiter = createLimiter(15, 300);
 const pageLimiter = createLimiter(15, 300);
 
 startIdempotencyCleanup()

@@ -3,13 +3,43 @@ import { showToast } from '../shared/toast.js';
 import type { ApiMessage } from '../types.js';
 import { getTokenCSRF } from '../shared/tokenCSRF.js'
 
+window.addEventListener('pageshow', async (event) => {
+    if (event.persisted) {
+        await loadFavoriteStatus();
+    }
+});
+
+async function loadFavoriteStatus(): Promise<void> {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.favorite[data-favorite-url]');
+    if (buttons.length === 0) return;
+
+    const baseUrl = buttons[0]?.dataset.favoriteUrl ?? '';
+    if (!baseUrl) return;
+
+    try {
+        const response = await fetch(baseUrl);
+        if (!response.ok) return;
+
+        const data: { productIds?: number[] } = await response.json();
+        if (!Array.isArray(data.productIds)) return;
+
+        const favoriteIds = new Set(data.productIds);
+        buttons.forEach((button) => {
+            const productId = Number(button.dataset.productId);
+            button.setAttribute('aria-pressed', String(favoriteIds.has(productId)));
+        });
+    } catch (err) {
+        console.error('Lỗi khi đồng bộ trạng thái yêu thích:', err);
+    }
+}
+
 document.querySelectorAll<HTMLButtonElement>('.favorite[data-favorite-url]').forEach((button) => {
     button.addEventListener("click", async(event) => {
         const pressed = button.getAttribute('aria-pressed') === 'true';
-
+        
         const productId = Number(button.dataset.productId);
         const baseUrl = button.dataset.favoriteUrl ?? '';
-        const url = pressed ? `${baseUrl}/${productId}` : baseUrl;
+        const url = pressed ? `${baseUrl}/${productId}`: baseUrl;
         const method = pressed ? 'DELETE' : 'POST';
 
         button.setAttribute('aria-pressed', String(!pressed));
