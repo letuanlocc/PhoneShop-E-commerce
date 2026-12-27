@@ -15,13 +15,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 
 const app = express();
+app.disable("x-powered-by"); 
 //Use CSP (Content-Security-Policy)
 app.use(
   helmet({
+    xContentTypeOptions: true, //Avoiding MIME confusion
     contentSecurityPolicy: {
       reportOnly: false,
       directives: {
-        upgradeInsecureRequests: null,
+        upgradeInsecureRequests: null, //Up http to https
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'"],
         styleSrc: ["'self'", 'https://fonts.googleapis.com',],
