@@ -10,16 +10,17 @@ import { startIdempotencyCleanup } from './middleware/idempotencyMiddleware.js';
 import createSession from './middleware/sessionMiddleware.js'
 import { csrfProtection, csrfErrorHandler } from './middleware/csrfMiddleware.js'
 import { createLimiter } from './middleware/rateLimiter.js'
+import { getLimit } from './utils/rateLimiter.js';
 import helmet from 'helmet';
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.disable("x-powered-by"); 
 //Use CSP (Content-Security-Policy)
 app.use(
   helmet({
-    xContentTypeOptions: true, //Avoiding MIME confusion
+    xContentTypeOptions: true, //Avoiding MIME confusion (Tự suy đoán kiểu)
     contentSecurityPolicy: {
       reportOnly: false,
       directives: {
@@ -31,15 +32,15 @@ app.use(
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
-        frameAncestors: ["'none'"],
-        formAction: ["'self'"],
+        frameAncestors: ["'none'"],//avoiding clickjacking
+        formAction: ["'self'"], 
       },
     },
   })
 );
 
-const apiLimiter = createLimiter(15, 300);
-const pageLimiter = createLimiter(15, 300);
+const apiLimiter = createLimiter(15, getLimit(300, 100000));
+const pageLimiter = createLimiter(15, getLimit(300, 100000));
 
 startIdempotencyCleanup()
 
