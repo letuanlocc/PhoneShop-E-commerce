@@ -8,17 +8,10 @@ const isPositiveInteger = (value: number) => Number.isInteger(value) && value > 
 // POST /api/cart/items        body: { productId, quantity }
 // Thêm sản phẩm vào giỏ (đã có thì cộng dồn số lượng).
 const addCartItem = async (req: Request, res: Response) => {
-    const productId = Number(req.body.productId);
-    const quantity = Number(req.body.quantity);
+    const { productId, quantity } = req.body as { productId: number; quantity: number };
     const userId = Number(req.user?.userId);
     const key = req.header("Idempotency-Key")!;
 
-    if (!isPositiveInteger(productId)) {
-        return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
-    }
-    if (!isPositiveInteger(quantity)) {
-        return res.status(400).json({ error: "Số lượng phải là số nguyên dương" });
-    }
     if (!isPositiveInteger(userId)) {
         return res.status(401).json({ error: "Vui lòng đăng nhập lại" });
     }
@@ -47,14 +40,11 @@ const setQuantity = async (res: Response, userId: number, productId: number, qua
 // Đổi số lượng của một món (nút +/- ở giỏ hàng). quantity = 0 là xóa món.
 const updateCartItem = async (req: Request, res: Response) => {
     const productId = Number(req.params.productId);
-    const quantity = Number(req.body.quantity);
+    const { quantity } = req.body as { quantity: number };
     const userId = Number(req.user?.userId);
 
     if (!isPositiveInteger(productId)) {
         return res.status(400).json({ error: "Mã sản phẩm không hợp lệ" });
-    }
-    if (!Number.isInteger(quantity) || quantity < 0) {
-        return res.status(400).json({ error: "Số lượng không hợp lệ" });
     }
     if (!isPositiveInteger(userId)) {
         return res.status(401).json({ error: "Vui lòng đăng nhập lại" });
