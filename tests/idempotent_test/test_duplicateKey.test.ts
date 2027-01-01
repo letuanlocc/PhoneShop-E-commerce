@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import IdempotencyKey from "../../models/IdempotencyKey.js";
 import { UniqueConstraintError } from "sequelize";
 import crypto from "node:crypto";
+import { createMockContent } from "./helpers/declare.js"
 
 vi.mock("../../models/IdempotencyKey.js", () => ({
     default: {
@@ -18,19 +19,7 @@ describe("Test duplicate key", () => {
     });
 
     test("Duplicate key but different body", async () => {
-        const req = {
-            method: "POST",
-            header: vi.fn().mockReturnValue("test-vi"),
-            user: { userId: 1 },
-            body: { },
-        } as any;
-
-        const res = {
-            status: vi.fn().mockReturnThis(),
-            json: vi.fn().mockReturnThis(),
-            on: vi.fn(),
-        } as any;
-        const next = vi.fn();
+        const {req, res, next} = createMockContent({})
 
         vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
             new UniqueConstraintError({}),
@@ -59,22 +48,7 @@ describe("Test duplicate key", () => {
     });
     //
     test("Duplicate key while processing", async () => {
-        const req = {
-            method: "POST",
-            baseUrl: "/api/cart",
-            path: "/items",
-            header: vi.fn().mockReturnValue("test-vi"),
-            user: { userId: 1 },
-            body: {},
-        } as any;
-
-        const res = {
-            status: vi.fn().mockReturnThis(),
-            json: vi.fn().mockReturnThis(),
-            on: vi.fn(),
-        } as any;
-
-        const next = vi.fn();
+        const {req, res, next} = createMockContent({})
 
         const fingerprint =`${req.method}:${req.baseUrl}${req.path}:${JSON.stringify(req.body)}`;
         const requestHash = crypto.createHash("sha256").update(fingerprint).digest("hex");
@@ -107,21 +81,7 @@ describe("Test duplicate key", () => {
     });
     //
     test("Duplicate key but same body", async () => {
-        const req = {
-            method: "POST",
-            baseUrl: "/api/cart",
-            path: "/items",
-            header: vi.fn().mockReturnValue("test-vi"),
-            user: { userId: 1 },
-            body: { productId: 42, quantity: 1 },
-        } as any;
-
-        const res = {
-            status: vi.fn().mockReturnThis(),
-            json: vi.fn().mockReturnThis(),
-            on: vi.fn(),
-        } as any;
-        const next = vi.fn();
+        const {req, res, next} = createMockContent({productId: 42, quantity: 1 })
 
         const fingerprint =
             `${req.method}:${req.baseUrl}${req.path}:${JSON.stringify(req.body)}`;
@@ -159,21 +119,7 @@ describe("Test duplicate key", () => {
     });
 
     test("Processing key but different body", async () => {
-        const req = {
-            method: "POST",
-            baseUrl: "/api/cart",
-            path: "/items",
-            header: vi.fn().mockReturnValue("test-vi"),
-            user: { userId: 1 },
-            body: { productId: 42 },
-        } as any;
-
-        const res = {
-            status: vi.fn().mockReturnThis(),
-            json: vi.fn().mockReturnThis(),
-            on: vi.fn(),
-        } as any;
-        const next = vi.fn();
+        const {req, res, next} = createMockContent({productId: 42})
 
         vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
             new UniqueConstraintError({}),
