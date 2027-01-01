@@ -1,77 +1,99 @@
-import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { createTestTokenUser } from "../helpers/auth.js";
+import User from "../../models/User.js";
+import Product from "../../models/Product.js";
+import Order from "../../models/Order.js";
+import { createTestToken } from "../helpers/auth.js";
 import * as cartService from "../../services/cartService.js";
-import * as orderService from "../../services/orderService.js";
-import IdempotencyKey from "../../models/IdempotencyKey.js";
+import 'dotenv/config'; 
+import { randomUUID } from 'node:crypto';
 import { createCsrfAgent } from "../helpers/csrf.js";
-
 
 let originalJwtSecret: string | undefined;
 let csrfAgent: Awaited<ReturnType<typeof createCsrfAgent>>;
-const idempotencyKeys: string[] = [];
+let productIdValid: number;
+let userIdValid: number;
+let orderIdValid: number;
 
-//test
-describe("Test idempotency api", () => {
-    beforeEach(async () => {
+let dataUser = {
+    username: 'test-userA-update-cart',
+    email: `${randomUUID()}@example.com`,
+    password: 'test-password',
+    role: 'customer'
+}
+
+describe("Test checkout", () =>{
+    beforeEach(async() => {
         csrfAgent = await createCsrfAgent();
-        originalJwtSecret = process.env.JWT_SECRET;
-        idempotencyKeys.length = 0;
-    });
+        const user = await User.create(dataUser);
 
-    afterEach(async () => {
+        const product = await Product.create({
+            name: 'testviCart',
+            slug: `test-vi-cart-${randomUUID()}`,
+            price: '30000000.00',
+            stock: 2,
+        })
+
+        productIdValid = product.id
+        userIdValid = user.id
+
+        const addCartItem = await cartService.addItem(userIdValid, productIdValid, 1, "test-idempotentcy")
+
+        if (addCartItem.status !== 201 || typeof addCartItem.orderId !== 'number'){
+            throw new Error("Failed to create cart item");
+        }
+
+        orderIdValid = addCartItem.orderId;
+
+        originalJwtSecret = process.env.JWT_SECRET;
+    });
+    afterEach(async() => {
         vi.restoreAllMocks();
+        if(orderIdValid) {
+            await Order.destroy({ where: { id: orderIdValid } });
+        }
+        await Product.destroy({where: { id: productIdValid}});
+        await User.destroy({where: { id: userIdValid} })
         if (originalJwtSecret === undefined) {
             delete process.env.JWT_SECRET;
         } else {
             process.env.JWT_SECRET = originalJwtSecret;
         }
-        await Promise.all(idempotencyKeys.map((key) =>
-            IdempotencyKey.destroy({ where: { user_id: 7, key } }),
-        ));
     });
 
-    test("Test POST /api/cart/items ", async() => {
-        const token = createTestTokenUser ()
-        const idempotencyKey = randomUUID();
-        idempotencyKeys.push(idempotencyKey);
+    test("Duplicate request should not execute business logic twice", async () =>{
+        let dataAddress = {
+            name: 'Tuanloc',
+            phone: '0123456789',
+            address: '123 Lê Hồng Phong'
+        }
+        let dataUserForToken = {
+            ...dataUser,
+            userId: userIdValid
+        }
+        const token = createTestToken(dataUserForToken)
 
-        const addCartItem = vi.spyOn(cartService, 'addItem').mockResolvedValue({
-            status: 200,
-            message: "Đã thêm sản phẩm vào giỏ hàng",
-        });
-
-        const addResponse = await csrfAgent
-            .post('/api/cart/items')
-            .set("Cookie", `token=${token}`) 
-            .set("Idempotency-Key", idempotencyKey)
-            .send({ productId: 42, quantity: 1});
-        expect(addResponse.status).toBe(200);
-
-        expect(addCartItem ).toHaveBeenCalledWith(7,42,1,idempotencyKey);
-    })  
-
-    test("Test /api/orders ", async() =>{
-        const token = createTestTokenUser ()
-        const idempotencyKey = randomUUID();
-        idempotencyKeys.push(idempotencyKey);
-        const body = {
-            name: "Tuanloc",
-            phone: "0123456789",
-            address: "123 Le Hong Phong",
-        };
-        const createOrder = vi.spyOn(orderService, 'placeOrder').mockResolvedValue({
-            status: 201,
-            message: "Đặt hàng thành công",
-        });
-
-        const addResponse = await csrfAgent
+        const addResponse1 = await csrfAgent
             .post('/api/orders')
             .set("Cookie", `token=${token}`) 
-            .set("Idempotency-Key", idempotencyKey)
-            .send(body);
-        expect(addResponse.status).toBe(201);
+            .set("Idempotency-Key", "test-key-123")
+            .send(dataAddress)
+        expect(addResponse1.status).toBe(201)
 
-         expect(createOrder ).toHaveBeenCalledWith(7,idempotencyKey,body);
+        const addResponse2 = await csrfAgent
+            .post('/api/orders')
+            .set("Cookie", `token=${token}`) 
+            .set("Idempotency-Key", "test-key-123")
+            .send(dataAddress)
+        expect(addResponse2.status).toBe(201) //bởi vì trả về status của response 1 thay vì thực hiện lần 2
+
+        const orders = await Order.findAll({
+            where: {
+                user_id: userIdValid,
+                status: "processing"
+            },
+            });
+        expect(orders).toHaveLength(1);
+        const product = await Product.findByPk(productIdValid);
+        expect(product!.stock).toBe(1);
     })
 })
