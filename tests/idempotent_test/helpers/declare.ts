@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
+import crypto from "node:crypto";
+import IdempotencyKey from "../../../models/IdempotencyKey.js";
+import { UniqueConstraintError } from "sequelize";
 
 export function createMockContent(body = {}){
     const req = {
@@ -18,5 +21,25 @@ export function createMockContent(body = {}){
 
         const next = vi.fn();
 
-    return {req, res, next}
+        const fingerprint =`${req.method}:${req.baseUrl}${req.path}:${JSON.stringify(req.body)}`;
+        const requestHash = crypto.createHash("sha256").update(fingerprint).digest("hex");
+
+    return {req, res, next, requestHash}
+}
+
+export function declareIdempotency(request_hash: string, status: string, response_status: number | null, response_body: Record<string, unknown> | null){
+
+    vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
+        new UniqueConstraintError({}),
+    );
+
+    vi.mocked(IdempotencyKey.findOne).mockResolvedValueOnce({
+        key: "test-vi",
+        user_id: 1,
+        request_hash,
+        status,
+        response_status,
+        response_body,
+    } as any);
+    
 }

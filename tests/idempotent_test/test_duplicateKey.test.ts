@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import IdempotencyKey from "../../models/IdempotencyKey.js";
 import { UniqueConstraintError } from "sequelize";
 import crypto from "node:crypto";
-import { createMockContent } from "./helpers/declare.js"
+import { createMockContent, declareIdempotency } from "./helpers/declare.js"
 
 vi.mock("../../models/IdempotencyKey.js", () => ({
     default: {
@@ -21,18 +21,7 @@ describe("Test duplicate key", () => {
     test("Duplicate key but different body", async () => {
         const {req, res, next} = createMockContent({})
 
-        vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
-            new UniqueConstraintError({}),
-        );
-
-        vi.mocked(IdempotencyKey.findOne).mockResolvedValueOnce({
-            key: "test-vi",
-            user_id: 1,
-            request_hash: "khac-voi-request-hien-tai",
-            status: "done",
-            response_status: 422,
-            response_body: {},
-        } as any);
+        declareIdempotency("khac-voi-request-hien-tai", "done", 422, {})
 
         await idempotencyMiddleware.idempotency(req, res, next);
 
@@ -48,23 +37,9 @@ describe("Test duplicate key", () => {
     });
     //
     test("Duplicate key while processing", async () => {
-        const {req, res, next} = createMockContent({})
+        const {req, res, next, requestHash} = createMockContent({})
 
-        const fingerprint =`${req.method}:${req.baseUrl}${req.path}:${JSON.stringify(req.body)}`;
-        const requestHash = crypto.createHash("sha256").update(fingerprint).digest("hex");
-
-        vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
-            new UniqueConstraintError({}),
-        );
-
-        vi.mocked(IdempotencyKey.findOne).mockResolvedValueOnce({
-            key: "test-vi",
-            user_id: 1,
-            request_hash: requestHash,
-            status: "processing",
-            response_status: null,
-            response_body: null,
-        } as any);
+        declareIdempotency(requestHash, "processing", null, null)
 
         await idempotencyMiddleware.idempotency(req, res, next);
 
@@ -81,29 +56,9 @@ describe("Test duplicate key", () => {
     });
     //
     test("Duplicate key but same body", async () => {
-        const {req, res, next} = createMockContent({productId: 42, quantity: 1 })
+        const {req, res, next, requestHash} = createMockContent({productId: 42, quantity: 1 })
 
-        const fingerprint =
-            `${req.method}:${req.baseUrl}${req.path}:${JSON.stringify(req.body)}`;
-        const requestHash = crypto
-            .createHash("sha256")
-            .update(fingerprint)
-            .digest("hex");
-
-        vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
-            new UniqueConstraintError({}),
-        );
-
-        vi.mocked(IdempotencyKey.findOne).mockResolvedValueOnce({
-            key: "test-vi",
-            user_id: 1,
-            request_hash: requestHash,
-            status: "done",
-            response_status: 200,
-            response_body: {
-                message: "Kết quả cũ",
-            },
-        } as any);
+        declareIdempotency(requestHash, "done", 200, {message: "Kết quả cũ"})
 
         await idempotencyMiddleware.idempotency(req, res, next);
 
@@ -121,18 +76,7 @@ describe("Test duplicate key", () => {
     test("Processing key but different body", async () => {
         const {req, res, next} = createMockContent({productId: 42})
 
-        vi.mocked(IdempotencyKey.create).mockRejectedValueOnce(
-            new UniqueConstraintError({}),
-        );
-
-        vi.mocked(IdempotencyKey.findOne).mockResolvedValueOnce({
-            key: "test-vi",
-            user_id: 1,
-            request_hash: "hash-khac",
-            status: "processing",
-            response_status: null,
-            response_body: null,
-        } as any);
+        declareIdempotency("hash-khac", "processing", null, null)
 
         await idempotencyMiddleware.idempotency(req, res, next);
 
