@@ -145,6 +145,10 @@ export const placeOrder = async (userId: number,idempotencyKey: string,input: Pl
                 transaction
             });
 
+            if (orderItems.length === 0) {
+                throw new CheckoutError(400, "Giỏ hàng trống");
+            }
+
             let totalAmount = 0;
             for (const item of orderItems) {
                 const product = item.product_id == null
@@ -184,7 +188,7 @@ export const placeOrder = async (userId: number,idempotencyKey: string,input: Pl
                 orderId: order.id
             };
 
-            await IdempotencyKey.update(
+            const [updatedCount]  = await IdempotencyKey.update(
                 {
                     status: "done",
                     response_status: result.status,
@@ -195,7 +199,10 @@ export const placeOrder = async (userId: number,idempotencyKey: string,input: Pl
                     transaction
                 }
             );
-
+            
+            if (updatedCount !== 1) {
+                throw new Error("Failed to complete idempotency record");
+            }
             return result;
         });
     } catch (error) {

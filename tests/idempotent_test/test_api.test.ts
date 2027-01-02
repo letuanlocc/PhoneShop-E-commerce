@@ -72,20 +72,23 @@ describe("Test checkout", () =>{
         }
         const token = createTestToken(dataUserForToken)
 
-        const addResponse1 = await csrfAgent
-            .post('/api/orders')
-            .set("Cookie", `token=${token}`) 
-            .set("Idempotency-Key", "test-key-123")
-            .send(dataAddress)
-        expect(addResponse1.status).toBe(201)
+       const [response1, response2] = await Promise.all([
+            csrfAgent
+                .post('/api/orders')
+                .set("Cookie", `token=${token}`)
+                .set("Idempotency-Key", "concurrent-key")
+                .send(dataAddress),
 
-        const addResponse2 = await csrfAgent
-            .post('/api/orders')
-            .set("Cookie", `token=${token}`) 
-            .set("Idempotency-Key", "test-key-123")
-            .send(dataAddress)
-        expect(addResponse2.status).toBe(201) //bởi vì trả về status của response 1 thay vì thực hiện lần 2
-
+            csrfAgent
+                .post('/api/orders')
+                .set("Cookie", `token=${token}`)
+                .set("Idempotency-Key", "concurrent-key")
+                .send(dataAddress),
+        ]);
+        
+        expect(response1.status).toBe(201);
+        expect(response2.status).toBe(201);//bởi vì trả về status của response 1 thay vì thực hiện lần 2
+        
         const orders = await Order.findAll({
             where: {
                 user_id: userIdValid,
